@@ -1,0 +1,100 @@
+import { useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
+import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
+import { createOrganization } from './simulation/initialize'
+import { EmployeeDetails } from './features/organization/EmployeeDetails'
+import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
+
+export default function App() {
+  const [organization] = useState(() => createOrganization())
+  const defaultEmployee = organization.employees.find((employee) => employee.role === 'contributor' && employee.abilities.manager - employee.abilities.contributor >= 20) ?? organization.employees[11]!
+  const [selectedId, setSelectedId] = useState(defaultEmployee.id)
+  const [view, setView] = useState<'map' | 'list'>('map')
+  const [query, setQuery] = useState('')
+  const modelDialog = useRef<HTMLDialogElement>(null)
+  const employee = organization.employees.find((person) => person.id === selectedId)!
+  const selectedTeam = organization.teams.find((team) => team.id === employee.teamId)
+  const averageFit = organization.employees.reduce((sum, person) => sum + getCurrentFit(person), 0) / organization.employees.length
+  const fitCounts = organization.employees.reduce<Record<FitBand, number>>((counts, person) => {
+    counts[getFitBand(getCurrentFit(person))] += 1
+    return counts
+  }, { high: 0, medium: 0, low: 0 })
+  const matchingCount = organization.employees.filter((person) => matchesEmployee(person, query)).length
+
+  function resetView() {
+    setSelectedId(defaultEmployee.id)
+    setQuery('')
+    setView('map')
+  }
+
+  function selectEmployee(id: string) {
+    setSelectedId(id)
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      requestAnimationFrame(() => document.getElementById('employee-profile')?.scrollIntoView({ block: 'start' }))
+    }
+  }
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#workspace">組織の表示へ移動</a>
+      <header className="app-header">
+        <a className="brand" href="#" onClick={(event) => { event.preventDefault(); resetView() }} aria-label="Peter Lab ホーム">
+          <span className="brand-icon"><Network size={22} strokeWidth={1.8} /></span><span>Peter<span className="brand-light">Lab</span><span className="brand-period">.</span></span>
+        </a>
+        <div className="header-divider" />
+        <span className="header-description">組織設計の実験室</span>
+        <div className="header-right"><span className="local-badge"><span />ブラウザの中の、小さな会社</span><button className="icon-button" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}><BookOpen size={19} /></button></div>
+      </header>
+
+      <div className="app-body">
+        <aside className="sidebar" aria-label="ワークスペースのメニュー">
+          <div className="sidebar-section-title">WORKSPACE</div>
+          <nav aria-label="表示の切り替え">
+            <button className={`nav-item ${view === 'map' ? 'active' : ''}`} onClick={() => setView('map')} aria-current={view === 'map' ? 'page' : undefined}><Network size={18} />組織マップ<ChevronRight size={15} /></button>
+            <button className={`nav-item ${view === 'list' ? 'active' : ''}`} onClick={() => setView('list')} aria-current={view === 'list' ? 'page' : undefined}><Users size={18} />社員一覧<span className="nav-count">111</span></button>
+          </nav>
+          <div className="sidebar-rule" />
+          <div className="sidebar-section-title">この会社の条件</div>
+          <dl className="conditions-list"><div><dt>組織のかたち</dt><dd>3階層</dd></div><div><dt>チームの数</dt><dd>10</dd></div><div><dt>能力の共通性</dt><dd>0.5</dd></div></dl>
+          <p className="conditions-hint">役職が隣り合うときの、潜在能力の共通性です。</p>
+          <button className="text-link" onClick={() => modelDialog.current?.showModal()}>モデルの前提を読む<ArrowUpRight size={14} /></button>
+
+          <div className="sidebar-bottom"><FlaskConical size={21} strokeWidth={1.5} /><p>いい組織は、<br />問いからはじまる。</p><span>一人ひとりの強みに、<br />目を向けてみましょう。</span><div className="sidebar-version">PETER LAB <span>v{organization.modelVersion}</span></div></div>
+        </aside>
+
+        <main id="workspace" className="workspace">
+          <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと目で。</h1><p>111人、それぞれに違う強み。社員を選んで、役割との相性を見てみましょう。</p></div><span className="sample-label"><span />初期配置</span></div>
+
+          <div className="overview-row" aria-label="組織の概要">
+            <section className="overview-item"><div className="overview-label"><Users size={15} />社員数</div><div className="overview-value">111<span>人</span></div><span className="overview-detail">10チームがつながる組織</span></section>
+            <section className="overview-item"><div className="overview-label"><Layers3 size={15} />組織の階層</div><div className="hierarchy-metric"><strong>1</strong><ArrowDown size={12} /><strong>10</strong><ArrowDown size={12} /><strong>100</strong></div><span className="overview-detail">経営職 ・ 管理職 ・ 実務担当</span></section>
+            <section className="overview-item"><div className="overview-label"><GitBranch size={15} />平均の役職適合度</div><div className="overview-value">{averageFit.toFixed(1)}<span>/ 100</span></div><span className="overview-detail">現在の配置に対する潜在値</span></section>
+            <section className="overview-item fit-distribution"><div className="overview-label">適合度の分布<span className="tiny-label">111人</span></div><div className="distribution-bar" aria-hidden="true">{(['high', 'medium', 'low'] as const).map((band) => <span key={band} className={`fit-${band}`} style={{ width: `${fitCounts[band] / 111 * 100}%` }} />)}</div><div className="distribution-labels">{(['high', 'medium', 'low'] as const).map((band) => <span key={band}><i className={`legend-dot fit-${band}`} />{FIT_LABELS[band]}<strong>{fitCounts[band]}</strong></span>)}</div></section>
+          </div>
+
+          <div className="explorer-layout">
+            <section className="organization-panel" aria-label="組織の表示">
+              <div className="organization-toolbar"><div className="view-switch" aria-label="表示形式"><button className={view === 'map' ? 'active' : ''} onClick={() => setView('map')} aria-pressed={view === 'map'}><Network size={15} />マップ</button><button className={view === 'list' ? 'active' : ''} onClick={() => setView('list')} aria-pressed={view === 'list'}><List size={15} />一覧</button></div><label className="search-field"><Search size={15} /><input type="search" placeholder="社員を探す…" aria-label="社員を検索" value={query} onChange={(event) => setQuery(event.target.value)} /></label><button className="icon-button reset-button" aria-label="表示を初期状態に戻す" title="表示を初期状態に戻す" onClick={resetView}><RotateCcw size={15} /></button></div>
+              <div className="map-subheader"><div><span className="map-title">サンプル組織</span><span className="subtle-separator">/</span><span>全111人</span></div><span className="viewing-badge"><span />潜在能力を表示</span></div>
+              {query && <div className="search-status" role="status">{matchingCount}人が一致{view === 'map' ? ' · 一致する社員を強調しています' : ''}{matchingCount === 0 && '。名前・社員ID・役職をお試しください。'}</div>}
+              {view === 'map' ? <OrganizationMap organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} /> : <EmployeeList organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} />}
+              <div className="map-legend"><span>役職との適合度</span><span><i className="legend-dot fit-high" />高い <small>70–100</small></span><span><i className="legend-dot fit-medium" />中程度 <small>40–69</small></span><span><i className="legend-dot fit-low" />低い <small>0–39</small></span></div>
+            </section>
+
+            <EmployeeDetails employee={employee} team={selectedTeam} />
+          </div>
+
+          <div className="observation-note"><span className="observation-icon"><Info size={17} /></span><div><strong>「仕事ができる」は、役割によって変わる。</strong><p>今の役職との適合度が低くても、別の役職では強みを発揮するかもしれません。</p></div><span className="observation-label">観察のヒント</span></div>
+          <footer className="workspace-footer"><span><Check size={12} />同じシードから、同じ組織を再現</span><span>SEED <code>{organization.config.seed}</code><span className="footer-dot">·</span>初期組織の観察</span></footer>
+        </main>
+      </div>
+
+      <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
+        <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
+        <div className="dialog-eyebrow">ABOUT THIS EXPERIMENT</div><h2 id="model-title">この会社の、前提。</h2><p className="dialog-intro">Peter Labは、モデル上の社員と組織を観察する実験室です。現在は初期配置を探索できます。</p>
+        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は0.5</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず0.5になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>現在できること</dt><dd>組織と社員の初期状態の観察。時間の進行、昇進、評価誤差、成長、転職は今後の実装で追加します。</dd></div></dl>
+        <div className="dialog-footnote">適合度はモデル内の値です。実在の社員や企業の成果を予測するものではありません。</div>
+      </dialog>
+    </div>
+  )
+}
