@@ -15,8 +15,10 @@ export function matchesEmployee(employee: Employee, query: string): boolean {
 
 export function OrganizationMap({ organization, selectedId, query, onSelect }: Props) {
   const byId = new Map(organization.employees.map((employee) => [employee.id, employee]))
-  const executive = organization.employees.find((employee) => employee.role === 'executive')!
-  const executiveFit = getFitBand(getCurrentFit(executive))
+  const executive = organization.employees.find((employee) => employee.role === 'executive')
+  const executiveFit = executive ? getFitBand(getCurrentFit(executive)) : 'medium'
+  const managerCount = organization.employees.filter((employee) => employee.role === 'manager').length
+  const contributorCount = organization.employees.filter((employee) => employee.role === 'contributor').length
 
   function employeeLabel(employee: Employee): string {
     const score = getCurrentFit(employee)
@@ -26,8 +28,8 @@ export function OrganizationMap({ organization, selectedId, query, onSelect }: P
   return (
     <div className="organization-map" aria-label="組織マップ">
       <div className="executive-level">
-        <span className="level-caption"><span>01</span> 経営職 · 1人</span>
-        <button
+        <span className="level-caption"><span>01</span> 経営職 · {executive ? 1 : 0}人</span>
+        {executive ? <button
           className={`executive-card ${selectedId === executive.id ? 'selected' : ''} ${!matchesEmployee(executive, query) ? 'search-dimmed' : ''}`}
           aria-label={employeeLabel(executive)} aria-pressed={selectedId === executive.id}
           onClick={() => onSelect(executive.id)}
@@ -35,20 +37,20 @@ export function OrganizationMap({ organization, selectedId, query, onSelect }: P
           <span className={`person-avatar fit-${executiveFit}`}><Crown size={20} strokeWidth={1.6} /></span>
           <span className="executive-person"><strong>{executive.name}</strong><small>経営チーム</small></span>
           <span className={`mini-score fit-${executiveFit}`}>{Math.round(getCurrentFit(executive))}</span>
-        </button>
+        </button> : <div className="executive-card vacancy-card" aria-label="経営職の空席"><Crown size={19} /><span>経営職の空席<small>候補者待ち</small></span></div>}
         <div className="executive-stem" aria-hidden="true" />
       </div>
 
-      <div className="teams-label"><span className="level-caption"><span>02</span> 管理職 · 10人</span><span className="level-caption"><span>03</span> 実務担当 · 100人</span></div>
+      <div className="teams-label"><span className="level-caption"><span>02</span> 管理職 · {managerCount}人</span><span className="level-caption"><span>03</span> 実務担当 · {contributorCount}人</span></div>
       <div className="teams-grid">
         {organization.teams.map((team) => {
-          const manager = byId.get(team.managerId)!
-          const band = getFitBand(getCurrentFit(manager))
-          const hasSelected = selectedId === manager.id || team.memberIds.includes(selectedId)
+          const manager = team.managerId ? byId.get(team.managerId) : undefined
+          const band = manager ? getFitBand(getCurrentFit(manager)) : 'medium'
+          const hasSelected = selectedId === manager?.id || team.memberIds.includes(selectedId)
           return (
             <section className={`team-card ${hasSelected ? 'team-selected' : ''}`} key={team.id} aria-label={team.name}>
-              <div className="team-card-label"><span>{team.name}</span><span>10人</span></div>
-              <button
+              <div className="team-card-label"><span>{team.name}</span><span>{team.memberIds.filter(Boolean).length}/{team.memberIds.length}人</span></div>
+              {manager ? <button
                 className={`manager-person ${selectedId === manager.id ? 'selected' : ''} ${!matchesEmployee(manager, query) ? 'search-dimmed' : ''}`}
                 aria-label={employeeLabel(manager)} aria-pressed={selectedId === manager.id}
                 onClick={() => onSelect(manager.id)}
@@ -56,10 +58,11 @@ export function OrganizationMap({ organization, selectedId, query, onSelect }: P
                 <span className={`person-avatar fit-${band}`}><UserRound size={17} /></span>
                 <span className="manager-name">{manager.name}</span>
                 <span className="manager-score">{Math.round(getCurrentFit(manager))}</span>
-              </button>
+              </button> : <div className="manager-vacancy" aria-label={`${team.name} 管理職の空席`}><UserRound size={17} />管理職の空席</div>}
               <div className="team-divider" aria-hidden="true"><span /></div>
               <div className="team-members">
-                {team.memberIds.map((id) => {
+                {team.memberIds.map((id, index) => {
+                  if (!id) return <span key={`vacant-${index}`} className="member-dot vacant-dot" aria-label={`${team.name} 実務担当の空席`} title="実務担当の空席・採用待ち">−</span>
                   const employee = byId.get(id)!
                   const fit = getFitBand(getCurrentFit(employee))
                   return (

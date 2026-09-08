@@ -35,6 +35,27 @@ function employeeId(index: number): string {
   return `E${String(index + 1).padStart(3, '0')}`
 }
 
+export function createEmployee(
+  config: OrganizationConfig,
+  id: string,
+  nameIndex: number,
+  role: Role,
+  teamId: string | null,
+): Employee {
+  const latent = generateLatentAbilities(config.seed, id, config.correlation)
+  return {
+    id,
+    name: `${FAMILY_NAMES[nameIndex % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(nameIndex / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`,
+    role,
+    teamId,
+    abilities: {
+      contributor: toAbilityScore(latent.contributor),
+      manager: toAbilityScore(latent.manager),
+      executive: toAbilityScore(latent.executive),
+    },
+  }
+}
+
 export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG): Organization {
   if (typeof config.seed !== 'string' || config.seed.length === 0 || config.seed.length > 128) {
     throw new RangeError('シードは1〜128文字で指定してください。')
@@ -44,18 +65,7 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
     const id = employeeId(index)
     const role: Role = index === 0 ? 'executive' : index <= 10 ? 'manager' : 'contributor'
     const teamIndex = role === 'manager' ? index - 1 : Math.floor((index - 11) / 10)
-    const latent = generateLatentAbilities(config.seed, id, config.correlation)
-    return {
-      id,
-      name: `${FAMILY_NAMES[index % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(index / FAMILY_NAMES.length)]}`,
-      role,
-      teamId: role === 'executive' ? null : `T${String(teamIndex + 1).padStart(2, '0')}`,
-      abilities: {
-        contributor: toAbilityScore(latent.contributor),
-        manager: toAbilityScore(latent.manager),
-        executive: toAbilityScore(latent.executive),
-      },
-    }
+    return createEmployee(config, id, index, role, role === 'executive' ? null : `T${String(teamIndex + 1).padStart(2, '0')}`)
   })
 
   return {

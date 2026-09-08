@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '0.1.0'
+export const MODEL_VERSION = '0.2.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]
@@ -20,8 +20,8 @@ export interface Employee {
 export interface Team {
   readonly id: string
   readonly name: string
-  readonly managerId: string
-  readonly memberIds: readonly string[]
+  readonly managerId: string | null
+  readonly memberIds: readonly (string | null)[]
 }
 
 export interface OrganizationConfig {

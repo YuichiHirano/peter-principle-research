@@ -1,0 +1,163 @@
+import type { Employee, Organization, Role } from '../domain/organization'
+import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
+import { createEmployee, createOrganization } from './initialize'
+import { keyedUniform } from './random'
+
+export const MONTHLY_DEPARTURE_RATE = 1 - (1 - 0.06) ** (1 / 12)
+export const SALARY: Readonly<Record<Role, number>> = { contributor: 20, manager: 35, executive: 60 }
+export const HIRING_COST = 40
+const ZERO_FINANCIALS: Financials = { grossOutput: 0, payroll: 0, hiringCost: 0, totalCost: 0, netOutput: 0 }
+const ROLE_RANK: Readonly<Record<Role, number>> = { contributor: 0, manager: 1, executive: 2 }
+const LOWER_ROLE: Partial<Record<Role, Role>> = { executive: 'manager', manager: 'contributor' }
+
+export function getPositions(organization: Organization): Position[] {
+  return [
+    { id: 'executive', role: 'executive', teamId: null, employeeId: organization.employees.find((employee) => employee.role === 'executive')?.id ?? null },
+    ...organization.teams.flatMap((team): Position[] => [
+      { id: `${team.id}-manager`, role: 'manager', teamId: team.id, employeeId: team.managerId },
+      ...team.memberIds.map((employeeId, index): Position => ({
+        id: `${team.id}-member-${index + 1}`, role: 'contributor', teamId: team.id, employeeId,
+      })),
+    ]),
+  ]
+}
+
+export function createSimulation(organization: Organization = createOrganization()): SimulationState {
+  return { month: 0, organization, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
+}
+
+/** Only observed current-role performance enters selection; no potential abilities. */
+export function selectPromotionCandidate(candidates: readonly PerformanceObservation[]): PerformanceObservation | undefined {
+  return [...candidates].sort((a, b) => b.score - a.score || (a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0))[0]
+}
+
+export function measurePerformance(organization: Organization): { grossOutput: number; payroll: number; observations: PerformanceObservation[] } {
+  const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
+  const executive = organization.employees.find((employee) => employee.role === 'executive')
+  const executiveMultiplier = executive ? 0.9 + 0.2 * executive.abilities.executive / 100 : 0.85
+  const observations: PerformanceObservation[] = []
+  let grossOutput = 0
+  let contributorCapacity = 0
+  for (const team of organization.teams) {
+    const manager = team.managerId ? people.get(team.managerId) : undefined
+    const managerMultiplier = manager ? 0.8 + 0.4 * manager.abilities.manager / 100 : 0.75
+    let teamOutput = 0
+    contributorCapacity += team.memberIds.length
+    for (const id of team.memberIds) {
+      const employee = id ? people.get(id) : undefined
+      if (!employee) continue
+      const output = employee.abilities.contributor * managerMultiplier * executiveMultiplier
+      teamOutput += output
+      observations.push({ employeeId: employee.id, role: 'contributor', score: output / 1.32 })
+    }
+    if (manager) observations.push({ employeeId: manager.id, role: 'manager', score: team.memberIds.length ? teamOutput / (team.memberIds.length * 1.32) : 0 })
+    grossOutput += teamOutput
+  }
+  if (executive) observations.push({ employeeId: executive.id, role: 'executive', score: contributorCapacity ? grossOutput / (contributorCapacity * 1.32) : 0 })
+  const payroll = organization.employees.reduce((total, employee) => total + SALARY[employee.role], 0)
+  return { grossOutput, payroll, observations }
+}
+
+export function generateExternalDepartures(state: SimulationState): ExternalDeparture[] {
+  return state.organization.employees
+    .filter((employee) => keyedUniform(state.organization.config.seed, 'natural-departure', state.month + 1, employee.id) < MONTHLY_DEPARTURE_RATE)
+    .map((employee) => ({ kind: 'natural-departure', employeeId: employee.id }))
+}
+
+export function advanceMonth(state: SimulationState): SimulationState {
+  return resolveMonth(state, generateExternalDepartures(state))
+}
+
+/** External facts are separate from decisions, allowing controlled scenario checks. */
+export function resolveMonth(state: SimulationState, externalDepartures: readonly ExternalDeparture[]): SimulationState {
+  const month = state.month + 1
+  const organization = state.organization
+  const { grossOutput, payroll, observations } = measurePerformance(organization)
+  const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
+  const positions = getPositions(organization).map((position) => ({ ...position }))
+  const events: SimulationEvent[] = []
+  const departures = [...state.departures]
+  const promotedIds = new Set<string>()
+  const departedIds = new Set<string>()
+
+  for (const external of [...externalDepartures].sort((a, b) => a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0)) {
+    const employee = people.get(external.employeeId)
+    const position = positions.find((slot) => slot.employeeId === external.employeeId)
+    if (!employee || !position || departedIds.has(employee.id)) throw new Error(`退職対象の社員が重複しているか在籍していません: ${external.employeeId}`)
+    position.employeeId = null
+    people.delete(employee.id)
+    departedIds.add(employee.id)
+    departures.push({ employee, month })
+    events.push({ id: `${month}:departure:${employee.id}`, month, kind: 'departure', employee, positionId: position.id })
+  }
+
+  const promotionPositions = positions.filter((position) => position.role !== 'contributor')
+    .sort((a, b) => ROLE_RANK[b.role] - ROLE_RANK[a.role] || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  for (const position of promotionPositions) {
+    if (position.employeeId) continue
+    const lowerRole = LOWER_ROLE[position.role]!
+    const candidates = observations.filter((observation) => observation.role === lowerRole
+      && people.get(observation.employeeId)?.role === lowerRole && !promotedIds.has(observation.employeeId))
+    const winner = selectPromotionCandidate(candidates)
+    if (!winner) continue
+    const before = people.get(winner.employeeId)!
+    const fromPosition = positions.find((slot) => slot.employeeId === before.id)!
+    const after: Employee = { ...before, role: position.role, teamId: position.teamId }
+    fromPosition.employeeId = null
+    position.employeeId = after.id
+    people.set(after.id, after)
+    promotedIds.add(after.id)
+    events.push({ id: `${month}:promotion:${after.id}`, month, kind: 'promotion', employee: after,
+      fromRole: before.role, fromTeamId: before.teamId, fromPositionId: fromPosition.id, positionId: position.id,
+      observedScore: winner.score, candidateCount: candidates.length })
+  }
+
+  const pendingHires = state.pendingHires.filter((hire) => hire.arrivalMonth > month)
+  let hiringCost = 0
+  for (const hire of state.pendingHires.filter((item) => item.arrivalMonth <= month)) {
+    const position = positions.find((slot) => slot.id === hire.positionId)
+    if (!position || position.role !== 'contributor') throw new Error('採用対象の実務担当席が存在しません。')
+    if (position.employeeId) continue
+    const id = `H${month}-${position.id}`
+    if (people.has(id) || departures.some((record) => record.employee.id === id)) throw new Error('採用社員IDが重複しています。')
+    const nameIndex = Math.floor(keyedUniform(organization.config.seed, 'hire-name', month, position.id) * 144)
+    const employee = createEmployee(organization.config, id, nameIndex, 'contributor', position.teamId)
+    people.set(id, employee)
+    position.employeeId = id
+    hiringCost += HIRING_COST
+    events.push({ id: `${month}:hire:${id}`, month, kind: 'hire', employee, positionId: position.id, cost: HIRING_COST })
+  }
+
+  for (const position of positions.filter((slot) => !slot.employeeId)) {
+    let pending = pendingHires.find((hire) => hire.positionId === position.id)
+    if (position.role === 'contributor' && !pending) {
+      pending = { positionId: position.id, requestedMonth: month, arrivalMonth: month + 1 }
+      pendingHires.push(pending)
+    }
+    events.push({ id: `${month}:vacancy:${position.id}`, month, kind: 'vacancy', positionId: position.id,
+      role: position.role, teamId: position.teamId, arrivalMonth: pending?.arrivalMonth ?? null })
+  }
+
+  const nextOrganization: Organization = {
+    ...organization,
+    employees: [...people.values()],
+    teams: organization.teams.map((team) => ({
+      ...team,
+      managerId: positions.find((position) => position.id === `${team.id}-manager`)!.employeeId,
+      memberIds: team.memberIds.map((_, index) => positions.find((position) => position.id === `${team.id}-member-${index + 1}`)!.employeeId),
+    })),
+  }
+  const financials: Financials = { grossOutput, payroll, hiringCost, totalCost: payroll + hiringCost, netOutput: grossOutput - payroll - hiringCost }
+  const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
+    headcountEnd: people.size, vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
+  return {
+    month, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
+    totals: {
+      grossOutput: state.totals.grossOutput + financials.grossOutput,
+      payroll: state.totals.payroll + financials.payroll,
+      hiringCost: state.totals.hiringCost + financials.hiringCost,
+      totalCost: state.totals.totalCost + financials.totalCost,
+      netOutput: state.totals.netOutput + financials.netOutput,
+    },
+  }
+}

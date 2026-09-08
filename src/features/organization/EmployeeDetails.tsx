@@ -12,9 +12,10 @@ import {
 interface Props {
   employee: Employee
   team: Team | undefined
+  departedMonth?: number
 }
 
-export function EmployeeDetails({ employee, team }: Props) {
+export function EmployeeDetails({ employee, team, departedMonth }: Props) {
   const currentFit = getCurrentFit(employee)
   const fitBand = getFitBand(currentFit)
   const strongestRole = ROLES.reduce((best, role) => employee.abilities[role] > employee.abilities[best] ? role : best)
@@ -27,9 +28,10 @@ export function EmployeeDetails({ employee, team }: Props) {
       <div className={`profile-avatar fit-${fitBand}`}><UserRound size={31} strokeWidth={1.5} /></div>
       <div className="profile-title"><h2>{employee.name}</h2><span className="employee-id">{employee.id}</span></div>
       <div className="profile-meta"><span className="role-chip">{ROLE_LABELS[employee.role]}</span><span>{team?.name ?? '経営チーム'}</span></div>
+      {departedMonth !== undefined && <p className="departure-note">{departedMonth}か月目に自然退職。退職時の状態を表示しています。</p>}
 
       <div className="fit-score-panel">
-        <p>現在の役職との適合度</p>
+        <p>{departedMonth === undefined ? '現在' : '退職時'}の役職との適合度</p>
         <div className="fit-score-value"><strong>{Math.round(currentFit)}</strong><span>/ 100</span><span className={`fit-label fit-${fitBand}`}>{FIT_LABELS[fitBand]}</span></div>
         <div className="score-track"><span className={`score-fill fit-${fitBand}`} style={{ width: `${currentFit}%` }} /></div>
       </div>
