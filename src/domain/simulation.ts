@@ -41,6 +41,8 @@ export interface MonthlyReport extends Financials {
   readonly headcountStart: number
   readonly headcountEnd: number
   readonly vacancyCount: number
+  readonly mismatchRate: number
+  readonly averageFit: number
   readonly observations: readonly PerformanceObservation[]
   readonly events: readonly SimulationEvent[]
 }

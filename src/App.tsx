@@ -5,6 +5,7 @@ import { getPositions } from './simulation/month'
 import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
+import { HistoryPanel } from './features/results/HistoryPanel'
 import { usePlayback } from './features/experiment/playback'
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(defaultEmployee?.id ?? '')
   const [view, setView] = useState<'map' | 'list'>('map')
   const [query, setQuery] = useState('')
+  const [selectedMonth, setSelectedMonth] = useState<number | null>(null)
   const modelDialog = useRef<HTMLDialogElement>(null)
   const activeEmployee = organization.employees.find((person) => person.id === selectedId)
   const departure = simulation.departures.find((record) => record.employee.id === selectedId)
@@ -26,6 +28,7 @@ export default function App() {
   const counts = { executive: 0, manager: 0, contributor: 0 }
   for (const person of organization.employees) counts[person.role] += 1
   const latestReport = simulation.reports.at(-1)
+  const viewedReport = simulation.reports.find((report) => report.month === selectedMonth) ?? latestReport
   const fitCounts = organization.employees.reduce<Record<FitBand, number>>((counts, person) => {
     counts[getFitBand(getCurrentFit(person))] += 1
     return counts
@@ -35,6 +38,7 @@ export default function App() {
   function resetView() {
     setSelectedId(defaultEmployee?.id ?? '')
     setQuery('')
+    setSelectedMonth(null)
     setView('map')
   }
 
@@ -85,6 +89,8 @@ export default function App() {
             <section className="overview-item fit-distribution"><div className="overview-label">適合度の分布<span className="tiny-label">{headcount}人</span></div><div className="distribution-bar" aria-hidden="true">{(['high', 'medium', 'low'] as const).map((band) => <span key={band} className={`fit-${band}`} style={{ width: `${headcount ? fitCounts[band] / headcount * 100 : 0}%` }} />)}</div><div className="distribution-labels">{(['high', 'medium', 'low'] as const).map((band) => <span key={band}><i className={`legend-dot fit-${band}`} />{FIT_LABELS[band]}<strong>{fitCounts[band]}</strong></span>)}</div></section>
           </div>
 
+          <HistoryPanel reports={simulation.reports} selectedMonth={selectedMonth} onSelect={setSelectedMonth} />
+
           <div className="explorer-layout">
             <div className="organization-column">
             <section className="organization-panel" aria-label="組織の表示">
@@ -94,7 +100,7 @@ export default function App() {
               {view === 'map' ? <OrganizationMap organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} /> : <EmployeeList organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} />}
               <div className="map-legend"><span>役職との適合度</span><span><i className="legend-dot fit-high" />高い <small>70–100</small></span><span><i className="legend-dot fit-medium" />中程度 <small>40–69</small></span><span><i className="legend-dot fit-low" />低い <small>0–39</small></span><span className="vacant-legend">− 空席</span></div>
             </section>
-            <MonthlyEvents report={latestReport} organization={organization} onSelect={selectEmployee} />
+            <MonthlyEvents report={viewedReport} organization={organization} onSelect={selectEmployee} />
             </div>
 
             {employee ? <EmployeeDetails employee={employee} team={selectedTeam} departedMonth={activeEmployee ? undefined : departure?.month} /> : <aside className="employee-details">社員を選んで詳細を確認できます。</aside>}

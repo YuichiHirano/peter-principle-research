@@ -48,11 +48,11 @@ export function MonthlyEvents({ report, organization, onSelect }: { report: Mont
     { kind: 'hire', label: '入社', Icon: UserPlus },
     { kind: 'vacancy', label: '空席', Icon: CircleDashed, Play, Pause, RotateCcw },
   ] as const
-  return <section className="events-panel" aria-label="今月の出来事">
-    <div className="events-heading"><h2>今月の出来事</h2><span>{report ? `${report.month}か月目・月末の人事異動` : '時間を進めて観察'}</span></div>
+  return <section className="events-panel" aria-label="選択した月の出来事">
+    <div className="events-heading"><h2>選択した月の出来事</h2><span>{report ? `${report.month}か月目・月末の人事異動` : '時間を進めて観察'}</span></div>
     <div className="event-counts">{types.map(({ kind, label, Icon }) => <span key={kind} className={`event-count event-${kind}`}><Icon size={13} />{label}<strong>{report?.events.filter((event) => event.kind === kind).length ?? 0}</strong></span>)}</div>
     {!report || !report.events.length ? <p className="empty-events">{report ? '今月は人事異動も欠員もありませんでした。' : '「1か月進める」で、退職・昇進・入社の記録がここに表示されます。'}</p>
-      : <ol className="event-list" tabIndex={0} aria-label="今月のイベント一覧">{report.events.map((event) => {
+      : <ol className="event-list" tabIndex={0} aria-label="選択した月のイベント一覧">{report.events.map((event) => {
         const { title, detail } = eventText(event, organization)
         const Icon = types.find((item) => item.kind === event.kind)!.Icon
         const content = <><span className={`event-symbol event-${event.kind}`}><Icon size={16} /></span><span className="event-copy"><strong>{title}</strong><small>{detail}</small></span>{event.kind !== 'vacancy' && <ChevronRight size={14} />}</>

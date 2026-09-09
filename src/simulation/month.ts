@@ -1,3 +1,4 @@
+import { getCurrentFit, getFitBand } from '../domain/organization'
 import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
 import { createEmployee, createOrganization } from './initialize'
@@ -149,7 +150,10 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   }
   const financials: Financials = { grossOutput, payroll, hiringCost, totalCost: payroll + hiringCost, netOutput: grossOutput - payroll - hiringCost }
   const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
-    headcountEnd: people.size, vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
+    headcountEnd: people.size,
+    mismatchRate: people.size ? [...people.values()].filter((person) => getFitBand(getCurrentFit(person)) === 'low').length / people.size : 0,
+    averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
+    vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
   return {
     month, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
     totals: {
