@@ -1,0 +1,3 @@
+export function NumberControl({ label, value, onChange, min, max, step = 1, hint }: { label: string; value: number; onChange: (value: number) => void; min: number; max: number; step?: number; hint?: string }) {
+  return <div className="number-control"><label><span>{label}</span><input aria-label={label} type="number" min={min} max={max} step={step} required value={Number.isFinite(value) ? value : ''} onChange={(event) => onChange(event.target.valueAsNumber)} /></label><input aria-label={`${label} スライダー`} type="range" min={min} max={max} step={step} value={Number.isFinite(value) ? value : min} onInput={(event) => onChange(Number(event.currentTarget.value))} onChange={(event) => onChange(Number(event.target.value))} />{hint && <small>{hint}</small>}</div>
+}

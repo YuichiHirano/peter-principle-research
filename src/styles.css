@@ -491,3 +491,4 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .active-company-heading { font-size: 16px; margin-top: 25px; } .policy-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .settings-panel h3 { font-size: 13px; margin-top: 24px; }
 @media (max-width: 1000px) { .company-teams { grid-template-columns: repeat(3,minmax(0,1fr)); } .company-metrics { gap: 10px; } }
 @media (max-width: 650px) { .comparison-grid, .policy-settings { grid-template-columns: 1fr; } .comparison-panel { padding: 16px; } .comparison-panel .section-heading { align-items: flex-start; flex-direction: column; } }
+.policy-editor { margin: 0; border: 1px solid #dce2d1; border-radius: 8px; padding: 12px; min-width: 0; } .policy-editor legend { padding: 0 8px; font-size: 12px; color: #586b4d; }

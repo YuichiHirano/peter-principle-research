@@ -1,7 +1,7 @@
 import { getCurrentFit, getFitBand } from '../domain/organization'
 import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
-import { DEFAULT_POLICY, type Policy } from '../domain/policy'
+import { DEFAULT_POLICY, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
 import { ASSESSMENT_COST, assessAptitude, observedCandidate, rankCandidates } from './assessment'
 import { keyedUniform } from './random'
@@ -26,6 +26,7 @@ export function getPositions(organization: Organization): Position[] {
 }
 
 export function createSimulation(organization: Organization = createOrganization(), policy: Policy = DEFAULT_POLICY): SimulationState {
+  promotionWeights(policy)
   return { month: 0, organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
 
@@ -102,13 +103,14 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     const lowerRole = LOWER_ROLE[position.role]!
     const candidates = observations.filter((observation) => observation.role === lowerRole
       && people.get(observation.employeeId)?.role === lowerRole && !promotedIds.has(observation.employeeId))
+    const weights = promotionWeights(state.policy)
     const evidence = candidates.map((candidate) => {
       const person = people.get(candidate.employeeId)!
       const result = observedCandidate(candidate, person.name)
-      if (state.policy.promotion === 'aptitude') {
+      if (weights.aptitude > 0) {
         const estimatedAptitude = assessAptitude(organization.config.seed, month, person, position.role)
         assessmentCost += ASSESSMENT_COST
-        return { ...result, estimatedAptitude, totalScore: estimatedAptitude }
+        return { ...result, estimatedAptitude, totalScore: weights.performance * result.performance + weights.aptitude * estimatedAptitude }
       }
       return result
     })
