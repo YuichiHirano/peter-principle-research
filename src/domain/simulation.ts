@@ -20,11 +20,21 @@ export interface PerformanceObservation {
   readonly score: number
 }
 
+export interface CandidateEvaluation {
+  readonly employeeId: string
+  readonly name: string
+  readonly role: Role
+  readonly performance: number
+  readonly estimatedAptitude: number | null
+  readonly totalScore: number
+  readonly observedMonths: number
+}
+
 interface EventBase { readonly id: string; readonly month: number }
 
 export type SimulationEvent = EventBase & (
   | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string }
-  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule }
+  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[] }
   | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
 )
@@ -33,6 +43,7 @@ export interface Financials {
   readonly grossOutput: number
   readonly payroll: number
   readonly hiringCost: number
+  readonly assessmentCost: number
   readonly totalCost: number
   readonly netOutput: number
 }

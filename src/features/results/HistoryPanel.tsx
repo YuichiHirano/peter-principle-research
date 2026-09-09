@@ -18,7 +18,7 @@ export function HistoryPanel({ reports, selectedMonth, onSelect }: { reports: re
         <line x1={reports.length > 1 ? (month - 1) / (reports.length - 1) * 600 : 300} x2={reports.length > 1 ? (month - 1) / (reports.length - 1) * 600 : 300} y1="0" y2="105" stroke="#b99352" strokeDasharray="4 4" />
       </svg><div className="chart-axis"><span>1か月目</span><span>{reports.length}か月目</span></div></div>)}</div>
     <label className="history-slider">参照する月 <strong>{month}か月目</strong><input aria-label="参照する月" type="range" min="1" max={reports.length} value={month} onInput={(event) => onSelect(Number(event.currentTarget.value))} onChange={(event) => onSelect(Number(event.target.value))} /></label>
-    <div className="history-summary"><span>月末 {report.headcountEnd}人</span><span>空席 {report.vacancyCount}席</span><span>給与 {report.payroll.toFixed(1)}</span><span>採用 {report.hiringCost.toFixed(1)}</span><span>平均適合度 {report.averageFit.toFixed(1)}</span></div>
+    <div className="history-summary"><span>月末 {report.headcountEnd}人</span><span>空席 {report.vacancyCount}席</span><span>給与 {report.payroll.toFixed(1)}</span><span>採用 {report.hiringCost.toFixed(1)}</span><span>適性検査 {report.assessmentCost.toFixed(1)}</span><span>平均適合度 {report.averageFit.toFixed(1)}</span></div>
     <p className="help-text">{month}か月目の記録を参照中。現在の会社は{reports.length}か月目のままです。不適合は表示適合度40未満の月末在籍者の割合です。</p>
   </section>
 }
