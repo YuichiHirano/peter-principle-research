@@ -28,3 +28,11 @@ describe('playback', () => {
     expect(reset.running).toBe(false)
   })
 })
+it('paired companies advance and reset together; identical policies agree', () => {
+  let playback: Playback = { ...initial(), comparison: createSimulation() }
+  for (let month = 0; month < 120; month++) playback = playbackReducer(playback, { type: 'step' })
+  expect(playback.comparison).toEqual(playback.simulation)
+  const reset = playbackReducer(playback, { type: 'reset' })
+  expect(reset.simulation.month).toBe(0)
+  expect(reset.comparison).toEqual(reset.simulation)
+})

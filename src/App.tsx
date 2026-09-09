@@ -7,12 +7,15 @@ import { createSimulation, getPositions } from './simulation/month'
 import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
+import { ComparisonPanel, type Company } from './features/results/ComparisonPanel'
 import { HistoryPanel } from './features/results/HistoryPanel'
 import { usePlayback } from './features/experiment/playback'
 
 export default function App() {
   const playback = usePlayback()
-  const { simulation, dispatch } = playback
+  const { dispatch } = playback
+  const [activeCompany, setActiveCompany] = useState<Company>('A')
+  const simulation = activeCompany === 'B' && playback.comparison ? playback.comparison : playback.simulation
   const organization = simulation.organization
   const defaultEmployee = organization.employees.find((employee) => employee.role === 'contributor' && employee.abilities.manager - employee.abilities.contributor >= 20) ?? organization.employees[0] ?? simulation.departures.at(-1)?.employee
   const [selectedId, setSelectedId] = useState(defaultEmployee?.id ?? '')
@@ -82,9 +85,11 @@ export default function App() {
         <main id="workspace" className="workspace">
           <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
 
-          <ExperimentSettings config={organization.config} policy={simulation.policy} onStart={(config, policy) => { const next = createSimulation(createOrganization(config), policy); dispatch({ type: 'replace', simulation: next }); resetView() }} />
+          <ExperimentSettings config={organization.config} policy={playback.simulation.policy} policyB={playback.comparison?.policy ?? playback.simulation.policy} onStart={(config, policy, policyB) => { const initial = createOrganization(config); dispatch({ type: 'replace', simulation: createSimulation(initial, policy), comparison: createSimulation(initial, policyB) }); resetView() }} />
           <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
 
+          <ComparisonPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} active={activeCompany} onSelect={(company, id) => { setActiveCompany(company); if (id) selectEmployee(id) }} />
+          <h2 className="active-company-heading">{activeCompany}社の詳しい記録</h2>
           <div className="overview-row" aria-label="組織の概要">
             <section className="overview-item"><div className="overview-label"><Users size={15} />月末の在籍人数</div><div className="overview-value">{headcount}<span>人</span></div><span className={`overview-detail ${capacity > headcount ? 'vacancy-summary' : ''}`}>定員 {capacity}人 · 空席 {capacity - headcount}席</span></section>
             <section className="overview-item"><div className="overview-label"><Layers3 size={15} />階層ごとの人数</div><div className="hierarchy-metric"><strong>{counts.executive}</strong><ArrowDown size={12} /><strong>{counts.manager}</strong><ArrowDown size={12} /><strong>{counts.contributor}</strong></div><span className="overview-detail">経営職 ・ 管理職 ・ 実務担当</span></section>
