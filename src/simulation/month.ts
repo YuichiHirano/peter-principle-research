@@ -1,6 +1,7 @@
 import { getCurrentFit, getFitBand } from '../domain/organization'
 import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
+import { DEFAULT_POLICY, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
 import { keyedUniform } from './random'
 
@@ -23,8 +24,8 @@ export function getPositions(organization: Organization): Position[] {
   ]
 }
 
-export function createSimulation(organization: Organization = createOrganization()): SimulationState {
-  return { month: 0, organization, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
+export function createSimulation(organization: Organization = createOrganization(), policy: Policy = DEFAULT_POLICY): SimulationState {
+  return { month: 0, organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
 
 /** Only observed current-role performance enters selection; no potential abilities. */
@@ -99,7 +100,10 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     const lowerRole = LOWER_ROLE[position.role]!
     const candidates = observations.filter((observation) => observation.role === lowerRole
       && people.get(observation.employeeId)?.role === lowerRole && !promotedIds.has(observation.employeeId))
-    const winner = selectPromotionCandidate(candidates)
+    const ordered = [...candidates].sort((a, b) => a.employeeId < b.employeeId ? -1 : 1)
+    const winner = state.policy.promotion === 'random'
+      ? ordered[Math.floor(keyedUniform(organization.config.seed, 'promotion-lottery', month, position.id) * ordered.length)]
+      : selectPromotionCandidate(candidates)
     if (!winner) continue
     const before = people.get(winner.employeeId)!
     const fromPosition = positions.find((slot) => slot.employeeId === before.id)!
@@ -110,7 +114,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     promotedIds.add(after.id)
     events.push({ id: `${month}:promotion:${after.id}`, month, kind: 'promotion', employee: after,
       fromRole: before.role, fromTeamId: before.teamId, fromPositionId: fromPosition.id, positionId: position.id,
-      observedScore: winner.score, candidateCount: candidates.length })
+      observedScore: winner.score, candidateCount: candidates.length, rule: state.policy.promotion })
   }
 
   const pendingHires = state.pendingHires.filter((hire) => hire.arrivalMonth > month)
@@ -155,7 +159,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
     vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
   return {
-    month, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
+    month, policy: state.policy, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
     totals: {
       grossOutput: state.totals.grossOutput + financials.grossOutput,
       payroll: state.totals.payroll + financials.payroll,

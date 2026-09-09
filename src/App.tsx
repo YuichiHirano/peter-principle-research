@@ -82,7 +82,7 @@ export default function App() {
         <main id="workspace" className="workspace">
           <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
 
-          <ExperimentSettings config={organization.config} onStart={(config) => { const next = createSimulation(createOrganization(config)); dispatch({ type: 'replace', simulation: next }); resetView() }} />
+          <ExperimentSettings config={organization.config} policy={simulation.policy} onStart={(config, policy) => { const next = createSimulation(createOrganization(config), policy); dispatch({ type: 'replace', simulation: next }); resetView() }} />
           <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
 
           <div className="overview-row" aria-label="組織の概要">

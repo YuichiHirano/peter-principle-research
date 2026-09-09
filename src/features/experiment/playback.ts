@@ -11,7 +11,7 @@ export function playbackReducer(state: Playback, action: PlaybackAction): Playba
     case 'play': return { ...state, running: state.simulation.month < state.limit }
     case 'pause': return { ...state, running: false }
     case 'speed': return PLAYBACK_SPEEDS.includes(action.speed as 1 | 4 | 12) ? { ...state, speed: action.speed } : state
-    case 'reset': return { ...state, running: false, simulation: createSimulation(createOrganization(state.simulation.organization.config)) }
+    case 'reset': return { ...state, running: false, simulation: createSimulation(createOrganization(state.simulation.organization.config), state.simulation.policy) }
     case 'replace': return { ...state, running: false, simulation: action.simulation }
     case 'tick': if (!state.running) return state
   }

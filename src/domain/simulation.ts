@@ -1,3 +1,4 @@
+import type { Policy, PromotionRule } from './policy'
 import type { Employee, Organization, Role } from './organization'
 
 export interface Position {
@@ -23,7 +24,7 @@ interface EventBase { readonly id: string; readonly month: number }
 
 export type SimulationEvent = EventBase & (
   | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string }
-  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number }
+  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule }
   | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
 )
@@ -50,6 +51,7 @@ export interface MonthlyReport extends Financials {
 export interface SimulationState {
   readonly month: number
   readonly organization: Organization
+  readonly policy: Policy
   readonly pendingHires: readonly PendingHire[]
   readonly departures: readonly { employee: Employee; month: number }[]
   readonly reports: readonly MonthlyReport[]
