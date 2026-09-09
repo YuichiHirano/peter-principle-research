@@ -34,7 +34,7 @@ npm run build   # TypeScriptの型検証と静的ファイルの生成
 npm run preview # dist/ のローカル確認
 ```
 
-公開用のファイルは `dist/` に生成されます。GitHub Pagesの公開workflowはPBI-006で追加予定です。`base: './'` でリポジトリ配下の相対アセット参照に対応する構成にしています。
+公開用のファイルは `dist/` に生成されます。GitHub Pagesの公開workflowを用意しました。[公開手順](docs/deployment.md)を参照してください。公開先は未設定です。`base: './'` でリポジトリ配下の相対アセット参照に対応する構成にしています。
 
 ## 設計・検証記録
 
