@@ -446,3 +446,13 @@ button.event-row:hover { background: #f4f7ee; }
   .event-counts { padding-left: 14px; padding-right: 14px; gap: 5px; }
   .event-row { padding-left: 14px; padding-right: 14px; }
 }
+
+/* Playback controls */
+.playback-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border: 1px solid #d5d9cb; background: white; border-radius: 8px; color: #4b6048; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.speed-control { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.speed-control select { border: 1px solid #d5d9cb; padding: 8px; border-radius: 6px; background: white; color: inherit; }
+.playback-status { font-size: 10px; border-radius: 4px; background: #e5e9da; padding: 3px 5px; }
+@media (max-width: 1250px) { .simulation-mode { display: none; } }
+@media (max-width: 650px) { .simulation-toolbar { flex-wrap: wrap; gap: 8px; } .playback-actions { width: 100%; margin: 0; justify-content: space-between; } .playback-actions button { font-size: 11px; } }

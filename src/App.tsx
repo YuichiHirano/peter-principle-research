@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
 import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
-import { advanceMonth, createSimulation, getPositions } from './simulation/month'
+import { getPositions } from './simulation/month'
 import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
+import { usePlayback } from './features/experiment/playback'
 
 export default function App() {
-  const [simulation, setSimulation] = useState(() => createSimulation())
+  const playback = usePlayback()
+  const { simulation, dispatch } = playback
   const organization = simulation.organization
   const defaultEmployee = organization.employees.find((employee) => employee.role === 'contributor' && employee.abilities.manager - employee.abilities.contributor >= 20) ?? organization.employees[0] ?? simulation.departures.at(-1)?.employee
   const [selectedId, setSelectedId] = useState(defaultEmployee?.id ?? '')
@@ -74,7 +76,7 @@ export default function App() {
         <main id="workspace" className="workspace">
           <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
 
-          <MonthlyPanel state={simulation} onAdvance={() => setSimulation((previous) => advanceMonth(previous))} />
+          <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
 
           <div className="overview-row" aria-label="組織の概要">
             <section className="overview-item"><div className="overview-label"><Users size={15} />月末の在籍人数</div><div className="overview-value">{headcount}<span>人</span></div><span className={`overview-detail ${capacity > headcount ? 'vacancy-summary' : ''}`}>定員 {capacity}人 · 空席 {capacity - headcount}席</span></section>
@@ -106,7 +108,7 @@ export default function App() {
       <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
         <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
         <div className="dialog-eyebrow">ABOUT THIS EXPERIMENT</div><h2 id="model-title">この会社の、前提。</h2><p className="dialog-intro">Peter Labは、モデル上の社員と組織を観察する実験室です。1か月ごとの成果と、人事異動を試せます。</p>
-        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は0.5</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず0.5になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>現在できること</dt><dd>1か月ずつ進める、成果・費用を見る、自然退職・昇進・入社を追うことができます。評価誤差、成長、不満による転職は後続で追加します。</dd></div><div><dt>月末に人が動き、翌月から仕事が変わる</dt><dd>月初の配置で成果と給与を計算し、その後に退職・昇進・入社を処理します。自然退職は年率6%の仮定です。管理職の空席を上位から実績順に埋め、実務担当の欠員は翌月末に外部採用で補います。</dd></div><div><dt>昇進は現在の役職での観測実績から</dt><dd>実務担当は本人の実成果、管理職は配下の定員1人当たり成果を0〜100の尺度に換算して選抜します。将来の役職の潜在能力は選抜に使いません。</dd></div><div><dt>成果とコストの単位</dt><dd>実務成果に上司と経営職の効果を掛けて会社の成果を計算します。月給は実務20・管理35・経営60、採用費は入社1人につき40。すべて実験上のコスト単位です。</dd></div></dl>
+        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は0.5</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず0.5になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>現在できること</dt><dd>再生・停止・速度変更・リセット、成果・費用を見る、自然退職・昇進・入社を追うことができます。評価誤差、成長、不満による転職は後続で追加します。</dd></div><div><dt>月末に人が動き、翌月から仕事が変わる</dt><dd>月初の配置で成果と給与を計算し、その後に退職・昇進・入社を処理します。自然退職は年率6%の仮定です。管理職の空席を上位から実績順に埋め、実務担当の欠員は翌月末に外部採用で補います。</dd></div><div><dt>昇進は現在の役職での観測実績から</dt><dd>実務担当は本人の実成果、管理職は配下の定員1人当たり成果を0〜100の尺度に換算して選抜します。将来の役職の潜在能力は選抜に使いません。</dd></div><div><dt>成果とコストの単位</dt><dd>実務成果に上司と経営職の効果を掛けて会社の成果を計算します。月給は実務20・管理35・経営60、採用費は入社1人につき40。すべて実験上のコスト単位です。</dd></div></dl>
         <div className="dialog-footnote">適合度はモデル内の値です。実在の社員や企業の成果を予測するものではありません。</div>
       </dialog>
     </div>

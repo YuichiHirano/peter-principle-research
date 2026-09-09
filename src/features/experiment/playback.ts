@@ -1,0 +1,30 @@
+import { useEffect, useReducer } from 'react'
+import type { SimulationState } from '../../domain/simulation'
+import { createOrganization } from '../../simulation/initialize'
+import { advanceMonth, createSimulation } from '../../simulation/month'
+
+export const PLAYBACK_SPEEDS = [1, 4, 12] as const
+export interface Playback { simulation: SimulationState; running: boolean; speed: number; limit: number }
+export type PlaybackAction = { type: 'play' | 'pause' | 'step' | 'tick' | 'reset' } | { type: 'speed'; speed: number } | { type: 'replace'; simulation: SimulationState }
+export function playbackReducer(state: Playback, action: PlaybackAction): Playback {
+  switch (action.type) {
+    case 'play': return { ...state, running: state.simulation.month < state.limit }
+    case 'pause': return { ...state, running: false }
+    case 'speed': return PLAYBACK_SPEEDS.includes(action.speed as 1 | 4 | 12) ? { ...state, speed: action.speed } : state
+    case 'reset': return { ...state, running: false, simulation: createSimulation(createOrganization(state.simulation.organization.config)) }
+    case 'replace': return { ...state, running: false, simulation: action.simulation }
+    case 'tick': if (!state.running) return state
+  }
+  if (state.simulation.month >= state.limit || (action.type === 'step' && state.running)) return state
+  const simulation = advanceMonth(state.simulation)
+  return { ...state, simulation, running: state.running && simulation.month < state.limit }
+}
+export function usePlayback() {
+  const [state, dispatch] = useReducer(playbackReducer, undefined, () => ({ simulation: createSimulation(), running: false, speed: 1, limit: 120 }))
+  useEffect(() => {
+    if (!state.running) return
+    const timer = window.setInterval(() => dispatch({ type: 'tick' }), 1000 / state.speed)
+    return () => window.clearInterval(timer)
+  }, [state.running, state.speed])
+  return { ...state, dispatch }
+}

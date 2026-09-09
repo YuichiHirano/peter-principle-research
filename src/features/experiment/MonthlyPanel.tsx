@@ -1,17 +1,23 @@
-import { ArrowRight, CalendarDays, ChevronRight, UserMinus, UserPlus, ArrowUpRight, CircleDashed } from 'lucide-react'
+import { ArrowRight, CalendarDays, ChevronRight, UserMinus, UserPlus, ArrowUpRight, CircleDashed, Play, Pause, RotateCcw } from 'lucide-react'
 import { ROLE_LABELS, type Organization } from '../../domain/organization'
 import type { MonthlyReport, SimulationEvent, SimulationState } from '../../domain/simulation'
+
+import type { Playback, PlaybackAction } from './playback'
+import { PLAYBACK_SPEEDS } from './playback'
 
 const number = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1, minimumFractionDigits: 1 })
 function format(value: number | undefined): string { return value === undefined ? '—' : number.format(value) }
 
-export function MonthlyPanel({ state, onAdvance }: { state: SimulationState; onAdvance: () => void }) {
+export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: SimulationState; playback: Playback & { dispatch: (action: PlaybackAction) => void }; onAdvance: () => void; onReset: () => void }) {
   const report = state.reports.at(-1)
   return <>
     <section className="simulation-toolbar" aria-label="時間の操作">
-      <div className="month-badge"><CalendarDays size={19} /><strong>{state.month}</strong><span>か月目</span></div>
+      <div className="month-badge"><CalendarDays size={19} /><strong>{state.month}</strong><span>/ {playback.limit}か月</span><span className="playback-status">{state.month >= playback.limit ? '完了' : playback.running ? '再生中' : '停止中'}</span></div>
       <div className="simulation-mode"><strong>実績順で昇進</strong><span>{state.month === 0 ? '初期配置からスタート' : '月末の配置を表示中'} · 採用は1か月待ち</span></div>
-      <button className="advance-button" onClick={onAdvance}>1か月進める<ArrowRight size={17} /></button>
+      <div className="playback-actions"><label className="speed-control">速度<select aria-label="再生速度" value={playback.speed} onChange={(event) => playback.dispatch({ type: 'speed', speed: Number(event.target.value) })}>{PLAYBACK_SPEEDS.map((speed) => <option key={speed} value={speed}>{speed}倍</option>)}</select></label>
+      <button className="advance-button" disabled={state.month >= playback.limit} onClick={() => playback.dispatch({ type: playback.running ? 'pause' : 'play' })}>{playback.running ? <Pause size={16} /> : <Play size={16} />}{playback.running ? '一時停止' : '再生'}</button>
+      <button className="secondary-button" disabled={playback.running || state.month >= playback.limit} onClick={onAdvance}>1か月進める<ArrowRight size={15} /></button>
+      <button className="icon-button" aria-label="同じ会社でやり直す" title="同じ会社でやり直す（0か月に戻ります）" onClick={onReset}><RotateCcw size={17} /></button></div>
     </section>
     <section className="monthly-panel" aria-label="月次の成果と費用">
       <div className="monthly-metrics">
@@ -40,7 +46,7 @@ export function MonthlyEvents({ report, organization, onSelect }: { report: Mont
     { kind: 'promotion', label: '昇進', Icon: ArrowUpRight },
     { kind: 'departure', label: '退職', Icon: UserMinus },
     { kind: 'hire', label: '入社', Icon: UserPlus },
-    { kind: 'vacancy', label: '空席', Icon: CircleDashed },
+    { kind: 'vacancy', label: '空席', Icon: CircleDashed, Play, Pause, RotateCcw },
   ] as const
   return <section className="events-panel" aria-label="今月の出来事">
     <div className="events-heading"><h2>今月の出来事</h2><span>{report ? `${report.month}か月目・月末の人事異動` : '時間を進めて観察'}</span></div>
