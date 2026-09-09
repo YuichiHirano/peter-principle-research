@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '0.2.0'
+export const MODEL_VERSION = '0.3.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]
@@ -27,6 +27,9 @@ export interface Team {
 export interface OrganizationConfig {
   readonly seed: string
   readonly correlation: number
+  readonly workLuck?: number
+  readonly performanceNoise?: number
+  readonly aptitudeNoise?: number
 }
 
 export interface Organization {

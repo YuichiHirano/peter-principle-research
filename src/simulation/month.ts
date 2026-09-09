@@ -4,7 +4,7 @@ import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservati
 import { DEFAULT_POLICY, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
 import { ASSESSMENT_COST, assessAptitude, observedCandidate, rankCandidates } from './assessment'
-import { keyedUniform } from './random'
+import { keyedNormal, keyedUniform } from './random'
 
 export const MONTHLY_DEPARTURE_RATE = 1 - (1 - 0.06) ** (1 / 12)
 export const SALARY: Readonly<Record<Role, number>> = { contributor: 20, manager: 35, executive: 60 }
@@ -35,11 +35,12 @@ export function selectPromotionCandidate(candidates: readonly PerformanceObserva
   return [...candidates].sort((a, b) => b.score - a.score || (a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0))[0]
 }
 
-export function measurePerformance(organization: Organization): { grossOutput: number; payroll: number; observations: PerformanceObservation[] } {
+export function measurePerformance(organization: Organization, month = 1): { grossOutput: number; payroll: number; observations: PerformanceObservation[] } {
   const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
   const executive = organization.employees.find((employee) => employee.role === 'executive')
   const executiveMultiplier = executive ? 0.9 + 0.2 * executive.abilities.executive / 100 : 0.85
   const observations: PerformanceObservation[] = []
+  const observe = (employeeId: string, role: Role, output: number, rawScore: number) => observations.push({ employeeId, role, output, rawScore, score: Math.min(100, Math.max(0, rawScore + (organization.config.performanceNoise ?? 0) * keyedNormal(organization.config.seed, 'performance-measurement', month, employeeId, role))) })
   let grossOutput = 0
   let contributorCapacity = 0
   for (const team of organization.teams) {
@@ -50,14 +51,15 @@ export function measurePerformance(organization: Organization): { grossOutput: n
     for (const id of team.memberIds) {
       const employee = id ? people.get(id) : undefined
       if (!employee) continue
-      const output = employee.abilities.contributor * managerMultiplier * executiveMultiplier
+      const luck = Math.min(2, Math.max(0, 1 + (organization.config.workLuck ?? 0) / 100 * keyedNormal(organization.config.seed, 'work-luck', month, employee.id)))
+      const output = employee.abilities.contributor * managerMultiplier * executiveMultiplier * luck
       teamOutput += output
-      observations.push({ employeeId: employee.id, role: 'contributor', score: output / 1.32 })
+      observe(employee.id, 'contributor', output, output / 1.32)
     }
-    if (manager) observations.push({ employeeId: manager.id, role: 'manager', score: team.memberIds.length ? teamOutput / (team.memberIds.length * 1.32) : 0 })
+    if (manager) observe(manager.id, 'manager', teamOutput, team.memberIds.length ? teamOutput / (team.memberIds.length * 1.32) : 0)
     grossOutput += teamOutput
   }
-  if (executive) observations.push({ employeeId: executive.id, role: 'executive', score: contributorCapacity ? grossOutput / (contributorCapacity * 1.32) : 0 })
+  if (executive) observe(executive.id, 'executive', grossOutput, contributorCapacity ? grossOutput / (contributorCapacity * 1.32) : 0)
   const payroll = organization.employees.reduce((total, employee) => total + SALARY[employee.role], 0)
   return { grossOutput, payroll, observations }
 }
@@ -76,7 +78,7 @@ export function advanceMonth(state: SimulationState): SimulationState {
 export function resolveMonth(state: SimulationState, externalDepartures: readonly ExternalDeparture[]): SimulationState {
   const month = state.month + 1
   const organization = state.organization
-  const { grossOutput, payroll, observations } = measurePerformance(organization)
+  const { grossOutput, payroll, observations } = measurePerformance(organization, month)
   const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
   const positions = getPositions(organization).map((position) => ({ ...position }))
   const events: SimulationEvent[] = []
@@ -108,7 +110,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
       const person = people.get(candidate.employeeId)!
       const result = observedCandidate(candidate, person.name)
       if (weights.aptitude > 0) {
-        const estimatedAptitude = assessAptitude(organization.config.seed, month, person, position.role)
+        const estimatedAptitude = assessAptitude(organization.config.seed, month, person, position.role, organization.config.aptitudeNoise ?? 10)
         assessmentCost += ASSESSMENT_COST
         return { ...result, estimatedAptitude, totalScore: weights.performance * result.performance + weights.aptitude * estimatedAptitude }
       }

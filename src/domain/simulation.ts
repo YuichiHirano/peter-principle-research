@@ -18,6 +18,8 @@ export interface PerformanceObservation {
   readonly employeeId: string
   readonly role: Role
   readonly score: number
+  readonly output?: number
+  readonly rawScore?: number
 }
 
 export interface CandidateEvaluation {

@@ -61,6 +61,9 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
     throw new RangeError('シードは1〜128文字で指定してください。')
   }
 
+  for (const [label, value, max] of [['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
+    if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
+  }
   const employees: Employee[] = Array.from({ length: 111 }, (_, index) => {
     const id = employeeId(index)
     const role: Role = index === 0 ? 'executive' : index <= 10 ? 'manager' : 'contributor'
