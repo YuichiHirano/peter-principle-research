@@ -467,3 +467,13 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .history-slider { display: flex; align-items: center; gap: 12px; margin: 20px 0 12px; font-size: 12px; } .history-slider input { flex: 1; min-width: 60px; accent-color: #58724c; }
 .history-summary { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; } .help-text { font-size: 11px; color: #7a8274; line-height: 1.8; }
 @media (max-width: 650px) { .history-charts { grid-template-columns: 1fr; gap: 16px; } .history-chart svg { max-height: 100px; } }
+
+.settings-panel { background: #f6f7f0; border: 1px solid #dce2d1; border-radius: 10px; margin: 18px 0; }
+.settings-panel summary { cursor: pointer; padding: 18px 20px; font-size: 13px; font-weight: 600; } .settings-panel summary span { margin-left: 20px; font-size: 11px; font-weight: 400; color: #78846b; }
+.settings-panel form { padding: 6px 20px 20px; }
+.number-control { max-width: 650px; padding: 12px 0; } .number-control label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 15px; }
+.number-control input[type=number] { width: 85px; padding: 8px; border: 1px solid #d1d9c6; border-radius: 6px; background: white; }
+.number-control input[type=range] { width: 100%; accent-color: #58724c; margin: 12px 0; }
+.number-control small { display: block; color: #7a8271; font-size: 11px; line-height: 1.8; }
+.settings-actions { display: flex; align-items: center; gap: 20px; justify-content: space-between; } .settings-actions p { font-size: 11px; color: #7a8271; line-height: 1.8; } .settings-actions button { flex-shrink: 0; }
+@media (max-width: 650px) { .settings-actions { align-items: stretch; flex-direction: column; gap: 8px; } }
