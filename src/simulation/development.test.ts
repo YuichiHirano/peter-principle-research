@@ -23,3 +23,17 @@ it('a promotion learns the month-start role and historical abilities are immutab
   const snapshot = JSON.stringify(next.reports[0]!.employees)
   expect(JSON.stringify(resolveMonth(next, []).reports[0]!.employees)).toBe(snapshot)
 })
+it('training trades current work and cost for next-role development; zero is neutral', () => {
+  const org = createOrganization({ seed: 'training', correlation: .5, growthEnabled: true, learningRate: 1 })
+  const baseline = resolveMonth(createSimulation(org), [])
+  const zero = resolveMonth(createSimulation(org, { promotion: 'performance', trainingTime: 0 }), [])
+  expect(zero.organization).toEqual(baseline.organization)
+  expect(zero.totals).toEqual(baseline.totals)
+  const trained = resolveMonth(createSimulation(org, { promotion: 'performance', trainingTime: .2, trainingDirection: 'next' }), [])
+  expect(trained.totals.trainingCost).toBe(222)
+  expect(trained.totals.grossOutput).toBeLessThan(baseline.totals.grossOutput)
+  const employee = trained.organization.employees.find((person) => person.id === 'E012')!
+  expect(employee.abilities.manager).toBeGreaterThan(org.employees.find((person) => person.id === employee.id)!.abilities.manager)
+  expect(trained.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score).toBeLessThan(baseline.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score)
+  for (const allocation of trained.reports[0]!.allocations) expect(allocation.work + allocation.training + allocation.learning + allocation.gaming).toBeCloseTo(1)
+})

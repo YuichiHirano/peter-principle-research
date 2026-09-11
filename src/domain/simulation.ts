@@ -22,6 +22,16 @@ export interface PerformanceObservation {
   readonly rawScore?: number
 }
 
+export interface TimeAllocation {
+  readonly employeeId: string
+  readonly work: number
+  readonly training: number
+  readonly learning: number
+  readonly gaming: number
+  readonly trainingRole: Role
+  readonly trainingCost: number
+}
+
 export interface CandidateEvaluation {
   readonly employeeId: string
   readonly name: string
@@ -46,6 +56,7 @@ export interface Financials {
   readonly payroll: number
   readonly hiringCost: number
   readonly assessmentCost: number
+  readonly trainingCost: number
   readonly totalCost: number
   readonly netOutput: number
 }
@@ -58,6 +69,7 @@ export interface MonthlyReport extends Financials {
   readonly mismatchRate: number
   readonly averageFit: number
   readonly employees: readonly Employee[]
+  readonly allocations: readonly TimeAllocation[]
   readonly observations: readonly PerformanceObservation[]
   readonly events: readonly SimulationEvent[]
 }
