@@ -14,6 +14,7 @@ export interface Employee {
   readonly name: string
   readonly role: Role
   readonly teamId: string | null
+  readonly learningFactor?: number
   readonly abilities: Readonly<Record<Role, number>>
 }
 
@@ -30,6 +31,9 @@ export interface OrganizationConfig {
   readonly workLuck?: number
   readonly performanceNoise?: number
   readonly aptitudeNoise?: number
+  readonly growthEnabled?: boolean
+  readonly learningRate?: number
+  readonly learningVariation?: number
 }
 
 export interface Organization {

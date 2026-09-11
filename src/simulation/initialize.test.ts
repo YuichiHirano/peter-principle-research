@@ -50,11 +50,11 @@ describe('initial organization', () => {
     expect(keyedUniform('seed', 'ab', 'c')).not.toBe(keyedUniform('seed', 'a', 'bc'))
   })
 
-  it('changes abilities, but not the initial placement, for a different seed', () => {
+  it('changes abilities and learning traits, but not the initial placement, for a different seed', () => {
     const a = createOrganization()
     const b = createOrganization({ ...DEFAULT_CONFIG, seed: 'other-world' })
-    expect(b.employees.map(({ abilities: _abilities, ...employee }) => employee))
-      .toEqual(a.employees.map(({ abilities: _abilities, ...employee }) => employee))
+    expect(b.employees.map(({ id, name, role, teamId }) => ({ id, name, role, teamId })))
+      .toEqual(a.employees.map(({ id, name, role, teamId }) => ({ id, name, role, teamId })))
     expect(b.employees.map((employee) => employee.abilities))
       .not.toEqual(a.employees.map((employee) => employee.abilities))
   })

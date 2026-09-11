@@ -3,6 +3,7 @@ import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
 import { DEFAULT_POLICY, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
+import { developEmployee } from './development'
 import { aggregatePerformance } from './evaluation'
 import { ASSESSMENT_COST, assessAptitude, observedCandidate, rankCandidates } from './assessment'
 import { keyedNormal, keyedUniform } from './random'
@@ -29,7 +30,7 @@ export function getPositions(organization: Organization): Position[] {
 export function createSimulation(organization: Organization = createOrganization(), policy: Policy = DEFAULT_POLICY): SimulationState {
   if (![1, 3, 12].includes(policy.evaluationWindow ?? 1)) throw new RangeError('評価期間は1・3・12か月から選んでください。')
   promotionWeights(policy)
-  return { month: 0, organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
+  return { month: 0, organization, initialOrganization: organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
 
 /** Only observed current-role performance enters selection; no potential abilities. */
@@ -162,6 +163,10 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
       role: position.role, teamId: position.teamId, arrivalMonth: pending?.arrivalMonth ?? null })
   }
 
+  for (const before of organization.employees) {
+    const current = people.get(before.id)
+    if (current) people.set(before.id, developEmployee(current, before.role, organization.config))
+  }
   const nextOrganization: Organization = {
     ...organization,
     employees: [...people.values()],
@@ -173,12 +178,12 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   }
   const financials: Financials = { grossOutput, payroll, hiringCost, assessmentCost, totalCost: payroll + hiringCost + assessmentCost, netOutput: grossOutput - payroll - hiringCost - assessmentCost }
   const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
-    headcountEnd: people.size,
+    headcountEnd: people.size, employees: nextOrganization.employees,
     mismatchRate: people.size ? [...people.values()].filter((person) => getFitBand(getCurrentFit(person)) === 'low').length / people.size : 0,
     averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
     vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
   return {
-    month, policy: state.policy, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
+    month, policy: state.policy, initialOrganization: state.initialOrganization, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
     totals: {
       grossOutput: state.totals.grossOutput + financials.grossOutput,
       payroll: state.totals.payroll + financials.payroll,

@@ -1,0 +1,25 @@
+import { expect, it } from 'vitest'
+import { createOrganization } from './initialize'
+import { createSimulation, resolveMonth } from './month'
+import { developEmployee } from './development'
+it('zero learning equals the fixed-ability model and learning traits persist', () => {
+  const org = createOrganization(), person = org.employees[11]!
+  expect(developEmployee(person, person.role, { ...org.config, growthEnabled: true, learningRate: 0 })).toBe(person)
+  const grown = developEmployee(person, person.role, { ...org.config, growthEnabled: true, learningRate: 1 })
+  expect(grown.abilities.contributor).toBeCloseTo(person.abilities.contributor + person.learningFactor! * (1 - person.abilities.contributor / 100))
+  expect(grown.abilities.manager).toBe(person.abilities.manager)
+  expect(grown.learningFactor).toBe(person.learningFactor)
+  expect(developEmployee({ ...person, abilities: { ...person.abilities, contributor: 100 } }, 'contributor', { ...org.config, growthEnabled: true }).abilities.contributor).toBe(100)
+})
+it('a promotion learns the month-start role and historical abilities are immutable', () => {
+  const state = createSimulation(createOrganization({ seed: 'growth', correlation: .5, growthEnabled: true, learningRate: 1 }))
+  const next = resolveMonth(state, [{ kind: 'natural-departure', employeeId: 'E003' }])
+  const event = next.reports[0]!.events.find((item) => item.kind === 'promotion')!
+  if (event.kind !== 'promotion') throw Error('promotion expected')
+  const before = state.organization.employees.find((item) => item.id === event.employee.id)!
+  const after = next.organization.employees.find((item) => item.id === before.id)!
+  expect(after.abilities.contributor).toBeGreaterThan(before.abilities.contributor)
+  expect(after.abilities.manager).toBe(before.abilities.manager)
+  const snapshot = JSON.stringify(next.reports[0]!.employees)
+  expect(JSON.stringify(resolveMonth(next, []).reports[0]!.employees)).toBe(snapshot)
+})

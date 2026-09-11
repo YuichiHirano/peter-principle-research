@@ -57,6 +57,7 @@ export interface MonthlyReport extends Financials {
   readonly vacancyCount: number
   readonly mismatchRate: number
   readonly averageFit: number
+  readonly employees: readonly Employee[]
   readonly observations: readonly PerformanceObservation[]
   readonly events: readonly SimulationEvent[]
 }
@@ -65,6 +66,7 @@ export interface SimulationState {
   readonly month: number
   readonly organization: Organization
   readonly policy: Policy
+  readonly initialOrganization: Organization
   readonly pendingHires: readonly PendingHire[]
   readonly departures: readonly { employee: Employee; month: number }[]
   readonly reports: readonly MonthlyReport[]

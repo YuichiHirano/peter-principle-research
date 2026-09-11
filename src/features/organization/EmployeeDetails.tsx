@@ -25,6 +25,8 @@ export function EmployeeDetails({ employee, team, departedMonth, state }: Props)
   const aggregate = observation && lastObservationReport && state ? aggregatePerformance(state.reports.filter((report) => report.month < lastObservationReport.month), observation, state.policy.evaluationWindow ?? 1) : undefined
   const assessmentEvent = state?.reports.flatMap((report) => report.events).reverse().find((event) => event.kind === 'promotion' && event.candidates.some((candidate) => candidate.employeeId === employee.id && candidate.estimatedAptitude !== null))
   const assessment = assessmentEvent?.kind === 'promotion' ? assessmentEvent.candidates.find((candidate) => candidate.employeeId === employee.id) : undefined
+  const initial = state?.initialOrganization.employees.find((person) => person.id === employee.id)
+  const trajectory = [ ...(initial ? [{ month: 0, employee: initial }] : []), ...(state?.reports.flatMap((report) => { const person = report.employees.find((item) => item.id === employee.id); return person ? [{ month: report.month, employee: person }] : [] }) ?? []) ]
   const currentFit = getCurrentFit(employee)
   const fitBand = getFitBand(currentFit)
   const strongestRole = ROLES.reduce((best, role) => employee.abilities[role] > employee.abilities[best] ? role : best)
@@ -61,6 +63,7 @@ export function EmployeeDetails({ employee, team, departedMonth, state }: Props)
         ? `${employee.name.split(' ')[0]}さんは、${ROLE_LABELS[strongestRole]}の適性が現在の役職より${Math.round(gap)}ポイント高くなっています。`
         : `この社員の適性は${ROLE_LABELS[strongestRole]}で最も高く、現在の役職との差は${Math.round(gap)}ポイントです。`}</p></div></div>
 
+      <details className="employee-history"><summary>能力の歩み（{trajectory.length}時点）</summary><p className="help-text">学習特性 {employee.learningFactor?.toFixed(2) ?? '1.00'}倍。月初の役職での経験が月末に反映されます。</p><div className="decision-table" tabIndex={0}><table><caption>月末の能力。0か月目は初期値。</caption><thead><tr><th>月</th><th>役職</th><th>実務</th><th>管理</th><th>経営</th></tr></thead><tbody>{trajectory.map(({ month, employee: person }) => <tr key={month}><td>{month}</td><td>{ROLE_LABELS[person.role]}</td>{ROLES.map((role) => <td key={role}>{person.abilities[role].toFixed(1)}</td>)}</tr>)}</tbody></table></div></details>
       <div className="latent-note"><CircleHelp size={15} /><p>表示はモデル内の潜在能力です。人事評価や実際の業績を表す値ではありません。</p></div>
     </aside>
   )
