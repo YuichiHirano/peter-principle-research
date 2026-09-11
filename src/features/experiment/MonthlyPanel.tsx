@@ -37,7 +37,7 @@ export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: S
 function eventText(event: SimulationEvent, organization: Organization): { title: string; detail: string } {
   const teamLabel = (id: string | null) => organization.teams.find((team) => team.id === id)?.name ?? '経営チーム'
   if (event.kind === 'departure') return { title: `${event.employee.name} が自然退職`, detail: `${ROLE_LABELS[event.employee.role]} · ${teamLabel(event.employee.teamId)} · 月末に退職` }
-  if (event.kind === 'promotion') return { title: `${event.employee.name} が${ROLE_LABELS[event.employee.role]}に昇進`, detail: `${ROLE_LABELS[event.fromRole]} → ${ROLE_LABELS[event.employee.role]} · ${teamLabel(event.fromTeamId)} → ${teamLabel(event.employee.teamId)} · ${PROMOTION_LABELS[event.rule]} · 現職評価 ${format(event.observedScore)} / 100 · 候補${event.candidateCount}人` }
+  if (event.kind === 'promotion') return { title: `${event.employee.name} が${ROLE_LABELS[event.employee.role]}に昇進`, detail: `${ROLE_LABELS[event.fromRole]} → ${ROLE_LABELS[event.employee.role]} · ${teamLabel(event.fromTeamId)} → ${teamLabel(event.employee.teamId)} · ${PROMOTION_LABELS[event.rule]} · 現職評価 ${format(event.observedScore)} / 100 · 候補${event.candidateCount}人 · 評価窓${event.evaluationWindow}か月 · 本人の観測${event.candidates.find((candidate) => candidate.employeeId === event.employee.id)?.observedMonths ?? 1}か月` }
   if (event.kind === 'hire') return { title: `${event.employee.name} が入社`, detail: `${teamLabel(event.employee.teamId)} · 採用費 ${event.cost} · 翌月から稼働` }
   return { title: `${teamLabel(event.teamId)} · ${ROLE_LABELS[event.role]}の空席`, detail: event.arrivalMonth ? `${event.arrivalMonth}か月目の月末に入社予定 · 現在は欠員` : '昇進できる候補者を待っています' }
 }

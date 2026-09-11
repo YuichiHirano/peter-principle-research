@@ -3,6 +3,7 @@ import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState } from '../domain/simulation'
 import { DEFAULT_POLICY, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
+import { aggregatePerformance } from './evaluation'
 import { ASSESSMENT_COST, assessAptitude, observedCandidate, rankCandidates } from './assessment'
 import { keyedNormal, keyedUniform } from './random'
 
@@ -26,6 +27,7 @@ export function getPositions(organization: Organization): Position[] {
 }
 
 export function createSimulation(organization: Organization = createOrganization(), policy: Policy = DEFAULT_POLICY): SimulationState {
+  if (![1, 3, 12].includes(policy.evaluationWindow ?? 1)) throw new RangeError('評価期間は1・3・12か月から選んでください。')
   promotionWeights(policy)
   return { month: 0, organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
@@ -108,7 +110,8 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     const weights = promotionWeights(state.policy)
     const evidence = candidates.map((candidate) => {
       const person = people.get(candidate.employeeId)!
-      const result = observedCandidate(candidate, person.name)
+      const aggregate = aggregatePerformance(state.reports, candidate, state.policy.evaluationWindow ?? 1)
+      const result = { ...observedCandidate(candidate, person.name), ...aggregate, totalScore: aggregate.performance }
       if (weights.aptitude > 0) {
         const estimatedAptitude = assessAptitude(organization.config.seed, month, person, position.role, organization.config.aptitudeNoise ?? 10)
         assessmentCost += ASSESSMENT_COST
@@ -130,7 +133,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     promotedIds.add(after.id)
     events.push({ id: `${month}:promotion:${after.id}`, month, kind: 'promotion', employee: after,
       fromRole: before.role, fromTeamId: before.teamId, fromPositionId: fromPosition.id, positionId: position.id,
-      observedScore: winner.performance, candidateCount: candidates.length, rule: state.policy.promotion, candidates: evidence })
+      observedScore: winner.performance, candidateCount: candidates.length, rule: state.policy.promotion, candidates: evidence, evaluationWindow: state.policy.evaluationWindow ?? 1, policy: { ...state.policy } })
   }
 
   const pendingHires = state.pendingHires.filter((hire) => hire.arrivalMonth > month)

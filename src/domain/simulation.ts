@@ -36,7 +36,7 @@ interface EventBase { readonly id: string; readonly month: number }
 
 export type SimulationEvent = EventBase & (
   | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string }
-  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[] }
+  | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[]; readonly evaluationWindow: number; readonly policy: Policy }
   | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
 )
