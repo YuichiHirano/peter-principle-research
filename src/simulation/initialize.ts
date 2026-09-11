@@ -6,6 +6,7 @@ import {
   type OrganizationConfig,
   type Role,
 } from '../domain/organization'
+import { HIGH_ABILITY_THRESHOLD } from './market'
 import { createPreferences } from './wellbeing'
 import { keyedNormal } from './random'
 
@@ -49,6 +50,7 @@ export function createEmployee(
     name: `${FAMILY_NAMES[nameIndex % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(nameIndex / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`,
     role,
     teamId,
+    highAbility: toAbilityScore(latent.contributor) >= HIGH_ABILITY_THRESHOLD,
     preferences: createPreferences(config, id),
     satisfaction: 65,
     promotionMisses: 0,
@@ -67,7 +69,7 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
   }
 
   if (![36, 120, 240].includes(config.duration ?? 120)) throw new RangeError('実験期間は36・120・240か月から選んでください。')
-  for (const [label, value, max] of [['昇進の希望', config.promotionPreference ?? .5, 1], ['報酬の希望', config.payPreference ?? .5, 1], ['専門性の希望', config.specialtyPreference ?? .5, 1], ['評価への反応', config.behaviorResponse ?? 0, 1], ['能力開発との整合性', config.developmentAlignment ?? 1, 1], ['平均学習速度', config.learningRate ?? 0.6, 5], ['学習速度の個人差', config.learningVariation ?? 0.3, 1], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
+  for (const [label, value, max] of [['オファー頻度', config.offerRate ?? 0, 1], ['社外の待遇', config.marketPay ?? 1.2, 3], ['転職の負担', config.switchingCost ?? 10, 40], ['市場評価の誤差', config.marketNoise ?? 10, 50], ['昇進の希望', config.promotionPreference ?? .5, 1], ['報酬の希望', config.payPreference ?? .5, 1], ['専門性の希望', config.specialtyPreference ?? .5, 1], ['評価への反応', config.behaviorResponse ?? 0, 1], ['能力開発との整合性', config.developmentAlignment ?? 1, 1], ['平均学習速度', config.learningRate ?? 0.6, 5], ['学習速度の個人差', config.learningVariation ?? 0.3, 1], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
     if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
   }
   const employees: Employee[] = Array.from({ length: 111 }, (_, index) => {

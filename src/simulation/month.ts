@@ -3,6 +3,7 @@ import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState, TimeAllocation } from '../domain/simulation'
 import { DEFAULT_POLICY, learningRewardShare, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
+import { decideOffer, marketOffers } from './market'
 import { BASE_SALARY, updateWellbeing } from './wellbeing'
 import { allocateTime } from './allocation'
 import { developEmployee } from './development'
@@ -103,15 +104,19 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   const promotedIds = new Set<string>()
   const departedIds = new Set<string>()
 
-  for (const external of [...externalDepartures].sort((a, b) => a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0)) {
+  const naturalIds = new Set(externalDepartures.map((item) => item.employeeId))
+  const offers = marketOffers(organization, month).filter((offer) => !naturalIds.has(offer.employeeId)).map((offer) => decideOffer(people.get(offer.employeeId)!, offer, organization.config.switchingCost ?? 10))
+  const allDepartures: ExternalDeparture[] = [...externalDepartures, ...offers.filter((offer) => offer.accepted).map((offer): ExternalDeparture => ({ kind: 'voluntary-departure', employeeId: offer.employeeId, offer }))]
+  for (const external of [...allDepartures].sort((a, b) => a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0)) {
     const employee = people.get(external.employeeId)
     const position = positions.find((slot) => slot.employeeId === external.employeeId)
     if (!employee || !position || departedIds.has(employee.id)) throw new Error(`退職対象の社員が重複しているか在籍していません: ${external.employeeId}`)
     position.employeeId = null
     people.delete(employee.id)
     departedIds.add(employee.id)
-    departures.push({ employee, month })
-    events.push({ id: `${month}:departure:${employee.id}`, month, kind: 'departure', employee, positionId: position.id })
+    const reason = external.kind === 'natural-departure' ? 'natural' : 'voluntary'
+    departures.push({ employee, month, reason, ...(external.offer ? { offer: external.offer } : {}) })
+    events.push({ id: `${month}:departure:${employee.id}`, month, kind: 'departure', employee, positionId: position.id, reason, ...(external.offer ? { offer: external.offer } : {}) })
   }
 
   const promotionPositions = positions.filter((position) => position.role !== 'contributor')
@@ -199,7 +204,12 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   }
   const financials: Financials = { grossOutput, payroll, hiringCost, assessmentCost, trainingCost, totalCost: payroll + hiringCost + assessmentCost + trainingCost, netOutput: grossOutput - payroll - hiringCost - assessmentCost - trainingCost }
   const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
-    headcountEnd: people.size, averageSatisfaction: people.size ? [...people.values()].reduce((sum, person) => sum + (person.satisfaction ?? 65), 0) / people.size : 0, averageKpi: observations.length ? observations.reduce((sum, item) => sum + item.score, 0) / observations.length : 0, employees: nextOrganization.employees, allocations,
+    headcountEnd: people.size, offers,
+    voluntaryDepartures: allDepartures.filter((item) => item.kind === 'voluntary-departure').length,
+    naturalDepartures: allDepartures.filter((item) => item.kind === 'natural-departure').length,
+    highAbilityDepartures: allDepartures.filter((item) => item.kind === 'voluntary-departure' && organization.employees.find((person) => person.id === item.employeeId)?.highAbility).length,
+    highAbilityPersonMonths: organization.employees.filter((person) => person.highAbility).length,
+    averageSatisfaction: people.size ? [...people.values()].reduce((sum, person) => sum + (person.satisfaction ?? 65), 0) / people.size : 0, averageKpi: observations.length ? observations.reduce((sum, item) => sum + item.score, 0) / observations.length : 0, employees: nextOrganization.employees, allocations,
     mismatchRate: people.size ? [...people.values()].filter((person) => getFitBand(getCurrentFit(person)) === 'low').length / people.size : 0,
     averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
     vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }

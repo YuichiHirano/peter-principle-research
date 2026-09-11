@@ -33,6 +33,9 @@ export interface TimeAllocation {
   readonly trainingCost: number
 }
 
+export interface MarketOffer { readonly employeeId: string; readonly month: number; readonly role: Role; readonly marketScore: number; readonly pay: number }
+export interface OfferDecision extends MarketOffer { readonly outsideSatisfaction: number; readonly currentSatisfaction: number; readonly switchingCost: number; readonly advantage: number; readonly accepted: boolean }
+
 export interface CandidateEvaluation {
   readonly employeeId: string
   readonly name: string
@@ -49,7 +52,7 @@ export interface CandidateEvaluation {
 interface EventBase { readonly id: string; readonly month: number }
 
 export type SimulationEvent = EventBase & (
-  | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string }
+  | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string; readonly reason: 'natural' | 'voluntary'; readonly offer?: OfferDecision }
   | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[]; readonly evaluationWindow: number; readonly policy: Policy }
   | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
@@ -74,6 +77,11 @@ export interface MonthlyReport extends Financials {
   readonly averageFit: number
   readonly averageKpi: number
   readonly averageSatisfaction: number
+  readonly voluntaryDepartures: number
+  readonly naturalDepartures: number
+  readonly highAbilityDepartures: number
+  readonly highAbilityPersonMonths: number
+  readonly offers: readonly OfferDecision[]
   readonly employees: readonly Employee[]
   readonly allocations: readonly TimeAllocation[]
   readonly observations: readonly PerformanceObservation[]
@@ -86,12 +94,13 @@ export interface SimulationState {
   readonly policy: Policy
   readonly initialOrganization: Organization
   readonly pendingHires: readonly PendingHire[]
-  readonly departures: readonly { employee: Employee; month: number }[]
+  readonly departures: readonly { employee: Employee; month: number; reason: 'natural' | 'voluntary'; offer?: OfferDecision }[]
   readonly reports: readonly MonthlyReport[]
   readonly totals: Financials
 }
 
 export interface ExternalDeparture {
-  readonly kind: 'natural-departure'
+  readonly kind: 'natural-departure' | 'voluntary-departure'
+  readonly offer?: OfferDecision
   readonly employeeId: string
 }

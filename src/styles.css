@@ -509,3 +509,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .horizon-panel { margin: 18px 0; padding: 16px 20px; border: 1px solid #dce2d1; border-radius: 10px; background: white; } .horizon-panel summary { font-size: 12px; cursor: pointer; margin-bottom: 8px; }
 
 .employee-wellbeing { padding: 14px 0; border-top: 1px solid #e0e5d9; } .employee-wellbeing h3 { font-size: 14px; font-weight: 500; } .employee-wellbeing summary { cursor: pointer; font-size: 11px; } .employee-wellbeing dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; padding: 5px 0; }
+
+.turnover-panel { background: #f8f5ee; border: 1px solid #e4ddcd; border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
