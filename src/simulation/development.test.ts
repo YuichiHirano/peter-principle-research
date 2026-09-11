@@ -37,3 +37,16 @@ it('training trades current work and cost for next-role development; zero is neu
   expect(trained.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score).toBeLessThan(baseline.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score)
   for (const allocation of trained.reports[0]!.allocations) expect(allocation.work + allocation.training + allocation.learning + allocation.gaming).toBeCloseTo(1)
 })
+it('misaligned incentives can raise KPI while reducing output and genuine learning', () => {
+  const original = createOrganization({ seed: 'gaming', correlation: .5, growthEnabled: true, learningRate: 1, behaviorResponse: 0, developmentAlignment: 0 })
+  const org = { ...original, employees: original.employees.map((person) => ({ ...person, abilities: { contributor: 10, manager: 10, executive: 10 } })) }
+  const policy = { promotion: 'performance' as const, performanceReward: 0, learningReward: 100 }
+  const baseline = resolveMonth(createSimulation(org, policy), [])
+  const misaligned = resolveMonth(createSimulation({ ...org, config: { ...org.config, behaviorResponse: 1 } }, policy), [])
+  const aligned = resolveMonth(createSimulation({ ...org, config: { ...org.config, behaviorResponse: 1, developmentAlignment: 1 } }, policy), [])
+  expect(misaligned.totals.grossOutput).toBeLessThan(baseline.totals.grossOutput)
+  expect(misaligned.reports[0]!.averageKpi).toBeGreaterThan(baseline.reports[0]!.averageKpi)
+  expect(misaligned.organization.employees[11]!.abilities.contributor).toBeLessThan(aligned.organization.employees[11]!.abilities.contributor)
+  expect(misaligned.reports[0]!.allocations[11]!.gaming).toBeCloseTo(.4)
+  expect(baseline.reports[0]!.allocations[11]!.work).toBe(1)
+})

@@ -1,5 +1,5 @@
 import type { Organization, Role } from '../domain/organization'
-import type { Policy } from '../domain/policy'
+import { learningRewardShare, type Policy } from '../domain/policy'
 import type { MonthlyReport, TimeAllocation } from '../domain/simulation'
 const NEXT_ROLE: Record<Role, Role> = { contributor: 'manager', manager: 'executive', executive: 'executive' }
 export function allocateTime(organization: Organization, policy: Policy, reports: readonly MonthlyReport[] = []): TimeAllocation[] {
@@ -10,6 +10,9 @@ export function allocateTime(organization: Organization, policy: Policy, reports
   }
   return organization.employees.map((person) => {
     const training = policy.trainingTarget === 'candidates' && !candidates.has(person.id) ? 0 : policy.trainingTime ?? 0
-    return { employeeId: person.id, work: 1 - training, training, learning: 0, gaming: 0, trainingRole: policy.trainingDirection === 'next' ? NEXT_ROLE[person.role] : person.role, trainingCost: training * 10 }
+    const adaptive = (1 - training) * .4 * (organization.config.behaviorResponse ?? 0) * learningRewardShare(policy)
+    const learning = adaptive * (organization.config.developmentAlignment ?? 1)
+    const gaming = adaptive - learning
+    return { employeeId: person.id, work: 1 - training - adaptive, training, learning, gaming, trainingRole: policy.trainingDirection === 'next' ? NEXT_ROLE[person.role] : person.role, trainingCost: training * 10 }
   })
 }

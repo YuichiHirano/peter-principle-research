@@ -34,6 +34,8 @@ export interface OrganizationConfig {
   readonly growthEnabled?: boolean
   readonly learningRate?: number
   readonly learningVariation?: number
+  readonly behaviorResponse?: number
+  readonly developmentAlignment?: number
 }
 
 export interface Organization {

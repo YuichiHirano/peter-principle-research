@@ -20,6 +20,7 @@ export interface PerformanceObservation {
   readonly score: number
   readonly output?: number
   readonly rawScore?: number
+  readonly kpi?: number
 }
 
 export interface TimeAllocation {
@@ -68,6 +69,7 @@ export interface MonthlyReport extends Financials {
   readonly vacancyCount: number
   readonly mismatchRate: number
   readonly averageFit: number
+  readonly averageKpi: number
   readonly employees: readonly Employee[]
   readonly allocations: readonly TimeAllocation[]
   readonly observations: readonly PerformanceObservation[]

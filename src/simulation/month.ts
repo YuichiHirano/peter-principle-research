@@ -1,7 +1,7 @@
 import { getCurrentFit, getFitBand } from '../domain/organization'
 import type { Employee, Organization, Role } from '../domain/organization'
 import type { ExternalDeparture, Financials, MonthlyReport, PerformanceObservation, Position, SimulationEvent, SimulationState, TimeAllocation } from '../domain/simulation'
-import { DEFAULT_POLICY, promotionWeights, type Policy } from '../domain/policy'
+import { DEFAULT_POLICY, learningRewardShare, promotionWeights, type Policy } from '../domain/policy'
 import { createEmployee, createOrganization } from './initialize'
 import { allocateTime } from './allocation'
 import { developEmployee } from './development'
@@ -32,6 +32,7 @@ export function createSimulation(organization: Organization = createOrganization
   if (![1, 3, 12].includes(policy.evaluationWindow ?? 1)) throw new RangeError('評価期間は1・3・12か月から選んでください。')
   if (!Number.isFinite(policy.trainingTime ?? 0) || (policy.trainingTime ?? 0) < 0 || (policy.trainingTime ?? 0) > .5) throw new RangeError('研修時間は0〜50%で指定してください。')
   promotionWeights(policy)
+  learningRewardShare(policy)
   return { month: 0, organization, initialOrganization: organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
 
@@ -40,13 +41,18 @@ export function selectPromotionCandidate(candidates: readonly PerformanceObserva
   return [...candidates].sort((a, b) => b.score - a.score || (a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0))[0]
 }
 
-export function measurePerformance(organization: Organization, month = 1, allocations: readonly TimeAllocation[] = []): { grossOutput: number; payroll: number; observations: PerformanceObservation[] } {
+export function measurePerformance(organization: Organization, month = 1, allocations: readonly TimeAllocation[] = [], policy: Policy = DEFAULT_POLICY): { grossOutput: number; payroll: number; observations: PerformanceObservation[] } {
   const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
   const executive = organization.employees.find((employee) => employee.role === 'executive')
   const workingTime = (id: string) => allocations.find((item) => item.employeeId === id)?.work ?? 1
   const executiveMultiplier = executive ? workingTime(executive.id) === 1 ? 0.9 + 0.2 * executive.abilities.executive / 100 : 0.85 + (0.05 + 0.2 * executive.abilities.executive / 100) * workingTime(executive.id) : 0.85
   const observations: PerformanceObservation[] = []
-  const observe = (employeeId: string, role: Role, output: number, rawScore: number) => observations.push({ employeeId, role, output, rawScore, score: Math.min(100, Math.max(0, rawScore + (organization.config.performanceNoise ?? 0) * keyedNormal(organization.config.seed, 'performance-measurement', month, employeeId, role))) })
+  const observe = (employeeId: string, role: Role, output: number, rawScore: number) => {
+    const allocation = allocations.find((item) => item.employeeId === employeeId)
+    const bonus = allocation ? 100 * learningRewardShare(policy) * (allocation.learning + allocation.gaming) : 0
+    const kpi = Math.min(100, Math.max(0, rawScore + bonus))
+    observations.push({ employeeId, role, output, rawScore, kpi, score: Math.min(100, Math.max(0, kpi + (organization.config.performanceNoise ?? 0) * keyedNormal(organization.config.seed, 'performance-measurement', month, employeeId, role))) })
+  }
   let grossOutput = 0
   let contributorCapacity = 0
   for (const team of organization.teams) {
@@ -86,7 +92,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   const organization = state.organization
   const allocations = allocateTime(organization, state.policy, state.reports)
   const trainingCost = allocations.reduce((sum, item) => sum + item.trainingCost, 0)
-  const { grossOutput, payroll, observations } = measurePerformance(organization, month, allocations)
+  const { grossOutput, payroll, observations } = measurePerformance(organization, month, allocations, state.policy)
   const people = new Map(organization.employees.map((employee) => [employee.id, employee]))
   const positions = getPositions(organization).map((position) => ({ ...position }))
   const events: SimulationEvent[] = []
@@ -172,7 +178,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     const current = people.get(before.id)
     if (current) {
       const allocation = allocations.find((item) => item.employeeId === before.id)!
-      const currentExposure = allocation.work + (allocation.trainingRole === before.role ? 4 * allocation.training : 0)
+      const currentExposure = allocation.work + 4 * allocation.learning + (allocation.trainingRole === before.role ? 4 * allocation.training : 0)
       let developed = developEmployee(current, before.role, organization.config, currentExposure)
       if (allocation.trainingRole !== before.role) developed = developEmployee(developed, allocation.trainingRole, organization.config, 4 * allocation.training)
       people.set(before.id, developed)
@@ -189,7 +195,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
   }
   const financials: Financials = { grossOutput, payroll, hiringCost, assessmentCost, trainingCost, totalCost: payroll + hiringCost + assessmentCost + trainingCost, netOutput: grossOutput - payroll - hiringCost - assessmentCost - trainingCost }
   const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
-    headcountEnd: people.size, employees: nextOrganization.employees, allocations,
+    headcountEnd: people.size, averageKpi: observations.length ? observations.reduce((sum, item) => sum + item.score, 0) / observations.length : 0, employees: nextOrganization.employees, allocations,
     mismatchRate: people.size ? [...people.values()].filter((person) => getFitBand(getCurrentFit(person)) === 'low').length / people.size : 0,
     averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
     vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
