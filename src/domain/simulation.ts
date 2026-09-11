@@ -73,6 +73,7 @@ export interface MonthlyReport extends Financials {
   readonly mismatchRate: number
   readonly averageFit: number
   readonly averageKpi: number
+  readonly averageSatisfaction: number
   readonly employees: readonly Employee[]
   readonly allocations: readonly TimeAllocation[]
   readonly observations: readonly PerformanceObservation[]

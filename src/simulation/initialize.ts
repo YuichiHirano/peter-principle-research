@@ -6,6 +6,7 @@ import {
   type OrganizationConfig,
   type Role,
 } from '../domain/organization'
+import { createPreferences } from './wellbeing'
 import { keyedNormal } from './random'
 
 const FAMILY_NAMES = ['佐藤', '鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田']
@@ -48,6 +49,9 @@ export function createEmployee(
     name: `${FAMILY_NAMES[nameIndex % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(nameIndex / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`,
     role,
     teamId,
+    preferences: createPreferences(config, id),
+    satisfaction: 65,
+    promotionMisses: 0,
     learningFactor: Math.exp((config.learningVariation ?? 0.3) * keyedNormal(config.seed, 'learning-trait', id) - (config.learningVariation ?? 0.3) ** 2 / 2),
     abilities: {
       contributor: toAbilityScore(latent.contributor),
@@ -63,7 +67,7 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
   }
 
   if (![36, 120, 240].includes(config.duration ?? 120)) throw new RangeError('実験期間は36・120・240か月から選んでください。')
-  for (const [label, value, max] of [['評価への反応', config.behaviorResponse ?? 0, 1], ['能力開発との整合性', config.developmentAlignment ?? 1, 1], ['平均学習速度', config.learningRate ?? 0.6, 5], ['学習速度の個人差', config.learningVariation ?? 0.3, 1], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
+  for (const [label, value, max] of [['昇進の希望', config.promotionPreference ?? .5, 1], ['報酬の希望', config.payPreference ?? .5, 1], ['専門性の希望', config.specialtyPreference ?? .5, 1], ['評価への反応', config.behaviorResponse ?? 0, 1], ['能力開発との整合性', config.developmentAlignment ?? 1, 1], ['平均学習速度', config.learningRate ?? 0.6, 5], ['学習速度の個人差', config.learningVariation ?? 0.3, 1], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
     if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
   }
   const employees: Employee[] = Array.from({ length: 111 }, (_, index) => {

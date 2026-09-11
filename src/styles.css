@@ -507,3 +507,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .advanced-settings { border-top: 1px solid #dce2d1; margin-top: 15px; } .advanced-settings summary { padding: 15px 0; } .check-control { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 10px 0; } .check-control input { accent-color: #58724c; } .employee-history { margin: 15px 0; border-top: 1px solid #e0e5d9; padding-top: 12px; } .employee-history summary { font-size: 12px; cursor: pointer; }
 
 .horizon-panel { margin: 18px 0; padding: 16px 20px; border: 1px solid #dce2d1; border-radius: 10px; background: white; } .horizon-panel summary { font-size: 12px; cursor: pointer; margin-bottom: 8px; }
+
+.employee-wellbeing { padding: 14px 0; border-top: 1px solid #e0e5d9; } .employee-wellbeing h3 { font-size: 14px; font-weight: 500; } .employee-wellbeing summary { cursor: pointer; font-size: 11px; } .employee-wellbeing dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; padding: 5px 0; }

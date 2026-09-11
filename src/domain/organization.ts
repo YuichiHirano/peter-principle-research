@@ -15,6 +15,11 @@ export interface Employee {
   readonly role: Role
   readonly teamId: string | null
   readonly learningFactor?: number
+  readonly preferences?: Readonly<{ promotion: number; pay: number; specialty: number }>
+  readonly satisfaction?: number
+  readonly promotionMisses?: number
+  readonly lastPromotionMonth?: number
+  readonly satisfactionFactors?: Readonly<{ pay: number; career: number; work: number; specialty: number; expectedPay: number; actualPay: number; missedPromotions: number }>
   readonly abilities: Readonly<Record<Role, number>>
 }
 
@@ -37,6 +42,9 @@ export interface OrganizationConfig {
   readonly learningVariation?: number
   readonly behaviorResponse?: number
   readonly developmentAlignment?: number
+  readonly promotionPreference?: number
+  readonly payPreference?: number
+  readonly specialtyPreference?: number
 }
 
 export interface Organization {
