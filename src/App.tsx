@@ -9,6 +9,7 @@ import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
 import { ComparisonPanel, type Company } from './features/results/ComparisonPanel'
+import { HorizonPanel } from './features/results/HorizonPanel'
 import { HistoryPanel } from './features/results/HistoryPanel'
 import { usePlayback } from './features/experiment/playback'
 
@@ -100,6 +101,7 @@ export default function App() {
             <section className="overview-item fit-distribution"><div className="overview-label">適合度の分布<span className="tiny-label">{headcount}人</span></div><div className="distribution-bar" aria-hidden="true">{(['high', 'medium', 'low'] as const).map((band) => <span key={band} className={`fit-${band}`} style={{ width: `${headcount ? fitCounts[band] / headcount * 100 : 0}%` }} />)}</div><div className="distribution-labels">{(['high', 'medium', 'low'] as const).map((band) => <span key={band}><i className={`legend-dot fit-${band}`} />{FIT_LABELS[band]}<strong>{fitCounts[band]}</strong></span>)}</div></section>
           </div>
 
+          <HorizonPanel reports={simulation.reports} onSelect={setSelectedMonth} />
           <HistoryPanel reports={simulation.reports} selectedMonth={selectedMonth} onSelect={setSelectedMonth} />
 
           <div className="explorer-layout">

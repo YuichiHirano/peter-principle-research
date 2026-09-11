@@ -62,6 +62,7 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
     throw new RangeError('シードは1〜128文字で指定してください。')
   }
 
+  if (![36, 120, 240].includes(config.duration ?? 120)) throw new RangeError('実験期間は36・120・240か月から選んでください。')
   for (const [label, value, max] of [['評価への反応', config.behaviorResponse ?? 0, 1], ['能力開発との整合性', config.developmentAlignment ?? 1, 1], ['平均学習速度', config.learningRate ?? 0.6, 5], ['学習速度の個人差', config.learningVariation ?? 0.3, 1], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
     if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
   }

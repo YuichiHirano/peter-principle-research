@@ -28,6 +28,7 @@ export interface Team {
 export interface OrganizationConfig {
   readonly seed: string
   readonly correlation: number
+  readonly duration?: 36 | 120 | 240
   readonly workLuck?: number
   readonly performanceNoise?: number
   readonly aptitudeNoise?: number

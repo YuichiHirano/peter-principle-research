@@ -36,3 +36,13 @@ it('paired companies advance and reset together; identical policies agree', () =
   expect(reset.simulation.month).toBe(0)
   expect(reset.comparison).toEqual(reset.simulation)
 })
+it('a 36-month horizon stops with the same prefix as a 240-month experiment', async () => {
+  const { createOrganization } = await import('../../simulation/initialize')
+  const short = createSimulation(createOrganization({ seed: 'horizon', correlation: .5, duration: 36, growthEnabled: true }))
+  let playback = playbackReducer(initial(), { type: 'replace', simulation: short })
+  let long = createSimulation(createOrganization({ ...short.organization.config, duration: 240 }))
+  for (let month = 0; month < 36; month++) { playback = playbackReducer(playback, { type: 'step' }); long = advanceMonth(long) }
+  expect(playback.limit).toBe(36)
+  expect(playback.simulation.reports).toEqual(long.reports)
+  expect(playbackReducer(playback, { type: 'step' })).toBe(playback)
+})

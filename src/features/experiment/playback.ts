@@ -12,7 +12,7 @@ export function playbackReducer(state: Playback, action: PlaybackAction): Playba
     case 'pause': return { ...state, running: false }
     case 'speed': return PLAYBACK_SPEEDS.includes(action.speed as 1 | 4 | 12) ? { ...state, speed: action.speed } : state
     case 'reset': return { ...state, running: false, simulation: createSimulation(createOrganization(state.simulation.organization.config), state.simulation.policy), comparison: state.comparison ? createSimulation(createOrganization(state.simulation.organization.config), state.comparison.policy) : undefined }
-    case 'replace': return { ...state, running: false, simulation: action.simulation, comparison: action.comparison }
+    case 'replace': return { ...state, running: false, limit: action.simulation.organization.config.duration ?? 120, simulation: action.simulation, comparison: action.comparison }
     case 'tick': if (!state.running) return state
   }
   if (state.simulation.month >= state.limit || (action.type === 'step' && state.running)) return state
