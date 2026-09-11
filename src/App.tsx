@@ -4,6 +4,7 @@ import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/or
 import { createOrganization } from './simulation/initialize'
 import { ExperimentSettings } from './features/experiment/ExperimentSettings'
 import { createSimulation, getPositions } from './simulation/month'
+import type { DisplayMode } from './features/organization/display'
 import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
@@ -19,6 +20,7 @@ export default function App() {
   const organization = simulation.organization
   const defaultEmployee = organization.employees.find((employee) => employee.role === 'contributor' && employee.abilities.manager - employee.abilities.contributor >= 20) ?? organization.employees[0] ?? simulation.departures.at(-1)?.employee
   const [selectedId, setSelectedId] = useState(defaultEmployee?.id ?? '')
+  const [displayMode, setDisplayMode] = useState<DisplayMode>('potential')
   const [view, setView] = useState<'map' | 'list'>('map')
   const [query, setQuery] = useState('')
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null)
@@ -33,6 +35,7 @@ export default function App() {
   const counts = { executive: 0, manager: 0, contributor: 0 }
   for (const person of organization.employees) counts[person.role] += 1
   const latestReport = simulation.reports.at(-1)
+  const observedScores = Object.fromEntries(organization.employees.map((person) => [person.id, latestReport?.observations.find((item) => item.employeeId === person.id && item.role === person.role)?.score]))
   const viewedReport = simulation.reports.find((report) => report.month === selectedMonth) ?? latestReport
   const fitCounts = organization.employees.reduce<Record<FitBand, number>>((counts, person) => {
     counts[getFitBand(getCurrentFit(person))] += 1
@@ -103,15 +106,15 @@ export default function App() {
             <div className="organization-column">
             <section className="organization-panel" aria-label="組織の表示">
               <div className="organization-toolbar"><div className="view-switch" aria-label="表示形式"><button className={view === 'map' ? 'active' : ''} onClick={() => setView('map')} aria-pressed={view === 'map'}><Network size={15} />マップ</button><button className={view === 'list' ? 'active' : ''} onClick={() => setView('list')} aria-pressed={view === 'list'}><List size={15} />一覧</button></div><label className="search-field"><Search size={15} /><input type="search" placeholder="社員を探す…" aria-label="社員を検索" value={query} onChange={(event) => setQuery(event.target.value)} /></label><button className="icon-button reset-button" aria-label="検索と選択をリセット" title="検索と選択をリセット（時間は戻りません）" onClick={resetView}><RotateCcw size={15} /></button></div>
-              <div className="map-subheader"><div><span className="map-title">サンプル組織</span><span className="subtle-separator">/</span><span>在籍 {headcount}人</span></div><span className="viewing-badge"><span />潜在能力を表示</span></div>
+              <label className="display-control">組織図の数値<select aria-label="組織図の数値" value={displayMode} onChange={(event) => setDisplayMode(event.target.value as DisplayMode)}><option value="potential">役職適合度（潜在値）</option><option value="observed">観測評価（会社に見える値）</option></select></label><div className="map-subheader"><div><span className="map-title">サンプル組織</span><span className="subtle-separator">/</span><span>在籍 {headcount}人</span></div><span className="viewing-badge"><span />{displayMode === 'potential' ? '潜在能力を表示' : '現職の直近月の観測を表示'}</span></div>
               {query && <div className="search-status" role="status">{matchingCount}人が一致{view === 'map' ? ' · 一致する社員を強調しています' : ''}{matchingCount === 0 && '。名前・社員ID・役職をお試しください。'}</div>}
-              {view === 'map' ? <OrganizationMap organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} /> : <EmployeeList organization={organization} selectedId={selectedId} query={query} onSelect={selectEmployee} />}
-              <div className="map-legend"><span>役職との適合度</span><span><i className="legend-dot fit-high" />高い <small>70–100</small></span><span><i className="legend-dot fit-medium" />中程度 <small>40–69</small></span><span><i className="legend-dot fit-low" />低い <small>0–39</small></span><span className="vacant-legend">− 空席</span></div>
+              {view === 'map' ? <OrganizationMap organization={organization} selectedId={selectedId} query={query} mode={displayMode} scores={observedScores} onSelect={selectEmployee} /> : <EmployeeList organization={organization} selectedId={selectedId} query={query} mode={displayMode} scores={observedScores} onSelect={selectEmployee} />}
+              <div className="map-legend"><span>{displayMode === 'potential' ? '役職との適合度' : '観測評価 / 100'}</span><span><i className="legend-dot fit-high" />高い <small>70–100</small></span><span><i className="legend-dot fit-medium" />中程度 <small>40–69</small></span><span><i className="legend-dot fit-low" />低い <small>0–39</small></span><span className="vacant-legend">− 空席</span></div>
             </section>
             <MonthlyEvents report={viewedReport} organization={organization} onSelect={selectEmployee} />
             </div>
 
-            {employee ? <EmployeeDetails employee={employee} team={selectedTeam} departedMonth={activeEmployee ? undefined : departure?.month} /> : <aside className="employee-details">社員を選んで詳細を確認できます。</aside>}
+            {employee ? <EmployeeDetails state={simulation} employee={employee} team={selectedTeam} departedMonth={activeEmployee ? undefined : departure?.month} /> : <aside className="employee-details">社員を選んで詳細を確認できます。</aside>}
           </div>
 
           <div className="observation-note"><span className="observation-icon"><Info size={17} /></span><div><strong>「仕事ができる」は、役割によって変わる。</strong><p>今の役職との適合度が低くても、別の役職では強みを発揮するかもしれません。</p></div><span className="observation-label">観察のヒント</span></div>

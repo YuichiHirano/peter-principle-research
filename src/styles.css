@@ -496,3 +496,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .seed-controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; } .seed-controls label { display: grid; gap: 8px; font-size: 12px; flex: 1; } .seed-controls input { min-width: 0; padding: 10px; border: 1px solid #d1d9c6; border-radius: 7px; } .result-metadata code { overflow-wrap: anywhere; }
 
 .environment-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; } @media(max-width:900px) { .environment-grid { grid-template-columns: 1fr; gap: 0; } }
+
+.fit-unobserved { background: #f0f1ed; color: #92988b; } .display-control { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-bottom: 1px solid #eef0e8; font-size: 11px; } .display-control select { padding: 7px; border: 1px solid #dce2d1; border-radius: 6px; background: white; color: #5b6c4f; max-width: 100%; }
+.observed-evidence { border-top: 1px solid #e8ece2; padding: 15px 0; } .observed-evidence h3 { font-size: 12px; } .observed-evidence dl { margin: 0; } .observed-evidence dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 10px; } .observed-evidence dd { margin: 0; text-align: right; } .observed-evidence dt { color: #858d7a; }
