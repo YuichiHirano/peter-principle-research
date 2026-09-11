@@ -5,7 +5,7 @@ import { DEFAULT_POLICY, learningRewardShare, promotionWeights, type Policy } fr
 import { createEmployee, createOrganization } from './initialize'
 import { allocateTime } from './allocation'
 import { developEmployee } from './development'
-import { aggregatePerformance } from './evaluation'
+import { aggregatePerformance, estimateGrowth } from './evaluation'
 import { ASSESSMENT_COST, assessAptitude, observedCandidate, rankCandidates } from './assessment'
 import { keyedNormal, keyedUniform } from './random'
 
@@ -123,11 +123,12 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     const evidence = candidates.map((candidate) => {
       const person = people.get(candidate.employeeId)!
       const aggregate = aggregatePerformance(state.reports, candidate, state.policy.evaluationWindow ?? 1)
-      const result = { ...observedCandidate(candidate, person.name), ...aggregate, totalScore: aggregate.performance }
+      const growth = estimateGrowth(state.reports, candidate)
+      const result = { ...observedCandidate(candidate, person.name), ...aggregate, ...growth, totalScore: weights.performance * aggregate.performance + weights.growth * growth.estimatedGrowth }
       if (weights.aptitude > 0) {
         const estimatedAptitude = assessAptitude(organization.config.seed, month, person, position.role, organization.config.aptitudeNoise ?? 10)
         assessmentCost += ASSESSMENT_COST
-        return { ...result, estimatedAptitude, totalScore: weights.performance * result.performance + weights.aptitude * estimatedAptitude }
+        return { ...result, estimatedAptitude, totalScore: weights.performance * result.performance + weights.aptitude * estimatedAptitude + weights.growth * growth.estimatedGrowth }
       }
       return result
     })

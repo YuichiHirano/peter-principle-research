@@ -10,7 +10,7 @@ import {
 } from '../../domain/organization'
 
 import type { SimulationState } from '../../domain/simulation'
-import { aggregatePerformance } from '../../simulation/evaluation'
+import { aggregatePerformance, estimateGrowth } from '../../simulation/evaluation'
 
 interface Props {
   employee: Employee
@@ -23,6 +23,7 @@ export function EmployeeDetails({ employee, team, departedMonth, state }: Props)
   const lastObservationReport = state?.reports.slice().reverse().find((report) => report.observations.some((item) => item.employeeId === employee.id))
   const observation = lastObservationReport?.observations.find((item) => item.employeeId === employee.id)
   const aggregate = observation && lastObservationReport && state ? aggregatePerformance(state.reports.filter((report) => report.month < lastObservationReport.month), observation, state.policy.evaluationWindow ?? 1) : undefined
+  const growth = observation && lastObservationReport && state ? estimateGrowth(state.reports.filter((report) => report.month < lastObservationReport.month), observation) : undefined
   const assessmentEvent = state?.reports.flatMap((report) => report.events).reverse().find((event) => event.kind === 'promotion' && event.candidates.some((candidate) => candidate.employeeId === employee.id && candidate.estimatedAptitude !== null))
   const assessment = assessmentEvent?.kind === 'promotion' ? assessmentEvent.candidates.find((candidate) => candidate.employeeId === employee.id) : undefined
   const initial = state?.initialOrganization.employees.find((person) => person.id === employee.id)
@@ -48,7 +49,7 @@ export function EmployeeDetails({ employee, team, departedMonth, state }: Props)
         <div className="score-track"><span className={`score-fill fit-${fitBand}`} style={{ width: `${currentFit}%` }} /></div>
       </div>
 
-      <section className="observed-evidence" aria-label="会社が観測した評価"><h3>会社に見えている評価</h3><dl><div><dt>直近の観測</dt><dd>{observation ? `${observation.score.toFixed(1)} / 100` : '未観測'}</dd></div><div><dt>評価した時点・役職</dt><dd>{observation ? `${lastObservationReport!.month}か月目 · ${ROLE_LABELS[observation.role]}` : '稼働後に評価されます'}</dd></div><div><dt>{state?.policy.evaluationWindow ?? 1}か月窓の平均</dt><dd>{aggregate ? `${aggregate.performance.toFixed(1)}（実観測${aggregate.observedMonths}か月）` : '未観測'}</dd></div><div><dt>上位職の適性推定</dt><dd>{assessment && assessmentEvent?.kind === 'promotion' ? `${assessment.estimatedAptitude!.toFixed(1)} · ${ROLE_LABELS[assessmentEvent.employee.role]}（${assessmentEvent.month}か月目）` : '未受検'}</dd></div></dl><p className="help-text">観測評価と潜在能力は別の値です。推定適性は検査した当時の値です。</p></section>
+      <section className="observed-evidence" aria-label="会社が観測した評価"><h3>会社に見えている評価</h3><dl><div><dt>直近の観測</dt><dd>{observation ? `${observation.score.toFixed(1)} / 100` : '未観測'}</dd></div><div><dt>評価した時点・役職</dt><dd>{observation ? `${lastObservationReport!.month}か月目 · ${ROLE_LABELS[observation.role]}` : '稼働後に評価されます'}</dd></div><div><dt>{state?.policy.evaluationWindow ?? 1}か月窓の平均</dt><dd>{aggregate ? `${aggregate.performance.toFixed(1)}（実観測${aggregate.observedMonths}か月）` : '未観測'}</dd></div><div><dt>成長の見込み（推定）</dt><dd>{growth ? `${growth.estimatedGrowth.toFixed(1)} / 100 · ${growth.growthObservationMonths}観測${growth.growthSlope === null ? '（履歴不足の中立値）' : ''}` : '未観測'}</dd></div><div><dt>上位職の適性推定</dt><dd>{assessment && assessmentEvent?.kind === 'promotion' ? `${assessment.estimatedAptitude!.toFixed(1)} · ${ROLE_LABELS[assessmentEvent.employee.role]}（${assessmentEvent.month}か月目）` : '未受検'}</dd></div></dl><p className="help-text">観測評価と潜在能力は別の値です。推定適性は検査した当時の値です。成長推定には測定誤差や学習機会・上司の変化も入ります。</p></section>
       <section className="ability-section" aria-label="役職別の適性">
         <div className="section-label"><h3>役職ごとの適性</h3><span>潜在値</span></div>
         <p className="section-description">役割が変わると、活きる強みも変わります。</p>

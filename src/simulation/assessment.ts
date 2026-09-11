@@ -10,5 +10,5 @@ export function rankCandidates(candidates: readonly CandidateEvaluation[]): Cand
   return [...candidates].sort((a, b) => b.totalScore - a.totalScore || (a.employeeId < b.employeeId ? -1 : a.employeeId > b.employeeId ? 1 : 0))
 }
 export function observedCandidate(observation: PerformanceObservation, name: string): CandidateEvaluation {
-  return { employeeId: observation.employeeId, name, role: observation.role, performance: observation.score, estimatedAptitude: null, totalScore: observation.score, observedMonths: 1 }
+  return { employeeId: observation.employeeId, name, role: observation.role, performance: observation.score, estimatedAptitude: null, estimatedGrowth: 50, growthSlope: null, growthObservationMonths: 1, totalScore: observation.score, observedMonths: 1 }
 }

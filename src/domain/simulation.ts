@@ -39,6 +39,9 @@ export interface CandidateEvaluation {
   readonly role: Role
   readonly performance: number
   readonly estimatedAptitude: number | null
+  readonly estimatedGrowth: number
+  readonly growthSlope: number | null
+  readonly growthObservationMonths: number
   readonly totalScore: number
   readonly observedMonths: number
 }
