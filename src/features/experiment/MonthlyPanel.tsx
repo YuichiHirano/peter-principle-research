@@ -24,7 +24,7 @@ export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: S
     <section className="monthly-panel" aria-label="月次の成果と費用">
       <div className="monthly-metrics">
         <div><span>今月の実成果</span><strong>{format(report?.grossOutput)}</strong><small>{report ? `${report.month}か月目・月初の${report.headcountStart}人で稼働` : '時間を進めると計算します'}</small></div>
-        <div><span>今月の費用</span><strong>{format(report?.totalCost)}</strong><small>給与 {format(report?.payroll)} ＋ 採用 {format(report?.hiringCost)} ＋ 適性検査 {format(report?.assessmentCost)} ＋ 研修 {format(report?.trainingCost)}</small></div>
+        <div><span>今月の費用</span><strong>{format(report?.totalCost)}</strong><small>給与 {format(report?.payroll)}（うち実績連動 {format(report?.bonusPay)}） ＋ 採用 {format(report?.hiringCost)} ＋ 適性検査 {format(report?.assessmentCost)} ＋ 研修 {format(report?.trainingCost)}</small></div>
         <div><span>今月の純成果</span><strong className={report && report.netOutput < 0 ? 'negative-value' : 'positive-value'}>{format(report?.netOutput)}</strong><small>実成果 − すべての費用</small></div>
         <div><span>累積純成果</span><strong>{state.month ? format(state.totals.netOutput) : '—'}</strong><small>{state.month ? `1〜${state.month}か月目の合計` : 'コスト単位で比較します'}</small></div>
       </div>

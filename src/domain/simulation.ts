@@ -23,6 +23,8 @@ export interface PerformanceObservation {
   readonly kpi?: number
 }
 
+export interface Compensation { readonly employeeId: string; readonly basePay: number; readonly performancePay: number; readonly totalPay: number }
+
 export interface TimeAllocation {
   readonly employeeId: string
   readonly work: number
@@ -61,6 +63,7 @@ export type SimulationEvent = EventBase & (
 export interface Financials {
   readonly grossOutput: number
   readonly payroll: number
+  readonly bonusPay: number
   readonly hiringCost: number
   readonly assessmentCost: number
   readonly trainingCost: number
@@ -84,6 +87,7 @@ export interface MonthlyReport extends Financials {
   readonly offers: readonly OfferDecision[]
   readonly employees: readonly Employee[]
   readonly allocations: readonly TimeAllocation[]
+  readonly compensation: readonly Compensation[]
   readonly observations: readonly PerformanceObservation[]
   readonly events: readonly SimulationEvent[]
 }
