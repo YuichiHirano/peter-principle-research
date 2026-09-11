@@ -1,4 +1,5 @@
 import { ArrowRight, CalendarDays, ChevronRight, UserMinus, UserPlus, ArrowUpRight, CircleDashed, Play, Pause, RotateCcw } from 'lucide-react'
+import { PromotionDecision } from './PromotionDecision'
 import { PROMOTION_LABELS } from '../../domain/policy'
 import { ROLE_LABELS, type Organization } from '../../domain/organization'
 import type { MonthlyReport, SimulationEvent, SimulationState } from '../../domain/simulation'
@@ -57,7 +58,7 @@ export function MonthlyEvents({ report, organization, onSelect }: { report: Mont
         const { title, detail } = eventText(event, organization)
         const Icon = types.find((item) => item.kind === event.kind)!.Icon
         const content = <><span className={`event-symbol event-${event.kind}`}><Icon size={16} /></span><span className="event-copy"><strong>{title}</strong><small>{detail}</small></span>{event.kind !== 'vacancy' && <ChevronRight size={14} />}</>
-        return <li key={event.id}>{event.kind === 'vacancy' ? <div className="event-row">{content}</div> : <button className="event-row" onClick={() => onSelect(event.employee.id)}>{content}</button>}</li>
+        return <li key={event.id}>{event.kind === 'vacancy' ? <div className="event-row">{content}</div> : <button className="event-row" onClick={() => onSelect(event.employee.id)}>{content}</button>}{event.kind === 'promotion' && <PromotionDecision event={event} onSelect={onSelect} />}</li>
       })}</ol>}
     <p className="events-footnote">成果・給与は月初の配置で計算。昇進と入社による新しい役割・給与は、翌月から反映されます。</p>
   </section>

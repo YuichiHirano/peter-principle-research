@@ -22,3 +22,10 @@ it('selection records the same rolling mean used to select the winner', () => {
   expect(candidate.performance).toBe(aggregatePerformance(state.reports, current, 3).performance)
   expect(candidate.observedMonths).toBe(3)
 })
+it('promotion evidence remains unchanged after later months and policy changes', () => {
+  const original = resolveMonth(createSimulation(), [{ kind: 'natural-departure', employeeId: 'E003' }])
+  const snapshot = JSON.stringify(original.reports[0]!.events)
+  let later = { ...original, policy: { promotion: 'aptitude' as const, evaluationWindow: 12 as const } }
+  for (let month = 0; month < 4; month++) later = { ...resolveMonth(later, []), policy: later.policy }
+  expect(JSON.stringify(later.reports[0]!.events)).toBe(snapshot)
+})
