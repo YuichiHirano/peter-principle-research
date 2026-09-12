@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '0.3.0'
+export const MODEL_VERSION = '1.0.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]
@@ -33,6 +33,8 @@ export interface Team {
 }
 
 export interface OrganizationConfig {
+  readonly scenarioId?: string
+  readonly scenarioVersion?: number
   readonly seed: string
   readonly correlation: number
   readonly duration?: 36 | 120 | 240

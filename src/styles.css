@@ -529,3 +529,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .batch-distribution { margin: 18px 0; border: 1px solid #e3e9e0; padding: 14px; border-radius: 8px; }
 .batch-distribution figcaption { font-size: 12px; margin-bottom: 14px; }
 .batch-distribution svg { width: 100%; max-height: 170px; font-size: 11px; fill: #596753; overflow: visible; }
+.scenario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.scenario-grid article { border: 1px solid #dce5d6; border-radius: 10px; padding: 20px; background: #f8faf5; }
+.scenario-grid h3 { font-size: 18px; margin: 12px 0; }
+.scenario-grid p { font-size: 12px; line-height: 1.9; }
+.scenario-grid strong { font-size: 13px; }
+@media (max-width: 650px) { .scenario-grid { grid-template-columns: 1fr; } }
