@@ -14,7 +14,7 @@ export function updateWellbeing(employee: Employee, observedScore: number | unde
   const payScore = clamp(60 + 60 * (pay / expectedPay - 1))
   const career = employee.role === 'executive' ? 100 : clamp(70 - 6 * (employee.promotionMisses ?? 0) + (employee.lastPromotionMonth && month - employee.lastPromotionMonth <= 6 ? 15 : 0))
   const feedback = observedScore ?? 50
-  const specialty = clamp((employee.role === 'contributor' ? 75 : 45) + .25 * (feedback - 50))
+  const specialty = clamp((employee.role === 'contributor' ? employee.specialist ? 95 : 75 : 45) + .25 * (feedback - 50))
   const target = .75 * (preferences.pay * payScore + preferences.promotion * career + preferences.specialty * specialty) + .25 * feedback
   const satisfaction = .7 * (employee.satisfaction ?? 65) + .3 * target
   return { ...employee, satisfaction, satisfactionFactors: { pay: payScore, career, work: feedback, specialty, expectedPay, actualPay: pay, missedPromotions: employee.promotionMisses ?? 0 } }

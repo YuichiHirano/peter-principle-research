@@ -24,7 +24,7 @@ export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: S
     <section className="monthly-panel" aria-label="月次の成果と費用">
       <div className="monthly-metrics">
         <div><span>今月の実成果</span><strong>{format(report?.grossOutput)}</strong><small>{report ? `${report.month}か月目・月初の${report.headcountStart}人で稼働` : '時間を進めると計算します'}</small></div>
-        <div><span>今月の費用</span><strong>{format(report?.totalCost)}</strong><small>給与 {format(report?.payroll)}（うち実績連動 {format(report?.bonusPay)}） ＋ 採用 {format(report?.hiringCost)} ＋ 適性検査 {format(report?.assessmentCost)} ＋ 研修 {format(report?.trainingCost)}</small></div>
+        <div><span>今月の費用</span><strong>{format(report?.totalCost)}</strong><small>給与 {format(report?.payroll)}（実績連動 {format(report?.bonusPay)}・専門職加算 {format(report?.specialistPay)}を含む） ＋ 採用 {format(report?.hiringCost)} ＋ 適性検査 {format(report?.assessmentCost)} ＋ 研修 {format(report?.trainingCost)}</small></div>
         <div><span>今月の純成果</span><strong className={report && report.netOutput < 0 ? 'negative-value' : 'positive-value'}>{format(report?.netOutput)}</strong><small>実成果 − すべての費用</small></div>
         <div><span>累積純成果</span><strong>{state.month ? format(state.totals.netOutput) : '—'}</strong><small>{state.month ? `1〜${state.month}か月目の合計` : 'コスト単位で比較します'}</small></div>
       </div>
@@ -39,6 +39,7 @@ function eventText(event: SimulationEvent, organization: Organization): { title:
   const teamLabel = (id: string | null) => organization.teams.find((team) => team.id === id)?.name ?? '経営チーム'
   if (event.kind === 'departure') return { title: `${event.employee.name} が${event.reason === 'natural' ? '自然退職' : '転職'}`, detail: `${ROLE_LABELS[event.employee.role]} · ${teamLabel(event.employee.teamId)} · 月末に退職${event.offer ? ` · 社外給与 ${event.offer.pay.toFixed(1)} · 受諾差 ${event.offer.advantage.toFixed(1)}` : ''}` }
   if (event.kind === 'promotion') return { title: `${event.employee.name} が${ROLE_LABELS[event.employee.role]}に昇進`, detail: `${ROLE_LABELS[event.fromRole]} → ${ROLE_LABELS[event.employee.role]} · ${teamLabel(event.fromTeamId)} → ${teamLabel(event.employee.teamId)} · ${PROMOTION_LABELS[event.rule]} · 現職評価 ${format(event.observedScore)} / 100 · 候補${event.candidateCount}人 · 評価窓${event.evaluationWindow}か月 · 本人の観測${event.candidates.find((candidate) => candidate.employeeId === event.employee.id)?.observedMonths ?? 1}か月` }
+  if (event.kind === 'specialist') return { title: `${event.employee.name} が専門職に昇格`, detail: `実務担当を継続 · 評価 ${event.observedScore.toFixed(1)} ≧ 基準 ${event.threshold} · 給与プレミアム ${(event.premium * 100).toFixed(0)}%は翌月から` }
   if (event.kind === 'hire') return { title: `${event.employee.name} が入社`, detail: `${teamLabel(event.employee.teamId)} · 採用費 ${event.cost} · 翌月から稼働` }
   return { title: `${teamLabel(event.teamId)} · ${ROLE_LABELS[event.role]}の空席`, detail: event.arrivalMonth ? `${event.arrivalMonth}か月目の月末に入社予定 · 現在は欠員` : '昇進できる候補者を待っています' }
 }
@@ -46,6 +47,7 @@ function eventText(event: SimulationEvent, organization: Organization): { title:
 export function MonthlyEvents({ report, organization, onSelect }: { report: MonthlyReport | undefined; organization: Organization; onSelect: (id: string) => void }) {
   const types = [
     { kind: 'promotion', label: '昇進', Icon: ArrowUpRight },
+    { kind: 'specialist', label: '専門職', Icon: ArrowUpRight },
     { kind: 'departure', label: '退職', Icon: UserMinus },
     { kind: 'hire', label: '入社', Icon: UserPlus },
     { kind: 'vacancy', label: '空席', Icon: CircleDashed, Play, Pause, RotateCcw },

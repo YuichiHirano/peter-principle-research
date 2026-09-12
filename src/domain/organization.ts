@@ -14,6 +14,7 @@ export interface Employee {
   readonly name: string
   readonly role: Role
   readonly teamId: string | null
+  readonly specialist?: boolean
   readonly highAbility?: boolean
   readonly learningFactor?: number
   readonly preferences?: Readonly<{ promotion: number; pay: number; specialty: number }>

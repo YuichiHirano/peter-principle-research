@@ -15,7 +15,7 @@ import { keyedNormal, keyedUniform } from './random'
 export const MONTHLY_DEPARTURE_RATE = 1 - (1 - 0.06) ** (1 / 12)
 export const SALARY: Readonly<Record<Role, number>> = BASE_SALARY
 export const HIRING_COST = 40
-const ZERO_FINANCIALS: Financials = { grossOutput: 0, payroll: 0, bonusPay: 0, hiringCost: 0, assessmentCost: 0, trainingCost: 0, totalCost: 0, netOutput: 0 }
+const ZERO_FINANCIALS: Financials = { grossOutput: 0, payroll: 0, bonusPay: 0, specialistPay: 0, hiringCost: 0, assessmentCost: 0, trainingCost: 0, totalCost: 0, netOutput: 0 }
 const ROLE_RANK: Readonly<Record<Role, number>> = { contributor: 0, manager: 1, executive: 2 }
 const LOWER_ROLE: Partial<Record<Role, Role>> = { executive: 'manager', manager: 'contributor' }
 
@@ -36,6 +36,7 @@ export function createSimulation(organization: Organization = createOrganization
   if (!Number.isFinite(policy.trainingTime ?? 0) || (policy.trainingTime ?? 0) < 0 || (policy.trainingTime ?? 0) > .5) throw new RangeError('研修時間は0〜50%で指定してください。')
   if (!Number.isFinite(policy.salaryMultiplier ?? 1) || (policy.salaryMultiplier ?? 1) < .5 || (policy.salaryMultiplier ?? 1) > 3) throw new RangeError('基本給与倍率は0.5〜3で指定してください。')
   if (!Number.isFinite(policy.performanceBonus ?? 0) || (policy.performanceBonus ?? 0) < 0 || (policy.performanceBonus ?? 0) > 1) throw new RangeError('実績連動報酬は0〜100%で指定してください。')
+  for (const [label, value, max] of [['専門職の認定基準', policy.specialistThreshold ?? 70, 100], ['専門職給与プレミアム', policy.specialistPremium ?? .3, 1]] as const) if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}が範囲外です。`)
   promotionWeights(policy)
   learningRewardShare(policy)
   return { month: 0, organization, initialOrganization: organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
@@ -129,7 +130,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     if (position.employeeId) continue
     const lowerRole = LOWER_ROLE[position.role]!
     const candidates = observations.filter((observation) => observation.role === lowerRole
-      && people.get(observation.employeeId)?.role === lowerRole && !promotedIds.has(observation.employeeId))
+      && people.get(observation.employeeId)?.role === lowerRole && !promotedIds.has(observation.employeeId) && (!people.get(observation.employeeId)?.specialist || (people.get(observation.employeeId)?.preferences?.promotion ?? 1/3) >= (people.get(observation.employeeId)?.preferences?.specialty ?? 1/3)))
     const weights = promotionWeights(state.policy)
     const evidence = candidates.map((candidate) => {
       const person = people.get(candidate.employeeId)!
@@ -159,6 +160,16 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     events.push({ id: `${month}:promotion:${after.id}`, month, kind: 'promotion', employee: after,
       fromRole: before.role, fromTeamId: before.teamId, fromPositionId: fromPosition.id, positionId: position.id,
       observedScore: winner.performance, candidateCount: candidates.length, rule: state.policy.promotion, candidates: evidence, evaluationWindow: state.policy.evaluationWindow ?? 1, policy: { ...state.policy } })
+  }
+
+  if (state.policy.specialistEnabled) for (const observation of observations) {
+    const person = people.get(observation.employeeId)
+    if (!person || person.role !== 'contributor' || person.specialist || promotedIds.has(person.id)) continue
+    const { performance } = aggregatePerformance(state.reports, observation, state.policy.evaluationWindow ?? 1)
+    if (performance < (state.policy.specialistThreshold ?? 70)) continue
+    const specialist: Employee = { ...person, specialist: true }
+    people.set(person.id, specialist)
+    events.push({ id: `${month}:specialist:${person.id}`, month, kind: 'specialist', employee: specialist, observedScore: performance, threshold: state.policy.specialistThreshold ?? 70, premium: state.policy.specialistPremium ?? .3 })
   }
 
   const pendingHires = state.pendingHires.filter((hire) => hire.arrivalMonth > month)
@@ -206,7 +217,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
       memberIds: team.memberIds.map((_, index) => positions.find((position) => position.id === `${team.id}-member-${index + 1}`)!.employeeId),
     })),
   }
-  const financials: Financials = { grossOutput, payroll, bonusPay: compensation.reduce((sum, item) => sum + item.performancePay, 0), hiringCost, assessmentCost, trainingCost, totalCost: payroll + hiringCost + assessmentCost + trainingCost, netOutput: grossOutput - payroll - hiringCost - assessmentCost - trainingCost }
+  const financials: Financials = { grossOutput, payroll, bonusPay: compensation.reduce((sum, item) => sum + item.performancePay, 0), specialistPay: compensation.reduce((sum, item) => sum + item.specialistPay, 0), hiringCost, assessmentCost, trainingCost, totalCost: payroll + hiringCost + assessmentCost + trainingCost, netOutput: grossOutput - payroll - hiringCost - assessmentCost - trainingCost }
   const report: MonthlyReport = { ...financials, month, headcountStart: organization.employees.length,
     headcountEnd: people.size, offers,
     voluntaryDepartures: allDepartures.filter((item) => item.kind === 'voluntary-departure').length,
@@ -223,6 +234,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
       grossOutput: state.totals.grossOutput + financials.grossOutput,
       payroll: state.totals.payroll + financials.payroll,
       bonusPay: state.totals.bonusPay + financials.bonusPay,
+      specialistPay: state.totals.specialistPay + financials.specialistPay,
       hiringCost: state.totals.hiringCost + financials.hiringCost,
       assessmentCost: state.totals.assessmentCost + financials.assessmentCost,
       trainingCost: state.totals.trainingCost + financials.trainingCost,

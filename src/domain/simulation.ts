@@ -23,7 +23,7 @@ export interface PerformanceObservation {
   readonly kpi?: number
 }
 
-export interface Compensation { readonly employeeId: string; readonly basePay: number; readonly performancePay: number; readonly totalPay: number }
+export interface Compensation { readonly employeeId: string; readonly basePay: number; readonly performancePay: number; readonly specialistPay: number; readonly totalPay: number }
 
 export interface TimeAllocation {
   readonly employeeId: string
@@ -56,6 +56,7 @@ interface EventBase { readonly id: string; readonly month: number }
 export type SimulationEvent = EventBase & (
   | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string; readonly reason: 'natural' | 'voluntary'; readonly offer?: OfferDecision }
   | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[]; readonly evaluationWindow: number; readonly policy: Policy }
+  | { readonly kind: 'specialist'; readonly employee: Employee; readonly observedScore: number; readonly threshold: number; readonly premium: number }
   | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
 )
@@ -64,6 +65,7 @@ export interface Financials {
   readonly grossOutput: number
   readonly payroll: number
   readonly bonusPay: number
+  readonly specialistPay: number
   readonly hiringCost: number
   readonly assessmentCost: number
   readonly trainingCost: number
