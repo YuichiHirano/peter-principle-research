@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
 import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
 import { createOrganization } from './simulation/initialize'
+import { SharePanel } from './features/experiment/SharePanel'
 import { SavePanel } from './features/experiment/SavePanel'
 import { ScenariosPanel } from './features/experiment/ScenariosPanel'
 import { ExperimentSettings } from './features/experiment/ExperimentSettings'
@@ -97,6 +98,8 @@ export default function App() {
         <main id="workspace" className="workspace">
           <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
 
+          {playback.initialError && <p role="alert" className="research-panel">{playback.initialError}</p>}
+          <SharePanel playback={playback} />
           <SavePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
           <ScenariosPanel onSelect={(scenario) => { const { config, policyA, policyB } = scenario.experiment; const initial = createOrganization({ ...config, scenarioId: scenario.id, scenarioVersion: scenario.version }); dispatch({ type: 'replace', simulation: createSimulation(initial, policyA), comparison: createSimulation(initial, policyB) }); resetView() }} />
           <ExperimentSettings config={organization.config} policy={playback.simulation.policy} policyB={playback.comparison?.policy ?? playback.simulation.policy} onStart={(config, policy, policyB) => { const initial = createOrganization(config); dispatch({ type: 'replace', simulation: createSimulation(initial, policy), comparison: createSimulation(initial, policyB) }); resetView() }} />

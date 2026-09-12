@@ -1,0 +1,7 @@
+import { useState } from 'react'
+import type { Playback } from './playback'
+import { conditions, shareUrl } from '../../persistence/share'
+export function SharePanel({ playback }: { playback: Playback }) {
+  const [url, setUrl] = useState(''), [message, setMessage] = useState('')
+  return <details className="research-panel"><summary>同じ問いを、誰かと — URL共有</summary><p className="help-text">0か月目の開始条件・A/B制度・シード・期間・バージョンを共有します。現在月の社員状態は含みません。{playback.branch ? '途中分岐を共有するには「JSONファイル」の中断状態を書き出してください。' : '保存のないブラウザでも同じ条件から開始できます。'}</p><button disabled={!!playback.branch} onClick={async () => { try { const value = shareUrl(window.location.href, conditions({ config: playback.simulation.initialOrganization.config, policyA: playback.simulation.policyTimeline[0]!.policy, policyB: (playback.comparison ?? playback.simulation).policyTimeline[0]!.policy })); setUrl(value); try { await navigator.clipboard.writeText(value); setMessage('開始条件のURLをコピーしました。') } catch { setMessage('自動コピーできませんでした。下のURLを選択してコピーしてください。') } } catch (e) { setUrl(''); setMessage(e instanceof Error ? e.message : 'URLを作成できません。') } }}>開始条件のURLをコピー</button><p role="status">{message}</p>{url && <><label className="share-url">作成した共有URL<textarea readOnly value={url} onFocus={(e) => e.target.select()} /></label><a href={url} target="_blank" rel="noreferrer">この共有条件を別タブで開く</a></>}{['127.0.0.1', 'localhost'].includes(window.location.hostname) && <p className="help-text">現在はローカル実行中です。このURLは同じ端末用です。他の人へは公開後のURL、またはJSONファイルを共有してください。</p>}</details>
+}
