@@ -526,3 +526,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .research-metrics dd { margin: 0; text-align: right; }
 .employee-timeline { max-height: 480px; overflow: auto; padding: 0 0 0 20px; font-size: 12px; }
 .employee-timeline li { margin: 16px 0; line-height: 1.8; }
+.batch-distribution { margin: 18px 0; border: 1px solid #e3e9e0; padding: 14px; border-radius: 8px; }
+.batch-distribution figcaption { font-size: 12px; margin-bottom: 14px; }
+.batch-distribution svg { width: 100%; max-height: 170px; font-size: 11px; fill: #596753; overflow: visible; }
