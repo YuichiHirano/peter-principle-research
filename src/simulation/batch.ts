@@ -33,3 +33,12 @@ export function executeBatch(request: BatchRequest, emit: (message: BatchMessage
     emit({ id: request.id, done: true, elapsedMs: performance.now() - start })
   } catch (error) { emit({ id: request.id, error: error instanceof Error ? error.message : '実行に失敗しました。', elapsedMs: performance.now() - start }) }
 }
+
+export function replayPair(experiment: Experiment, row: PairResult) {
+  const initial = createOrganization({ ...experiment.config, seed: row.seed })
+  let a = createSimulation(initial, experiment.policyA)
+  let b = createSimulation(initial, experiment.policyB)
+  for (let month = 0; month < (experiment.config.duration ?? 120); month++) { a = advanceMonth(a); b = advanceMonth(b) }
+  if (JSON.stringify(summarize(a)) !== JSON.stringify(row.a) || JSON.stringify(summarize(b)) !== JSON.stringify(row.b)) throw new Error('再実行結果が元の組と一致しません。モデルと条件を確認してください。')
+  return { a, b }
+}
