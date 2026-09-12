@@ -9,6 +9,7 @@ import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
 import { ComparisonPanel, type Company } from './features/results/ComparisonPanel'
+import { ObjectivesPanel } from './features/results/ObjectivesPanel'
 import { TurnoverPanel } from './features/results/TurnoverPanel'
 import { HorizonPanel } from './features/results/HorizonPanel'
 import { HistoryPanel } from './features/results/HistoryPanel'
@@ -94,6 +95,7 @@ export default function App() {
           <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
 
           <ComparisonPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} active={activeCompany} onSelect={(company, id) => { setActiveCompany(company); if (id) selectEmployee(id) }} />
+          <ObjectivesPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} />
           <h2 className="active-company-heading">{activeCompany}社の詳しい記録</h2>
           <div className="overview-row" aria-label="組織の概要">
             <section className="overview-item"><div className="overview-label"><Users size={15} />月末の在籍人数</div><div className="overview-value">{headcount}<span>人</span></div><span className={`overview-detail ${capacity > headcount ? 'vacancy-summary' : ''}`}>定員 {capacity}人 · 空席 {capacity - headcount}席</span></section>
