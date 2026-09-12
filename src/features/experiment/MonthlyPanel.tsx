@@ -50,7 +50,7 @@ export function MonthlyEvents({ report, organization, onSelect }: { report: Mont
     { kind: 'specialist', label: '専門職', Icon: ArrowUpRight },
     { kind: 'departure', label: '退職', Icon: UserMinus },
     { kind: 'hire', label: '入社', Icon: UserPlus },
-    { kind: 'vacancy', label: '空席', Icon: CircleDashed, Play, Pause, RotateCcw },
+    { kind: 'vacancy', label: '空席', Icon: CircleDashed },
   ] as const
   return <section className="events-panel" aria-label="選択した月の出来事">
     <div className="events-heading"><h2>選択した月の出来事</h2><span>{report ? `${report.month}か月目・月末の人事異動` : '時間を進めて観察'}</span></div>
