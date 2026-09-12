@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
 import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
 import { createOrganization } from './simulation/initialize'
+import { CsvExport } from './features/results/CsvExport'
+import { monthlyExport } from './persistence/csv'
 import { FilePanel } from './features/experiment/FilePanel'
 import { SharePanel } from './features/experiment/SharePanel'
 import { SavePanel } from './features/experiment/SavePanel'
@@ -122,6 +124,7 @@ export default function App() {
           </div>
 
           <TurnoverPanel state={simulation} />
+          <details className="research-panel"><summary>結果を表データで持ち出す — 月次CSV</summary><p className="help-text">現在選択中の{activeCompany}社の1〜{simulation.month}月を出力します。単位・欠測の定義・条件は同じ実験IDのJSONで保存できます。</p><CsvExport label="月次CSV" disabled={simulation.month === 0} makeBundle={(name, id) => monthlyExport(simulation, activeCompany, name, id)} /></details>
           <HorizonPanel reports={simulation.reports} onSelect={setSelectedMonth} />
           <HistoryPanel reports={simulation.reports} selectedMonth={selectedMonth} onSelect={setSelectedMonth} />
 
