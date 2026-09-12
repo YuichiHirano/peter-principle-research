@@ -9,6 +9,8 @@ import { EmployeeDetails } from './features/organization/EmployeeDetails'
 import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
 import { MonthlyEvents, MonthlyPanel } from './features/experiment/MonthlyPanel'
 import { ComparisonPanel, type Company } from './features/results/ComparisonPanel'
+import { branchCompany } from './simulation/branch'
+import { BranchPanel } from './features/experiment/BranchPanel'
 import { replayPair } from './simulation/batch'
 import { BatchPanel } from './features/research/BatchPanel'
 import { ObjectivesPanel } from './features/results/ObjectivesPanel'
@@ -97,6 +99,7 @@ export default function App() {
           <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
 
           <ComparisonPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} active={activeCompany} onSelect={(company, id) => { setActiveCompany(company); if (id) selectEmployee(id) }} />
+          <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={playback.simulation} b={playback.comparison ?? playback.simulation} onBranch={(policy) => { const { a, b } = branchCompany(simulation, policy); dispatch({ type: 'replace', simulation: a, comparison: b, branch: { month: simulation.month, netAtBranch: simulation.totals.netOutput, source: activeCompany } }); setSelectedMonth(null) }} />
           <BatchPanel onReplay={(source, row) => { const { a, b } = replayPair(source, row); dispatch({ type: 'replace', simulation: a, comparison: b }); resetView() }} experiment={{ config: organization.config, policyA: playback.simulation.policy, policyB: playback.comparison?.policy ?? playback.simulation.policy }} />
           <ObjectivesPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} />
           <h2 className="active-company-heading">{activeCompany}社の詳しい記録</h2>

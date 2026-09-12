@@ -95,6 +95,7 @@ export interface MonthlyReport extends Financials {
 }
 
 export interface SimulationState {
+  readonly policyTimeline: readonly { month: number; policy: Policy }[]
   readonly month: number
   readonly organization: Organization
   readonly policy: Policy

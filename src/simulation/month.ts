@@ -39,7 +39,7 @@ export function createSimulation(organization: Organization = createOrganization
   for (const [label, value, max] of [['専門職の認定基準', policy.specialistThreshold ?? 70, 100], ['専門職給与プレミアム', policy.specialistPremium ?? .3, 1]] as const) if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}が範囲外です。`)
   promotionWeights(policy)
   learningRewardShare(policy)
-  return { month: 0, organization, initialOrganization: organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
+  return { policyTimeline: [{ month: 0, policy: { ...policy } }], month: 0, organization, initialOrganization: organization, policy: { ...policy }, pendingHires: [], departures: [], reports: [], totals: { ...ZERO_FINANCIALS } }
 }
 
 /** Only observed current-role performance enters selection; no potential abilities. */
@@ -229,7 +229,7 @@ export function resolveMonth(state: SimulationState, externalDepartures: readonl
     averageFit: people.size ? [...people.values()].reduce((sum, person) => sum + getCurrentFit(person), 0) / people.size : 0,
     vacancyCount: positions.filter((slot) => !slot.employeeId).length, observations, events }
   return {
-    month, policy: state.policy, initialOrganization: state.initialOrganization, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
+    month, policy: state.policy, policyTimeline: state.policyTimeline, initialOrganization: state.initialOrganization, organization: nextOrganization, pendingHires, departures, reports: [...state.reports, report],
     totals: {
       grossOutput: state.totals.grossOutput + financials.grossOutput,
       payroll: state.totals.payroll + financials.payroll,
