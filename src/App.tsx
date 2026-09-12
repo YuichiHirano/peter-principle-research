@@ -100,9 +100,6 @@ export default function App() {
           <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
 
           {playback.initialError && <p role="alert" className="research-panel">{playback.initialError}</p>}
-          <FilePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
-          <SharePanel playback={playback} />
-          <SavePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
           <ScenariosPanel onSelect={(scenario) => { const { config, policyA, policyB } = scenario.experiment; const initial = createOrganization({ ...config, scenarioId: scenario.id, scenarioVersion: scenario.version }); dispatch({ type: 'replace', simulation: createSimulation(initial, policyA), comparison: createSimulation(initial, policyB) }); resetView() }} />
           <ExperimentSettings config={organization.config} policy={playback.simulation.policy} policyB={playback.comparison?.policy ?? playback.simulation.policy} onStart={(config, policy, policyB) => { const initial = createOrganization(config); dispatch({ type: 'replace', simulation: createSimulation(initial, policy), comparison: createSimulation(initial, policyB) }); resetView() }} />
           <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
@@ -111,6 +108,11 @@ export default function App() {
           <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={playback.simulation} b={playback.comparison ?? playback.simulation} onBranch={(policy) => { const { a, b } = branchCompany(simulation, policy); dispatch({ type: 'replace', simulation: a, comparison: b, branch: { month: simulation.month, netAtBranch: simulation.totals.netOutput, source: activeCompany } }); setSelectedMonth(null) }} />
           <BatchPanel onReplay={(source, row) => { const { a, b } = replayPair(source, row); dispatch({ type: 'replace', simulation: a, comparison: b }); resetView() }} experiment={{ config: organization.config, policyA: playback.simulation.policy, policyB: playback.comparison?.policy ?? playback.simulation.policy }} />
           <ObjectivesPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} />
+          <div id="sharing" className="sharing-tools">
+          <FilePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
+          <SharePanel playback={playback} />
+          <SavePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
+          </div>
           <h2 className="active-company-heading">{activeCompany}社の詳しい記録</h2>
           <div className="overview-row" aria-label="組織の概要">
             <section className="overview-item"><div className="overview-label"><Users size={15} />月末の在籍人数</div><div className="overview-value">{headcount}<span>人</span></div><span className={`overview-detail ${capacity > headcount ? 'vacancy-summary' : ''}`}>定員 {capacity}人 · 空席 {capacity - headcount}席</span></section>
@@ -143,6 +145,7 @@ export default function App() {
         </main>
       </div>
 
+      <nav className="mobile-comparison-bar" aria-label="モバイルの比較操作"><div><strong>{simulation.month} / {playback.limit}か月</strong><span>純成果 B − A <b>{((playback.comparison ?? playback.simulation).totals.netOutput - playback.simulation.totals.netOutput).toLocaleString('ja-JP', { maximumFractionDigits: 1, signDisplay: 'always' })}</b></span></div><div>{(['A', 'B'] as const).map((company) => <button key={company} aria-pressed={activeCompany === company} onClick={() => setActiveCompany(company)}>{company}社の表示</button>)}<a href="#sharing">保存・共有</a></div></nav>
       <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
         <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
         <div className="dialog-eyebrow">ABOUT THIS EXPERIMENT</div><h2 id="model-title">この会社の、前提。</h2><p className="dialog-intro">Peter Labは、モデル上の社員と組織を観察する実験室です。1か月ごとの成果と、人事異動を試せます。</p>
