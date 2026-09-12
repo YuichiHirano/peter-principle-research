@@ -535,3 +535,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .scenario-grid p { font-size: 12px; line-height: 1.9; }
 .scenario-grid strong { font-size: 13px; }
 @media (max-width: 650px) { .scenario-grid { grid-template-columns: 1fr; } }
+.saved-experiments { padding: 0; list-style: none; }
+.saved-experiments li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e6ece2; font-size: 13px; overflow-wrap: anywhere; }
