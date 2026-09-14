@@ -1,0 +1,21 @@
+{
+  "rows": 85248,
+  "uniqueSeeds": 256,
+  "cellsIncludingTime": 486,
+  "netContrasts": 351,
+  "missingNetPairs": 0,
+  "nullHighRateRows": 0,
+  "significantHolmPositive": 175,
+  "significantHolmNegative": 110,
+  "tBootstrapDirectionDisagreements": 0,
+  "medianPairedVarianceReduction": 0.9098633200981201,
+  "maxNetMCSE": 5203.507970121601,
+  "medianNetMCSE": 1147.3282024574282,
+  "software": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "rawSha256": "370779a7846a00b32bebf0c3c08912ca15ab0083b0b40a09bfcbc14711c5dc52"
+}

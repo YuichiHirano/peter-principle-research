@@ -1,0 +1,42 @@
+[
+  {
+    "file": "selection-r0-e0-aptitude.json",
+    "seed": "pair-834ff07a-37",
+    "replicate": 36,
+    "selection": "closest paired net difference to cell mean at month 120",
+    "expectedA120": 290313.99764754885,
+    "expectedB120": 334134.4697369014,
+    "pairDifference120": 43820.47208935255,
+    "meanDifference120": 44227.10525679354
+  },
+  {
+    "file": "selection-r1-e0-random.json",
+    "seed": "pair-2f865053-247",
+    "replicate": 246,
+    "selection": "closest paired net difference to cell mean at month 120",
+    "expectedA120": 286658.96580703213,
+    "expectedB120": 270325.9468332748,
+    "pairDifference120": -16333.018973757338,
+    "meanDifference120": -16435.2379054161
+  },
+  {
+    "file": "incentives-l0.6-a0.3-learning50.json",
+    "seed": "pair-21464006-31",
+    "replicate": 30,
+    "selection": "closest paired net difference to cell mean at month 120",
+    "expectedA120": 504959.9032848972,
+    "expectedB120": 332172.2228611196,
+    "pairDifference120": -172787.6804237776,
+    "meanDifference120": -172644.3604066912
+  },
+  {
+    "file": "retention-p1.3-specialty-specialist.json",
+    "seed": "pair-85fb5ef0-61",
+    "replicate": 60,
+    "selection": "closest paired net difference to cell mean at month 120",
+    "expectedA120": 267103.0138246915,
+    "expectedB120": 277651.76518200734,
+    "pairDifference120": 10548.751357315865,
+    "meanDifference120": 10538.824864060392
+  }
+]

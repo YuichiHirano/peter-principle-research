@@ -1,0 +1,10 @@
+{
+  "cpu": "Apple M4 Pro",
+  "logicalCpus": 14,
+  "memoryGiB": 48,
+  "platform": "darwin",
+  "release": "24.6.0",
+  "node": "v25.6.1",
+  "python": "3.12.14",
+  "workers": 4
+}

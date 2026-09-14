@@ -1,0 +1,31 @@
+{
+  "kind": "conditions",
+  "schemaVersion": 1,
+  "modelVersion": "1.0.0",
+  "config": {
+    "seed": "pair-2f865053-247",
+    "correlation": 1,
+    "duration": 240,
+    "workLuck": 0,
+    "performanceNoise": 0,
+    "aptitudeNoise": 10,
+    "growthEnabled": false,
+    "learningRate": 0.6,
+    "learningVariation": 0.3,
+    "behaviorResponse": 0,
+    "developmentAlignment": 1,
+    "promotionPreference": 0.5,
+    "payPreference": 0.5,
+    "specialtyPreference": 0.5,
+    "offerRate": 0,
+    "marketPay": 1.2,
+    "switchingCost": 10,
+    "marketNoise": 10
+  },
+  "policyA": {
+    "promotion": "performance"
+  },
+  "policyB": {
+    "promotion": "random"
+  }
+}

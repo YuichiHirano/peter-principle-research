@@ -1,0 +1,11 @@
+{
+  "completedAt": "2026-09-14T12:21:20.717Z",
+  "invocationSeconds": 783.004,
+  "tasks": 480,
+  "trajectories": 28416,
+  "rows": 85248,
+  "organizationMonths": 6819840,
+  "rawSha256": "370779a7846a00b32bebf0c3c08912ca15ab0083b0b40a09bfcbc14711c5dc52",
+  "bytes": 17507143,
+  "workers": 4
+}

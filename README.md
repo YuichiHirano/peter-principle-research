@@ -41,6 +41,7 @@ GitHub Pagesのテスト・ビルド・公開workflowは用意済みです。**�
 
 ## 設計と記録
 
+- [28,416回の比較実験・日本語技術研究レポート](research/peter-lab-2026-09/README.md)
 - [プロダクトバックログ（初版36件＋拡張3件）](docs/product-backlog.md)
 - [実装計画](docs/implementation-plan.md)
 - [モデル式と仮定](docs/model.md)

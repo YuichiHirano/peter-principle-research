@@ -1,0 +1,2606 @@
+{
+  "studyId": "peter-lab-2026-09",
+  "designHash": "5b8b2497656686c664041ef96fe4d34c0c05bc69ac9de5c75fcd283992eb3118",
+  "createdAt": "2026-09-14T12:08:17.596Z",
+  "sourceCommit": "35b34bbf9bf77030f9871cbe192168582e21855c",
+  "sourceHashes": {
+    "scripts/research/design.ts": "d96ab8f50c265daeed0b800bd52d45ce8fcac16bda6b13c56ede94f0f6dd4ae5",
+    "scripts/research/register.mjs": "9ff3c28db47954274ea0402a1e123a820591593bc460e984778c68e43d41d646",
+    "scripts/research/run.ts": "710449e255819590a5efdab4adf587576125da7f06cd0e074ef6d0f4c9a0da67",
+    "scripts/research/trajectory.ts": "fc480c7b8cdb72c1ab60977e51b39a48155c1273fafee4f85401c7d716ea2296",
+    "scripts/research/verify.ts": "6b9c27505bb34a627dd0804b52bf57d89a3cebe856abb67d729924c3e1b0c0e2",
+    "src/domain/organization.ts": "d35d83454d9d606c67618bb9e81bd1f646014b5e0b6e96a34ed98edcb81d5bcb",
+    "src/domain/policy.ts": "16745ad95f0eea2c8f9d85f5fb3e03ded71e300b363b619a45583b7e1f04d3b0",
+    "src/domain/simulation.ts": "6a92cb3fba8b8f45cfd1703d63ad6de8e6da8ee4efad950dc7b7f43efbbdb39d",
+    "src/simulation/allocation.ts": "547c8800ce119477d107b397cb99e586d4dbc0b2deb23c919ee1a3d28fa5c287",
+    "src/simulation/assessment.ts": "2d2b9e286ec50533cab117f8b8f28df2cacbf88926eff11caf2adaedcb66b8fd",
+    "src/simulation/batch.ts": "2c9258467fb33aea6e568f5200bdeb67f5edc636869d00f54a9fef6f7c58112a",
+    "src/simulation/batch.worker.ts": "7bf5538f29bd93afe4a36a3bd6386481058621fc9d90c4257fa302bb09a5f867",
+    "src/simulation/branch.ts": "591431697fcbb4fc73f997acf2c42d955c7489332c1ad251774e15649a4c4df4",
+    "src/simulation/compensation.ts": "1360e1254cdda33af6e36c51d59075d5eac6f8238c9eee9bd07da60f647665ba",
+    "src/simulation/development.ts": "e0730ceef5dc45cec28046021620876bcdcf56ec92d1ec3e1d59e68da6886907",
+    "src/simulation/evaluation.ts": "af2610f6367f120e1a46787e6c6d7403e35998289d260db259cce55d0c9bf1c8",
+    "src/simulation/industry.ts": "15539aae55beec1217bb6c4f048b18f9d70d909a55bb4c5b909cf3e023ba1c47",
+    "src/simulation/initialize.ts": "3ffe892921b50406ca21bc3c02b3d1307deeecc5156f380a26f094e5d5ac6515",
+    "src/simulation/market.ts": "6ededff785b48051fe091d5bcdb91af3a0c0449128f26574fb3843d660d185b5",
+    "src/simulation/metrics.ts": "99fb5eb16042354875c86e4bb672fff592845fd26371ca66cf2272d20c085ef7",
+    "src/simulation/month.ts": "579127ed37ccee75e1fe6e6d029cd2308c8c5ab76072834e1f349795f053f81e",
+    "src/simulation/random.ts": "92f47ab293255f4dc8b0e542ecfa7babd5cc9b89d6cbd2c5750e4de6ad990e46",
+    "src/simulation/statistics.ts": "1e1f97b9bba63d804943d09ca6949187459b098b8b74e1674fb96a4fa3f6b2d6",
+    "src/simulation/wellbeing.ts": "6d0e5c75e2b7168e3825171a8c5ee4c8f1cdcf08ef8fc06a3ad6d158e3eb8eb9"
+  },
+  "modelVersion": "1.0.0",
+  "nodeVersion": "v25.6.1",
+  "masterSeed": "peter-research-2026-09-fixed-v1",
+  "checkpoints": [
+    36,
+    120,
+    240
+  ],
+  "environments": [
+    {
+      "id": "selection-r0-e0",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0-e15",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0-e30",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 30,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.25-e0",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.25,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.25-e15",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.25,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.25-e30",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.25,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 30,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.5-e0",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.5-e15",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.5-e30",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 30,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.75-e0",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.75,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.75-e15",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.75,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.75-e30",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.75,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 30,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r1-e0",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r1-e15",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r1-e30",
+      "family": "selection",
+      "n": 256,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 30,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r0-e0",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r0-e20",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 20,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r0.5-e0",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r0.5-e20",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 20,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r1-e0",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "window-r1-e20",
+      "family": "window",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 20,
+        "performanceNoise": 20,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "window3",
+          "label": "3か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "window12",
+          "label": "12か月評価",
+          "policy": {
+            "promotion": "performance",
+            "evaluationWindow": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r0-e0",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 0,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r0-e30",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 30,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r0.5-e0",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 0,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r0.5-e30",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 30,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r1-e0",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 0,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment-r1-e30",
+      "family": "assessment",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 30,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "適性検査",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "実績50%・適性50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50,
+            "growthWeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "training-l0.2",
+      "family": "training",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.2,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "current10",
+          "label": "全員・現職研修10%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.1,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "current20",
+          "label": "全員・現職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "next20",
+          "label": "全員・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "candidate20",
+          "label": "候補・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "candidates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "training-l0.6",
+      "family": "training",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "current10",
+          "label": "全員・現職研修10%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.1,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "current20",
+          "label": "全員・現職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "next20",
+          "label": "全員・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "candidate20",
+          "label": "候補・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "candidates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "training-l1.2",
+      "family": "training",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 1.2,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "current10",
+          "label": "全員・現職研修10%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.1,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "current20",
+          "label": "全員・現職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "next20",
+          "label": "全員・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "candidate20",
+          "label": "候補・上位職研修20%",
+          "policy": {
+            "promotion": "performance",
+            "trainingTime": 0.2,
+            "trainingDirection": "next",
+            "trainingTarget": "candidates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l0.6-a0",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 0,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l0.6-a0.3",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 0.3,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l0.6-a1",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l1.2-a0",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 1.2,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 0,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l1.2-a0.3",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 1.2,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 0.3,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "incentives-l1.2-a1",
+      "family": "incentives",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 1.2,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0.8,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "learning50",
+          "label": "実務50%・学習50%を評価",
+          "policy": {
+            "promotion": "performance",
+            "performanceReward": 50,
+            "learningReward": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.1-balanced",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0.05,
+        "marketPay": 1.1,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.1-specialty",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.3,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.9,
+        "offerRate": 0.05,
+        "marketPay": 1.1,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.3-balanced",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0.05,
+        "marketPay": 1.3,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.3-specialty",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.3,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.9,
+        "offerRate": 0.05,
+        "marketPay": 1.3,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.5-balanced",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0.05,
+        "marketPay": 1.5,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "retention-p1.5-specialty",
+      "family": "retention",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.3,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.9,
+        "offerRate": 0.05,
+        "marketPay": 1.5,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "specialist",
+          "label": "専門職・手当30%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3
+          }
+        },
+        {
+          "id": "recognition",
+          "label": "専門職・手当0%",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0
+          }
+        },
+        {
+          "id": "salary110",
+          "label": "基本給与10%増",
+          "policy": {
+            "promotion": "performance",
+            "salaryMultiplier": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundles-baseline",
+      "family": "bundles",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "nova",
+          "label": "NOVA",
+          "policy": {
+            "promotion": "aptitude",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "grove",
+          "label": "GROVE",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 0,
+            "growthWeight": 50,
+            "evaluationWindow": 12,
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "craft",
+          "label": "CRAFT",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3,
+            "performanceBonus": 0.1
+          }
+        },
+        {
+          "id": "chance",
+          "label": "CHANCE",
+          "policy": {
+            "promotion": "random"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundles-growth",
+      "family": "bundles",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": true,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.5,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.5,
+        "offerRate": 0,
+        "marketPay": 1.2,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "nova",
+          "label": "NOVA",
+          "policy": {
+            "promotion": "aptitude",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "grove",
+          "label": "GROVE",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 0,
+            "growthWeight": 50,
+            "evaluationWindow": 12,
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "craft",
+          "label": "CRAFT",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3,
+            "performanceBonus": 0.1
+          }
+        },
+        {
+          "id": "chance",
+          "label": "CHANCE",
+          "policy": {
+            "promotion": "random"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundles-market",
+      "family": "bundles",
+      "n": 128,
+      "config": {
+        "seed": "peter-research-2026-09-fixed-v1",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "growthEnabled": false,
+        "learningRate": 0.6,
+        "learningVariation": 0.3,
+        "behaviorResponse": 0,
+        "developmentAlignment": 1,
+        "promotionPreference": 0.3,
+        "payPreference": 0.5,
+        "specialtyPreference": 0.9,
+        "offerRate": 0.05,
+        "marketPay": 1.3,
+        "switchingCost": 10,
+        "marketNoise": 10
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "実績選抜",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "nova",
+          "label": "NOVA",
+          "policy": {
+            "promotion": "aptitude",
+            "evaluationWindow": 3
+          }
+        },
+        {
+          "id": "grove",
+          "label": "GROVE",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 0,
+            "growthWeight": 50,
+            "evaluationWindow": 12,
+            "trainingTime": 0.2,
+            "trainingDirection": "current",
+            "trainingTarget": "all"
+          }
+        },
+        {
+          "id": "craft",
+          "label": "CRAFT",
+          "policy": {
+            "promotion": "performance",
+            "specialistEnabled": true,
+            "specialistThreshold": 65,
+            "specialistPremium": 0.3,
+            "performanceBonus": 0.1
+          }
+        },
+        {
+          "id": "chance",
+          "label": "CHANCE",
+          "policy": {
+            "promotion": "random"
+          }
+        }
+      ]
+    }
+  ],
+  "plannedTrajectories": 28416,
+  "analysis": {
+    "primaryOutcome": "cumulative net output at month 120",
+    "baseline": "performance",
+    "primaryFamily": "selection",
+    "allPrespecifiedContrasts": "Every nonbaseline policy vs performance within environment, at 36/120/240 months",
+    "multiplicity": "Holm over all net-output contrasts and all three checkpoints",
+    "confidenceIntervals": "Pointwise Student t and 10,000 paired bootstrap resamples",
+    "replicateUnit": "organization seed; policies and conditions share keyed random inputs",
+    "winsTolerance": 0.000001,
+    "bootstrapSeed": 20260914,
+    "missingPolicy": "Fail on nonfinite outputs; nullable rates reported with denominators",
+    "stopping": "Fixed n, no significance-dependent extension"
+  }
+}
