@@ -10,7 +10,7 @@ import { PLAYBACK_SPEEDS } from './playback'
 const number = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1, minimumFractionDigits: 1 })
 function format(value: number | undefined): string { return value === undefined ? '—' : number.format(value) }
 
-export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: SimulationState; playback: Playback & { dispatch: (action: PlaybackAction) => void }; onAdvance: () => void; onReset: () => void }) {
+export function MonthlyPanel({ state, playback, onAdvance, onReset, compact = false }: { compact?: boolean; state: SimulationState; playback: Playback & { dispatch: (action: PlaybackAction) => void }; onAdvance: () => void; onReset: () => void }) {
   const report = state.reports.at(-1)
   return <>
     <section className="simulation-toolbar" aria-label="時間の操作">
@@ -21,7 +21,7 @@ export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: S
       <button className="secondary-button" disabled={playback.running || state.month >= playback.limit} onClick={onAdvance}>1か月進める<ArrowRight size={15} /></button>
       <button className="icon-button" aria-label="同じ会社でやり直す" title="同じ会社でやり直す（0か月に戻ります）" onClick={onReset}><RotateCcw size={17} /></button></div>
     </section>
-    <section className="monthly-panel" aria-label="月次の成果と費用">
+    {!compact && <section className="monthly-panel" aria-label="月次の成果と費用">
       <div className="monthly-metrics">
         <div><span>今月の実成果</span><strong>{format(report?.grossOutput)}</strong><small>{report ? `${report.month}か月目・月初の${report.headcountStart}人で稼働` : '時間を進めると計算します'}</small></div>
         <div><span>今月の費用</span><strong>{format(report?.totalCost)}</strong><small>給与 {format(report?.payroll)}（実績連動 {format(report?.bonusPay)}・専門職加算 {format(report?.specialistPay)}を含む） ＋ 採用 {format(report?.hiringCost)} ＋ 適性検査 {format(report?.assessmentCost)} ＋ 研修 {format(report?.trainingCost)}</small></div>
@@ -31,7 +31,7 @@ export function MonthlyPanel({ state, playback, onAdvance, onReset }: { state: S
       <p className="month-status" role="status">{report
         ? `${state.month}か月目が終了。在籍 ${report.headcountEnd}人、空席 ${report.vacancyCount}席。昇進 ${report.events.filter((event) => event.kind === 'promotion').length}人、自然退職 ${report.naturalDepartures}人、転職 ${report.voluntaryDepartures}人。退職合計 ${report.events.filter((event) => event.kind === 'departure').length}人、入社 ${report.events.filter((event) => event.kind === 'hire').length}人。`
         : '同じ社員の能力を保ったまま、1か月ずつ組織の変化を観察できます。'}</p>
-    </section>
+    </section>}
   </>
 }
 

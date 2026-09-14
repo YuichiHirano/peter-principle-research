@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, BookOpen, Check, ChevronRight, FlaskConical, Building2, ChartNoAxesCombined, NotebookPen, Sigma, LayoutDashboard, GitBranch, Info, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
 import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
 import { createOrganization } from './simulation/initialize'
 import { CsvExport } from './features/results/CsvExport'
@@ -25,9 +25,37 @@ import { HorizonPanel } from './features/results/HorizonPanel'
 import { HistoryPanel } from './features/results/HistoryPanel'
 import { usePlayback } from './features/experiment/playback'
 
+import { GameDashboard } from './features/game/GameDashboard'
+import { IndustryPanel } from './features/game/IndustryPanel'
+import { MathLab } from './features/game/MathLab'
+import { industrySeries, RIVAL_STRATEGIES } from './simulation/industry'
+import type { OrganizationConfig } from './domain/organization'
+import type { Policy } from './domain/policy'
+import './features/game/game.css'
+const PAGES = [
+  { id: 'board', label: '経営ボード', short: '経営', icon: LayoutDashboard, eyebrow: 'MANAGEMENT' },
+  { id: 'industry', label: '業界比較', short: '業界', icon: ChartNoAxesCombined, eyebrow: 'INDUSTRY' },
+  { id: 'people', label: '組織と人材', short: '組織', icon: Building2, eyebrow: 'PEOPLE' },
+  { id: 'math', label: '数理ラボ', short: '数理', icon: Sigma, eyebrow: 'MATHEMATICS' },
+  { id: 'policy', label: '制度を設計', short: '制度', icon: SlidersHorizontal, eyebrow: 'DESIGN' },
+  { id: 'notes', label: '実験ノート', short: '保存', icon: NotebookPen, eyebrow: 'EXPERIMENTS' },
+] as const
+type Page = typeof PAGES[number]['id']
+
 export default function App() {
   const playback = usePlayback()
   const { dispatch } = playback
+  const [page, setPage] = useState<Page>('board')
+  const currentPage = PAGES.find((p) => p.id === page)!
+  const own = playback.simulation, other = playback.comparison ?? own
+  const series = useMemo(() => industrySeries(own, playback.rivals ?? []), [own, playback.rivals])
+  function navigate(next: Page) { setPage(next); window.scrollTo({ top: 0 }) }
+  function startExperiment(config: OrganizationConfig, a: Policy, b: Policy) {
+    const initial = createOrganization(config)
+    dispatch({ type: 'replace', simulation: createSimulation(initial, a), comparison: createSimulation(initial, b) })
+    resetView(); setActiveCompany('A'); navigate('board')
+  }
+  function inspectOwn(id: string) { setActiveCompany('A'); setPage('people'); selectEmployee(id); requestAnimationFrame(() => document.getElementById('employee-profile')?.scrollIntoView({ block: 'start' })) }
   const [activeCompany, setActiveCompany] = useState<Company>('A')
   const simulation = activeCompany === 'B' && playback.comparison ? playback.comparison : playback.simulation
   const organization = simulation.organization
@@ -71,50 +99,39 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#workspace">組織の表示へ移動</a>
+    <div className="app-shell game-shell">
+      <a className="skip-link" href="#workspace">メイン画面へ移動</a>
       <header className="app-header">
-        <a className="brand" href="#" onClick={(event) => { event.preventDefault(); resetView() }} aria-label="Peter Lab ホーム">
-          <span className="brand-icon"><Network size={22} strokeWidth={1.8} /></span><span>Peter<span className="brand-light">Lab</span><span className="brand-period">.</span></span>
-        </a>
-        <div className="header-divider" />
-        <span className="header-description">組織設計の実験室</span>
-        <div className="header-right"><span className="local-badge"><span />ブラウザの中の、小さな会社</span><button className="icon-button" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}><BookOpen size={19} /></button></div>
+        <a className="brand" href="#" onClick={(e) => { e.preventDefault(); navigate('board') }} aria-label="Peter Lab ホーム"><span className="brand-icon"><Network size={22}/></span><span>Peter<span className="brand-light">Lab</span><span className="brand-period">.</span></span></a>
+        <span className="header-description">組織の未来をつくる、経営シミュレーション</span><div className="header-right"><span className="local-badge"><span/>LOCAL SIMULATION</span><button className="icon-button" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}><BookOpen size={19}/></button></div>
       </header>
-
       <div className="app-body">
-        <aside className="sidebar" aria-label="ワークスペースのメニュー">
-          <div className="sidebar-section-title">WORKSPACE</div>
-          <nav aria-label="表示の切り替え">
-            <button className={`nav-item ${view === 'map' ? 'active' : ''}`} onClick={() => setView('map')} aria-current={view === 'map' ? 'page' : undefined}><Network size={18} />組織マップ<ChevronRight size={15} /></button>
-            <button className={`nav-item ${view === 'list' ? 'active' : ''}`} onClick={() => setView('list')} aria-current={view === 'list' ? 'page' : undefined}><Users size={18} />社員一覧<span className="nav-count">{headcount}</span></button>
-          </nav>
-          <div className="sidebar-rule" />
-          <div className="sidebar-section-title">この会社の条件</div>
-          <dl className="conditions-list"><div><dt>組織のかたち</dt><dd>3階層</dd></div><div><dt>定員</dt><dd>{capacity}人</dd></div><div><dt>能力の共通性</dt><dd>{organization.config.correlation}</dd></div><div><dt>自然退職</dt><dd>年6%</dd></div></dl>
-          <p className="conditions-hint">役職が隣り合うときの、潜在能力の共通性です。</p>
-          <button className="text-link" onClick={() => modelDialog.current?.showModal()}>モデルの前提を読む<ArrowUpRight size={14} /></button>
-
-          <div className="sidebar-bottom"><FlaskConical size={21} strokeWidth={1.5} /><p>いい組織は、<br />問いからはじまる。</p><span>一人ひとりの強みに、<br />目を向けてみましょう。</span><div className="sidebar-version">PETER LAB <span>v{organization.modelVersion}</span></div></div>
-        </aside>
-
-        <main id="workspace" className="workspace">
-          <div className="page-heading"><div><div className="breadcrumb">ワークスペース<ChevronRight size={12} /><span>サンプル組織</span></div><h1>組織を、ひと月ずつ。</h1><p>退職が空席をつくり、昇進が次の空席を生む。1か月ずつ、会社の変化を観察しましょう。</p></div><span className="sample-label"><span />{simulation.month === 0 ? '初期配置' : `${simulation.month}か月目・月末`}</span></div>
-
+        <aside className="sidebar" aria-label="ワークスペースのメニュー"><div className="sidebar-section-title">YOUR WORKSPACE</div><nav aria-label="メインメニュー">{PAGES.map(({id,label,icon: Icon}) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/>{label}{page === id && <ChevronRight size={14}/>}</button>)}</nav><div className="sidebar-rule"/><div className="sidebar-section-title">WORLD CONDITIONS</div><dl className="conditions-list"><div><dt>参加企業</dt><dd>自社 + 5社</dd></div><div><dt>初期の定員</dt><dd>111人 / 社</dd></div><div><dt>能力の共通性</dt><dd>ρ = {own.organization.config.correlation}</dd></div><div><dt>能力の成長</dt><dd>{own.organization.config.growthEnabled ? 'ON' : 'OFF'}</dd></div></dl><button className="text-link" onClick={() => navigate('policy')}>世界の条件を変える<ArrowUpRight size={14}/></button><div className="sidebar-bottom"><FlaskConical size={23}/><p>よい経営には、<br/>よい仮説がある。</p><span>問いを立て、制度を変え、<br/>数理で確かめよう。</span><div className="sidebar-version">MODEL <span>v{organization.modelVersion}</span></div></div></aside>
+        <main id="workspace" className="workspace game-workspace">
+          <div className="workspace-path"><span>WORKSPACE<ChevronRight size={12}/><b>{currentPage.label}</b></span><span>{own.month === 0 ? 'INITIAL STATE' : <>YEAR {Math.ceil(own.month / 12)}<i/> MONTH {(own.month - 1) % 12 + 1} · 月末</>}</span></div>
+          <MonthlyPanel compact state={own} playback={playback} onAdvance={() => dispatch({type:'step'})} onReset={() => {dispatch({type:'reset'}); resetView()}}/>
           {playback.initialError && <p role="alert" className="research-panel">{playback.initialError}</p>}
-          <ScenariosPanel onSelect={(scenario) => { const { config, policyA, policyB } = scenario.experiment; const initial = createOrganization({ ...config, scenarioId: scenario.id, scenarioVersion: scenario.version }); dispatch({ type: 'replace', simulation: createSimulation(initial, policyA), comparison: createSimulation(initial, policyB) }); resetView() }} />
-          <ExperimentSettings config={organization.config} policy={playback.simulation.policy} policyB={playback.comparison?.policy ?? playback.simulation.policy} onStart={(config, policy, policyB) => { const initial = createOrganization(config); dispatch({ type: 'replace', simulation: createSimulation(initial, policy), comparison: createSimulation(initial, policyB) }); resetView() }} />
-          <MonthlyPanel state={simulation} playback={playback} onAdvance={() => dispatch({ type: 'step' })} onReset={() => { dispatch({ type: 'reset' }); resetView() }} />
-
-          <ComparisonPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} active={activeCompany} onSelect={(company, id) => { setActiveCompany(company); if (id) selectEmployee(id) }} />
-          <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={playback.simulation} b={playback.comparison ?? playback.simulation} onBranch={(policy) => { const { a, b } = branchCompany(simulation, policy); dispatch({ type: 'replace', simulation: a, comparison: b, branch: { month: simulation.month, netAtBranch: simulation.totals.netOutput, source: activeCompany } }); setSelectedMonth(null) }} />
-          <BatchPanel onReplay={(source, row) => { const { a, b } = replayPair(source, row); dispatch({ type: 'replace', simulation: a, comparison: b }); resetView() }} experiment={{ config: organization.config, policyA: playback.simulation.policy, policyB: playback.comparison?.policy ?? playback.simulation.policy }} />
-          <ObjectivesPanel a={playback.simulation} b={playback.comparison ?? playback.simulation} />
-          <div id="sharing" className="sharing-tools">
-          <FilePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
-          <SharePanel playback={playback} />
-          <SavePanel playback={playback} onLoad={({ a, b, branch }) => { dispatch({ type: 'replace', simulation: a, comparison: b, branch }); resetView() }} />
+          {page !== 'board' && <div className="game-page-title"><span className="game-eyebrow">{currentPage.eyebrow}</span><h1>{currentPage.label}</h1><p>{page === 'industry' ? '同じ条件から歩み始めた6社。制度の違いが、どんな成長を生むでしょう。' : page === 'people' ? '役職ごとの強みと、一人ひとりの変化に目を向けましょう。' : page === 'math' ? '仮説を動かし、仕組みを知り、複数の試行で確かめる。' : page === 'policy' ? '環境と人事制度を組み合わせて、あなたの経営仮説を試そう。' : '実験を保存して、次の問いにつなげましょう。'}</p></div>}
+          <div hidden={page !== 'board'}><GameDashboard state={own} series={series} running={playback.running} onSelect={inspectOwn} onIndustry={() => navigate('industry')} onMath={() => navigate('math')} onSettings={() => navigate('policy')}/></div>
+          <div hidden={page !== 'industry'}><IndustryPanel own={own} series={series} onAdopt={(id) => {const strategy = RIVAL_STRATEGIES.find((s) => s.id === id); if(strategy) startExperiment(own.organization.config, strategy.policy, other.policy)}}/></div>
+          <div hidden={page !== 'math'}>
+            <MathLab key={JSON.stringify(own.organization.config)} state={own} onApplyCorrelation={(rho) => startExperiment({...own.organization.config,correlation:rho},own.policy,other.policy)} onSettings={() => navigate('policy')}/>
+            <div className="research-divider"><span className="game-eyebrow">03 / TEST YOUR HYPOTHESIS</span><h2>一度の結果から、確かな比較へ。</h2><p>自社Aと比較案B。環境をそろえた対照実験で、偶然による揺らぎも観察します。</p></div>
+            <ComparisonPanel a={own} b={other} active={activeCompany} onSelect={(company,id) => { setActiveCompany(company); if(id) {setPage('people'); selectEmployee(id)} }}/>
+            <ObjectivesPanel a={own} b={other}/>
+            <BatchPanel onReplay={(source,row) => {const {a,b} = replayPair(source,row);dispatch({type:'replace',simulation:a,comparison:b});resetView();navigate('board')}} experiment={{config:own.organization.config,policyA:own.policy,policyB:other.policy}}/>
           </div>
+          <div hidden={page !== 'policy'}>
+            <ScenariosPanel onSelect={(scenario) => {const {config,policyA,policyB}=scenario.experiment;startExperiment({...config,scenarioId:scenario.id,scenarioVersion:scenario.version},policyA,policyB)}}/>
+            <ExperimentSettings expanded key={JSON.stringify([own.organization.config,own.policy,other.policy])} config={own.organization.config} policy={own.policy} policyB={other.policy} onStart={startExperiment}/>
+            <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={own} b={other} onBranch={(policy) => {const {a,b} = branchCompany(simulation,policy);dispatch({type:'replace',simulation:a,comparison:b,branch:{month:simulation.month,netAtBranch:simulation.totals.netOutput,source:activeCompany}});setSelectedMonth(null);navigate('math')}}/>
+          </div>
+          <div hidden={page !== 'notes'} id="sharing" className="sharing-tools"><div className="game-card notebook-intro"><NotebookPen size={25}/><div><h2>今日の発見を、次の実験へ。</h2><p>条件のURL共有、ブラウザへの保存、JSONでの持ち出しに対応。他社は保存した環境と経過月から再計算されます。</p></div></div>
+            <FilePanel playback={playback} onLoad={({a,b,branch}) => {dispatch({type:'replace',simulation:a,comparison:b,branch});resetView();navigate('board')}}/>
+            <SharePanel playback={playback}/>
+            <SavePanel playback={playback} onLoad={({a,b,branch}) => {dispatch({type:'replace',simulation:a,comparison:b,branch});resetView();navigate('board')}}/>
+          </div>
+          <div hidden={page !== 'people'}><div className="company-detail-switch"><span>観察する会社</span>{(['A','B'] as const).map((company) => <button key={company} aria-pressed={activeCompany === company} onClick={() => setActiveCompany(company)}>{company === 'A' ? '自社 A' : '比較案 B'}</button>)}</div>
           <h2 className="active-company-heading">{activeCompany}社の詳しい記録</h2>
           <div className="overview-row" aria-label="組織の概要">
             <section className="overview-item"><div className="overview-label"><Users size={15} />月末の在籍人数</div><div className="overview-value">{headcount}<span>人</span></div><span className={`overview-detail ${capacity > headcount ? 'vacancy-summary' : ''}`}>定員 {capacity}人 · 空席 {capacity - headcount}席</span></section>
@@ -144,11 +161,11 @@ export default function App() {
           </div>
 
           <div className="observation-note"><span className="observation-icon"><Info size={17} /></span><div><strong>「仕事ができる」は、役割によって変わる。</strong><p>今の役職との適合度が低くても、別の役職では強みを発揮するかもしれません。</p></div><span className="observation-label">観察のヒント</span></div>
-          <footer className="workspace-footer"><span><Check size={12} />同じシードから、同じ経過を再現</span><span>SEED <code>{organization.config.seed}</code><span className="footer-dot">·</span>保存した実験は「保存と再開」から開けます</span></footer>
+          </div>
+          <footer className="workspace-footer"><span><Check size={12}/>同じシードから、同じ経過を再現</span><span>SEED <code>{own.organization.config.seed}</code><span className="footer-dot">·</span> MODEL v{organization.modelVersion}</span></footer>
         </main>
       </div>
-
-      <nav className="mobile-comparison-bar" aria-label="モバイルの比較操作"><div><strong>{simulation.month} / {playback.limit}か月</strong><span>純成果 B − A <b>{((playback.comparison ?? playback.simulation).totals.netOutput - playback.simulation.totals.netOutput).toLocaleString('ja-JP', { maximumFractionDigits: 1, signDisplay: 'always' })}</b></span></div><div>{(['A', 'B'] as const).map((company) => <button key={company} aria-pressed={activeCompany === company} onClick={() => setActiveCompany(company)}>{company}社の表示</button>)}<a href="#sharing">保存・共有</a></div></nav>
+      <nav className="game-mobile-nav" aria-label="モバイルのメインメニュー">{PAGES.map(({id,short,icon:Icon}) => <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={20}/><span>{short}</span></button>)}</nav>
       <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
         <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
         <div className="dialog-eyebrow">ABOUT THIS EXPERIMENT</div><h2 id="model-title">この会社の、前提。</h2><p className="dialog-intro">Peter Labは、モデル上の社員と組織を観察する実験室です。1か月ごとの成果と、人事異動を試せます。</p>

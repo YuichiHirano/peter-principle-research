@@ -32,9 +32,13 @@ it('paired companies advance and reset together; identical policies agree', () =
   let playback: Playback = { ...initial(), comparison: createSimulation() }
   for (let month = 0; month < 120; month++) playback = playbackReducer(playback, { type: 'step' })
   expect(playback.comparison).toEqual(playback.simulation)
+  expect(playback.rivals).toHaveLength(5)
+  expect(playback.rivals?.every((r) => r.simulation.month === 120 && r.history.length === 121)).toBe(true)
+  expect(playback.rivals?.find((r) => r.id === 'merit')?.simulation.totals).toEqual(playback.simulation.totals)
   const reset = playbackReducer(playback, { type: 'reset' })
   expect(reset.simulation.month).toBe(0)
   expect(reset.comparison).toEqual(reset.simulation)
+  expect(reset.rivals?.every((r) => r.simulation.month === 0 && r.history.length === 1)).toBe(true)
 })
 it('a 36-month horizon stops with the same prefix as a 240-month experiment', async () => {
   const { createOrganization } = await import('../../simulation/initialize')
@@ -45,4 +49,6 @@ it('a 36-month horizon stops with the same prefix as a 240-month experiment', as
   expect(playback.limit).toBe(36)
   expect(playback.simulation.reports).toEqual(long.reports)
   expect(playbackReducer(playback, { type: 'step' })).toBe(playback)
+  const resumed = playbackReducer(initial(), { type: 'replace', simulation: playback.simulation })
+  expect(resumed.rivals).toEqual(playback.rivals)
 })
