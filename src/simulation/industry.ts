@@ -7,11 +7,11 @@ import { addExposure, emptyExposure, type Exposure } from './metrics'
 
 export const INDUSTRY_VERSION = 1
 export const RIVAL_STRATEGIES = [
-  { id: 'merit', name: 'MERIT', title: '実績主義', color: '#bc8251', description: '今の仕事で成果を出した人を登用。育成・検査への追加投資はしない。', policy: { promotion: 'performance' } },
-  { id: 'nova', name: 'NOVA', title: '適性を見抜く', color: '#6884cb', description: '上位職の適性検査で登用。候補ごとの検査費と測定誤差を引き受ける。', policy: { promotion: 'aptitude', evaluationWindow: 3 } },
-  { id: 'grove', name: 'GROVE', title: '育成に投資', color: '#68946c', description: '全員の時間20%を研修へ。実績と成長推定を同じ重みで評価。成長が有効な世界で能力が育つ。', policy: { promotion: 'mixed', performanceWeight: 50, aptitudeWeight: 0, growthWeight: 50, evaluationWindow: 12, trainingTime: .2, trainingDirection: 'current', trainingTarget: 'all' } },
-  { id: 'craft', name: 'CRAFT', title: '専門性に報いる', color: '#b477a2', description: '実績65以上で専門職へ。30%の専門職手当と10%の実績連動報酬で、昇進以外にも報いる。', policy: { promotion: 'performance', specialistEnabled: true, specialistThreshold: 65, specialistPremium: .3, performanceBonus: .1 } },
-  { id: 'chance', name: 'CHANCE', title: '機会をひらく', color: '#60a5ad', description: '候補から抽選で登用。現在の成績に選抜を集中させない制度を対照にする。', policy: { promotion: 'random' } },
+  { id: 'merit', name: 'MERIT', title: '実績選抜', color: '#bc8251', description: '現職の観測実績で昇進者を選抜。研修・適性検査への追加投資はなし。', policy: { promotion: 'performance' } },
+  { id: 'nova', name: 'NOVA', title: '適性検査で選抜', color: '#6884cb', description: '上位職の適性検査で昇進者を選抜。候補ごとに検査費が発生し、検査結果には測定誤差がある。', policy: { promotion: 'aptitude', evaluationWindow: 3 } },
+  { id: 'grove', name: 'GROVE', title: '研修・成長評価', color: '#68946c', description: '全員の時間20%を研修へ。実績と成長推定を同じ重みで評価。能力向上には共通環境の「成長ON」が必要。', policy: { promotion: 'mixed', performanceWeight: 50, aptitudeWeight: 0, growthWeight: 50, evaluationWindow: 12, trainingTime: .2, trainingDirection: 'current', trainingTarget: 'all' } },
+  { id: 'craft', name: 'CRAFT', title: '専門職・報酬手当', color: '#b477a2', description: '観測評価65以上で専門職へ。専門職手当30%、実績連動報酬10%。昇進は実績で選抜。', policy: { promotion: 'performance', specialistEnabled: true, specialistThreshold: 65, specialistPremium: .3, performanceBonus: .1 } },
+  { id: 'chance', name: 'CHANCE', title: '抽選で昇進', color: '#60a5ad', description: '候補者から無作為に昇進者を選ぶ。研修・適性検査への追加投資はなし。', policy: { promotion: 'random' } },
 ] as const satisfies readonly { id: string; name: string; title: string; color: string; description: string; policy: Policy }[]
 
 export interface IndustryPoint { month: number; net: number; output: number; outputIndex: number; satisfaction: number | null; fit: number | null; headcount: number; cost: number; turnover: number | null }

@@ -4,14 +4,14 @@ export function seriesPoints(values: readonly number[], width = 600, height = 10
   return values.map((value, index) => `${values.length > 1 ? index / (values.length - 1) * width : width / 2},${height - (value - low) / span * height}`).join(' ')
 }
 export function HistoryPanel({ reports, selectedMonth, onSelect }: { reports: readonly MonthlyReport[]; selectedMonth: number | null; onSelect: (month: number | null) => void }) {
-  if (!reports.length) return <section className="history-panel"><h2>会社の歩み</h2><p>時間を進めると、成果と役職への適合を時系列で確認できます。</p></section>
+  if (!reports.length) return <section className="history-panel"><h2>月次指標の推移</h2><p>時間を進めると、成果と役職への適合を時系列で確認できます。</p></section>
   const month = selectedMonth && selectedMonth <= reports.length ? selectedMonth : reports.length
   const report = reports[month - 1]!
   let cumulative = 0
   const nets = reports.map((item) => cumulative += item.netOutput)
   const series = [ { title: '月次の実成果', values: reports.map((item) => item.grossOutput), suffix: '' }, { title: '累積純成果', values: nets, suffix: '' }, { title: '役職との不適合率', values: reports.map((item) => item.mismatchRate * 100), suffix: '%' } ]
   return <section className="history-panel" aria-label="成果の推移">
-    <div className="section-heading"><div><h2>会社の歩み</h2><p>グラフを選ぶと、その月の成果と出来事を振り返れます。</p></div><button className="text-link" onClick={() => onSelect(null)}>最新月を見る</button></div>
+    <div className="section-heading"><div><h2>月次指標の推移</h2><p>グラフを選ぶと、その月の成果と出来事を振り返れます。</p></div><button className="text-link" onClick={() => onSelect(null)}>最新月を見る</button></div>
     <div className="history-charts">{series.map(({ title, values, suffix }) => <div key={title} className="history-chart"><span>{title}</span><strong>{values[month - 1]!.toLocaleString('ja-JP', { maximumFractionDigits: 1 })}{suffix}</strong>
       <svg viewBox="-4 -6 608 118" role="img" aria-label={`${title}、1〜${reports.length}か月目`} onClick={(event) => { const rect = event.currentTarget.getBoundingClientRect(); onSelect(Math.min(reports.length, Math.max(1, Math.round((event.clientX - rect.left) / rect.width * (reports.length - 1)) + 1))) }}>
         <line x1="0" y1="100" x2="600" y2="100" stroke="#d8ddcd" /><polyline points={seriesPoints(values)} fill="none" stroke="#58724c" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />

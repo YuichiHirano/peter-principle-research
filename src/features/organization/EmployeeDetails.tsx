@@ -40,7 +40,6 @@ export function EmployeeDetails({ employee, team, departedMonth, departureReason
 
   return (
     <aside id="employee-profile" className="employee-details" aria-label="社員詳細" aria-live="polite">
-      <div className="panel-eyebrow"><span>EMPLOYEE PROFILE</span><UserRound size={15} /></div>
       <div className={`profile-avatar fit-${fitBand}`}><UserRound size={31} strokeWidth={1.5} /></div>
       <div className="profile-title"><h2>{employee.name}</h2><span className="employee-id">{employee.id}</span></div>
       <div className="profile-meta"><span className="role-chip">{ROLE_LABELS[employee.role]}{employee.specialist && employee.role === 'contributor' ? ' · 専門職' : ''}</span><span>{team?.name ?? '経営チーム'}</span></div>
@@ -57,7 +56,6 @@ export function EmployeeDetails({ employee, team, departedMonth, departureReason
       <section className="employee-wellbeing"><h3>満足度 {employee.satisfaction?.toFixed(1) ?? '65.0'} / 100</h3><details><summary>希望と満足度の内訳</summary><p className="help-text">昇進 {((employee.preferences?.promotion ?? 1/3) * 100).toFixed(0)}%・報酬 {((employee.preferences?.pay ?? 1/3) * 100).toFixed(0)}%・専門性 {((employee.preferences?.specialty ?? 1/3) * 100).toFixed(0)}%</p>{employee.satisfactionFactors && <dl>{Object.entries({ '報酬への納得': employee.satisfactionFactors.pay, '昇進への納得': employee.satisfactionFactors.career, '仕事の手応え（観測）': employee.satisfactionFactors.work, '専門性への納得': employee.satisfactionFactors.specialty, '期待給与': employee.satisfactionFactors.expectedPay, '実際の給与': employee.satisfactionFactors.actualPay, 'これまでの昇進見送り': employee.satisfactionFactors.missedPromotions }).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value.toFixed(1)}</dd></div>)}</dl>}<p className="help-text">希望と観測された手応えから計算。内訳を重み付けし、前月の満足度も70%残します。</p></details></section>
       <section className="ability-section" aria-label="役職別の適性">
         <div className="section-label"><h3>役職ごとの適性</h3><span>潜在値</span></div>
-        <p className="section-description">役割が変わると、活きる強みも変わります。</p>
         {ROLES.map((role) => (
           <div className={`ability-row ${employee.role === role ? 'current-role' : ''}`} key={role}>
             <div className="ability-row-label"><span>{ROLE_LABELS[role]}{employee.role === role && <small>現在</small>}</span><strong>{Math.round(employee.abilities[role])}</strong></div>
@@ -66,12 +64,10 @@ export function EmployeeDetails({ employee, team, departedMonth, departureReason
         ))}
       </section>
 
-      <div className="profile-insight"><ArrowUpRight size={18} /><div><strong>{gap >= 10 ? '別の役割にも、可能性が。' : 'この役割に、強みがあります。'}</strong><p>{gap >= 10
-        ? `${employee.name.split(' ')[0]}さんは、${ROLE_LABELS[strongestRole]}の適性が現在の役職より${Math.round(gap)}ポイント高くなっています。`
-        : `この社員の適性は${ROLE_LABELS[strongestRole]}で最も高く、現在の役職との差は${Math.round(gap)}ポイントです。`}</p></div></div>
+      <div className="profile-insight"><ArrowUpRight size={18} /><div><strong>最も適性が高い役職：{ROLE_LABELS[strongestRole]}</strong><p>適性 {strongestScore.toFixed(1)} / 100 · 現職との差 +{gap.toFixed(1)}</p></div></div>
 
       {allocation && <p className="help-text">当月の時間：実務 {(allocation.work * 100).toFixed(0)}%・研修 {(allocation.training * 100).toFixed(0)}%・学習 {(allocation.learning * 100).toFixed(0)}%・指標対策 {(allocation.gaming * 100).toFixed(0)}%。研修先：{ROLE_LABELS[allocation.trainingRole]}。研修費 {allocation.trainingCost.toFixed(1)}。</p>}
-      <details className="employee-history"><summary>能力の歩み（{trajectory.length}時点）</summary><p className="help-text">学習特性 {employee.learningFactor?.toFixed(2) ?? '1.00'}倍。月初の役職での経験が月末に反映されます。</p><div className="decision-table" tabIndex={0}><table><caption>月末の能力。0か月目は初期値。</caption><thead><tr><th>月</th><th>役職</th><th>実務</th><th>管理</th><th>経営</th></tr></thead><tbody>{trajectory.map(({ month, employee: person }) => <tr key={month}><td>{month}</td><td>{ROLE_LABELS[person.role]}</td>{ROLES.map((role) => <td key={role}>{person.abilities[role].toFixed(1)}</td>)}</tr>)}</tbody></table></div></details>
+      <details className="employee-history"><summary>能力の推移（{trajectory.length}時点）</summary><p className="help-text">学習特性 {employee.learningFactor?.toFixed(2) ?? '1.00'}倍。月初の役職での経験が月末に反映されます。</p><div className="decision-table" tabIndex={0}><table><caption>月末の能力。0か月目は初期値。</caption><thead><tr><th>月</th><th>役職</th><th>実務</th><th>管理</th><th>経営</th></tr></thead><tbody>{trajectory.map(({ month, employee: person }) => <tr key={month}><td>{month}</td><td>{ROLE_LABELS[person.role]}</td>{ROLES.map((role) => <td key={role}>{person.abilities[role].toFixed(1)}</td>)}</tr>)}</tbody></table></div></details>
       {state && <EmployeeTimeline state={state} id={employee.id} />}
       <div className="latent-note"><CircleHelp size={15} /><p>表示はモデル内の潜在能力です。人事評価や実際の業績を表す値ではありません。</p></div>
     </aside>
