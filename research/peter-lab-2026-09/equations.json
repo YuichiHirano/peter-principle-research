@@ -1,0 +1,172 @@
+[
+  {
+    "number": 1,
+    "latex": "J_* = \\min\\left(\\{j:C_j<b_j\\}\\cup\\{L\\}\\right)",
+    "description": "最初に職務の必要能力を下回る段階、または最上位の段階"
+  },
+  {
+    "number": 2,
+    "latex": "S_{t+1}=F(S_t,P,\\theta,\\xi_t)",
+    "description": "社員と組織の状態を月ごとに更新する状態遷移"
+  },
+  {
+    "number": 3,
+    "latex": "Z_c=\\varepsilon_0,\\qquad Z_m=\\rho Z_c+\\sqrt{1-\\rho^2}\\,\\varepsilon_1",
+    "description": "実務能力と管理能力の生成"
+  },
+  {
+    "number": 4,
+    "latex": "Z_e=\\rho Z_m+\\sqrt{1-\\rho^2}\\,\\varepsilon_2,\\qquad a(Z)=\\dfrac{100}{1+\\exp(-Z)}",
+    "description": "経営能力の生成と表示尺度への変換"
+  },
+  {
+    "number": 5,
+    "latex": "\\phi(z)=\\dfrac{e^{-z^2/2}}{\\sqrt{2\\pi}},\\qquad \\Phi(q)=\\int_{-\\infty}^{q}\\phi(z)\\,dz",
+    "description": "標準正規密度と累積分布"
+  },
+  {
+    "number": 6,
+    "latex": "\\lambda(q)=\\dfrac{\\phi(q)}{1-\\Phi(q)},\\qquad \\mathrm{E}[Z_c\\mid Z_c>q]=\\lambda(q)",
+    "description": "上側切断正規分布の平均を与える逆ミルズ比"
+  },
+  {
+    "number": 7,
+    "latex": "\\int_q^\\infty z\\phi(z)\\,dz=\\phi(q),\\qquad \\mathrm{E}[Z_m\\mid Z_c>q]=\\rho\\lambda(q)",
+    "description": "選抜後の実務能力と管理能力の期待値の導出"
+  },
+  {
+    "number": 8,
+    "latex": "X=Z_c+\\tau\\varepsilon,\\qquad U=\\dfrac{X}{\\sqrt{1+\\tau^2}}",
+    "description": "潜在尺度の観測モデル"
+  },
+  {
+    "number": 9,
+    "latex": "\\mathrm{E}[Z_m\\mid U>q]=\\dfrac{\\rho}{\\sqrt{1+\\tau^2}}\\,\\lambda(q)",
+    "description": "観測誤差を伴う選抜の期待管理能力"
+  },
+  {
+    "number": 10,
+    "latex": "M(m)=0.8+0.004m,\\qquad G(e)=0.9+0.002e",
+    "description": "管理能力と経営能力による成果倍率"
+  },
+  {
+    "number": 11,
+    "latex": "\\Delta Y\\simeq G\\left[0.004S(m_i-m_j)-M_0(c_i-c_j)\\right]",
+    "description": "管理能力の便益と実務能力を現場から失う機会費用"
+  },
+  {
+    "number": 12,
+    "latex": "a_{t+1}=a_t+k\\ell u\\left(1-\\dfrac{a_t}{100}\\right)",
+    "description": "能力上限までの余地に比例する能力成長"
+  },
+  {
+    "number": 13,
+    "latex": "a_t=100-(100-a_0)\\left(1-\\dfrac{k\\ell u}{100}\\right)^t",
+    "description": "一定の学習条件における能力成長の閉形式"
+  },
+  {
+    "number": 14,
+    "latex": "u=(1-h)+4h=1+3h",
+    "description": "研修割合と有効経験時間"
+  },
+  {
+    "number": 15,
+    "latex": "\\dfrac{Y_{\\mathrm{training}}}{Y_{\\mathrm{baseline}}}=0.8\\times0.95\\times0.97=0.7372",
+    "description": "研修開始時点の成果の比率の例"
+  },
+  {
+    "number": 16,
+    "latex": "v=0.4br=0.16,\\qquad u=(1-v)+4\\eta v=0.84+0.64\\eta",
+    "description": "指標への行動反応と有効経験の関係"
+  },
+  {
+    "number": 17,
+    "latex": "u>1\\ \\Longleftrightarrow\\ \\eta>0.25,\\qquad \\Delta\\mathrm{KPI}=100rv=8",
+    "description": "能力成長速度の閾値と観測評価への加算"
+  },
+  {
+    "number": 18,
+    "latex": "\\mathrm{Var}\\!\\left(\\dfrac{1}{w}\\sum_{j=1}^{w}e_j\\right)=\\dfrac{w\\sigma^2+2\\sum_{i<j}\\mathrm{Cov}(e_i,e_j)}{w^2}",
+    "description": "月間の相関を含む平均誤差の分散"
+  },
+  {
+    "number": 19,
+    "latex": "s_t=0.7s_{t-1}+0.3s_t^*,\\qquad s_{\\mathrm{out}}-c_{\\mathrm{switch}}-s_t>5",
+    "description": "満足度の更新と転職オファーの承諾条件"
+  },
+  {
+    "number": 20,
+    "latex": "D_s=B_s-A_s,\\qquad \\Delta=\\mathrm{E}[D_s],\\qquad \\widehat\\Delta=\\dfrac{1}{n}\\sum_{s=1}^{n}D_s",
+    "description": "ペア差、期待差、標本平均の定義"
+  },
+  {
+    "number": 21,
+    "latex": "\\mathrm{Var}(B-A)=\\mathrm{Var}(B)+\\mathrm{Var}(A)-2\\mathrm{Cov}(A,B)",
+    "description": "ペア差の分散と共通乱数による分散低減"
+  },
+  {
+    "number": 22,
+    "latex": "s_D^2=\\dfrac{1}{n-1}\\sum_{s=1}^{n}(D_s-\\widehat\\Delta)^2,\\qquad \\mathrm{MCSE}(\\widehat\\Delta)=\\dfrac{s_D}{\\sqrt{n}}",
+    "description": "会社差の標本分散と平均差のMonte Carlo標準誤差"
+  },
+  {
+    "number": 23,
+    "latex": "\\widehat\\Delta\\ \\pm\\ t_{n-1,\\,0.975}\\,\\mathrm{MCSE}(\\widehat\\Delta),\\qquad T=\\dfrac{\\widehat\\Delta}{\\mathrm{MCSE}(\\widehat\\Delta)}",
+    "description": "平均差の点ごとの信頼区間とt統計量"
+  },
+  {
+    "number": 24,
+    "latex": "\\widehat\\Delta_b^*=\\dfrac{1}{n}\\sum_{j=1}^{n}D_{I_{bj}},\\qquad I_{bj}\\sim\\mathrm{Uniform}\\{1,\\ldots,n\\}",
+    "description": "シードのペア差を復元抽出したブートストラップ平均"
+  },
+  {
+    "number": 25,
+    "latex": "\\mathrm{FWER}=\\Pr\\!\\left(\\bigcup_{H_j\\in\\mathcal{H}_0}\\{H_j\\ \\mathrm{rejected}\\}\\right)",
+    "description": "真の帰無仮説を一つ以上誤って棄却する確率"
+  },
+  {
+    "number": 26,
+    "latex": "p_{(j)}\\leq\\dfrac{\\alpha}{m-j+1},\\qquad \\alpha=0.05",
+    "description": "Holmの逐次棄却の閾値"
+  },
+  {
+    "number": 27,
+    "latex": "\\widetilde p_{(j)}=\\min\\!\\left\\{1,\\ \\max_{1\\leq i\\leq j}\\left[(m-i+1)p_{(i)}\\right]\\right\\}",
+    "description": "Holm補正p値の累積最大値による定義"
+  },
+  {
+    "number": 28,
+    "latex": "\\widehat\\Delta_j\\ \\pm\\ t_{n_j-1,\\,1-\\alpha/(2m)}\\,\\mathrm{MCSE}(\\widehat\\Delta_j)",
+    "description": "Bonferroni法による平均差の同時信頼区間"
+  },
+  {
+    "number": 29,
+    "latex": "\\Pr\\!\\left(\\bigcup_{j=1}^{m}E_j\\right)\\leq\\sum_{j=1}^{m}\\Pr(E_j)\\leq m\\dfrac{\\alpha}{m}=\\alpha",
+    "description": "Bonferroni同時被覆の根拠となる和事象の上限"
+  },
+  {
+    "number": 30,
+    "latex": "\\widehat p=\\dfrac{1}{n}\\sum_{s=1}^{n}\\mathbf{1}\\{D_s>\\epsilon\\},\\qquad \\mathrm{MCSE}(\\widehat p)=\\sqrt{\\dfrac{\\widehat p(1-\\widehat p)}{n}}",
+    "description": "勝率とその二項近似による標準誤差"
+  },
+  {
+    "number": 31,
+    "latex": "(\\widehat p-p)^2\\leq\\dfrac{z^2p(1-p)}{n}",
+    "description": "Wilson区間を得るための二項スコア検定の不等式"
+  },
+  {
+    "number": 32,
+    "latex": "\\dfrac{\\widehat p+z^2/(2n)\\ \\pm\\ z\\sqrt{\\widehat p(1-\\widehat p)/n+z^2/(4n^2)}}{1+z^2/n}",
+    "description": "Wilsonの両側95%区間の端点"
+  },
+  {
+    "number": 33,
+    "latex": "\\widehat F_D(x)=\\dfrac{1}{n}\\sum_{s=1}^{n}\\mathbf{1}\\{D_s\\leq x\\}",
+    "description": "シードごとの制度差の経験累積分布"
+  },
+  {
+    "number": 34,
+    "latex": "R=100\\dfrac{\\widehat\\Delta}{\\overline{A}},\\qquad V=1-\\dfrac{s_D^2}{s_A^2+s_B^2}",
+    "description": "相対純成果差とペア化の分散減少率"
+  }
+]

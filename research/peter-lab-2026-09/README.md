@@ -7,10 +7,21 @@
 ## 読む順序
 
 1. [本文・図表・参考文献](report.md)。[画像を埋め込んだHTML版](report.html)もオフラインで読める。
-2. [15ページのPDF](../../output/pdf/peter-lab-research-2026-09.pdf)。本文はMarkdown版と共通。
+2. [23ページのPDF](../../output/pdf/peter-lab-research-2026-09.pdf)。本文はMarkdown版と共通。
 3. [実験計画・推定対象・多重比較の規約](protocol.md)。
 4. [理論的導出と近似の成立条件](theory.md)。
 5. [全351比較の純成果差・区間・勝率・Holm補正p値](net-contrasts.csv)。
+
+2026-09-17の本文改訂で、数式を番号付きの表示数式に組み直し、次の説明を追加した。
+
+- 第0節：PeterとHullの1969年の原典、原理の意味と本研究による定式化の区別、エージェントベースモデル。
+- 第2・3節：潜在能力と表示尺度、切断正規分布と逆ミルズ比の導出、観測誤差、能力成長、時間費用。
+- 第5節：共通乱数、Monte Carlo誤差・MCSE、信頼区間、ペア・ブートストラップ、FWER・Holm補正の計算例、Bonferroni同時区間、Wilson区間、経験分布。
+
+PDFの表示数式は埋込数式フォントによるベクトル描画、文中数式は高解像度画像である。
+HTMLはSVG数式を埋め込んでいるため、CDNや外部フォント、JavaScriptなしで読める。狭い画面では長い表示数式を横スクロールできる。
+Markdownには同じLaTeX数式、`equations.json`には全表示数式の番号・LaTeX・説明を保存した。数式の表示に対応していないMarkdownビューアではPDFかHTMLを使う。
+実験設定・生データ・解析結果は変更していない。
 
 ## 生データとメタデータ
 
@@ -51,12 +62,14 @@ source .venv-research/bin/activate
 python -m pip install -r scripts/research/requirements.txt
 python scripts/research/analyze.py
 python scripts/research/report.py
+python scripts/research/verify_report.py
 ```
 
 `run` は最大4個の計算Workerを使う。完了した16シード単位の圧縮ファイルを `.cache/` に保持し、同じ条件とソースなら中断後に再開できる。解析は `.cache` に依存せず同梱の `raw.jsonl.gz` から再実行できる。
 既存研究とソース/設計ハッシュが異なると上書きを拒否する。研究を変更する場合は `design.ts` のSTUDY_IDと解析の出力先を新しいIDにする。READMEなどの文書修正では計算結果は変わらない。
 
 日本語図表はmacOSのヒラギノ、PDFはArial Unicodeを既定で使う。他OSでは `PETER_REPORT_FONT` に日本語を含むTrueTypeフォントを指定できる。図表も同変数に対応する。
+数式にはMatplotlib同梱のSTIXフォントを使用する。LaTeX本体のインストールは不要。本文と理論補足は`report.py`・`explanations.py`を共通の原稿として生成し、数式画像の作業用キャッシュは`tmp/pdfs/math/`へ保存する。
 シミュレーションのコードと保存形式は変更していない。PDF・図表は既存のブラウザアプリの公開物に自動では含めない。
 
 この研究は未校正のモデル内での比較である。企業データに対する推定、実証的な制度効果の検証、先行論文の厳密再現には該当しない。
