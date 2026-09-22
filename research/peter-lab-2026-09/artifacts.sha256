@@ -1,3 +1,6 @@
+63ab2d977c3edc74a277623ee8045d64210f840f4edf29060573572260ca54c3  output/browser-check/report-holm-desktop.png
+ff0aa82190066bc92f152b6a2f0eb5c0f78e23780e99b1bc1f26fdea92b7db12  output/browser-check/report-math-desktop.png
+285e48ef56a04cfd09186650283d4c7d58ead910d99e8cd48932e1dba34ae887  output/browser-check/report-results-desktop.png
 2040e12c31572725e6694735602e7cae9fea3bc11527c771684ef54c0e43afb4  output/pdf/peter-lab-research-2026-09.pdf
 188e9359f6b72a8d211c235ebc61dc989deb4dbe66c3e1edb066addd2d3c86da  research/peter-lab-2026-09/README.md
 495d48b0c5a14fb98ac358a395141ae680fa85481d855ef56ac5e9311352fabf  research/peter-lab-2026-09/analysis.json
@@ -36,7 +39,7 @@ e5c065d1bbefd78846e52fbb98646301704388a7e37e5d0b5abe7e0377b4555f  research/peter
 0bf793df1847459582235f4fc5e62d7f609e38213344de4786fde521ce8c8414  research/peter-lab-2026-09/report.html
 2746bcd86cf498f5245b435bf682df2b79c00ca7ce2e7cd0dd69e29295a7588b  research/peter-lab-2026-09/report.md
 ab71de3b1d4747387c1e040bd04c6b90b5c83caf2cae1010ce9d4a8f84835b21  research/peter-lab-2026-09/theory.md
-1808f01232863c2b9db71a1347c46007df9f8a48b97ae5aedcea225c8f059426  research/peter-lab-2026-09/verification.md
+f508f35360c2d1648cd79b3e6da4b0374e26fd08d92b86da36385b402fc9e8d4  research/peter-lab-2026-09/verification.md
 62efe475c4ae47ab909c9d1d8c5ce55162096ebedd61ff5e7b829e05a59b32df  scripts/research/analyze.py
 d96ab8f50c265daeed0b800bd52d45ce8fcac16bda6b13c56ede94f0f6dd4ae5  scripts/research/design.ts
 7a1034fbc4c31c31ed9f2bcb956362d8e250a1360e64ee676d00d13127735004  scripts/research/explanations.py
