@@ -11,6 +11,7 @@ from pypdf import PdfReader
 from scipy import integrate, stats
 
 from render_report import MATH_PARSER, FontProperties, OUT, PDF, ROOT
+from archive import verify_sources
 
 
 class Assets(HTMLParser):
@@ -35,8 +36,7 @@ def verify():
     manifest = json.loads((OUT / 'manifest.json').read_text())
     completion = json.loads((OUT / 'completion.json').read_text())
     assert hashlib.sha256((OUT / 'raw.jsonl.gz').read_bytes()).hexdigest() == completion['rawSha256']
-    for filename, expected in manifest['sourceHashes'].items():
-        assert hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == expected, filename
+    verify_sources(ROOT, manifest)
 
     # Check the selection example against numerical integration of its definition.
     q = stats.norm.ppf(.8)
@@ -46,7 +46,6 @@ def verify():
     assert round(q, 3) == .842 and round(conditional_mean, 3) == 1.400
     assert round(.5 * conditional_mean, 3) == .700
     assert round(.5 * conditional_mean / np.sqrt(2), 3) == .495
-    np.testing.assert_allclose(.8 * .95 * .97, .7372)
     np.testing.assert_allclose(.84 + .64 * .25, 1.)
 
     net = pd.read_csv(OUT / 'net-contrasts.csv')
@@ -61,6 +60,22 @@ def verify():
         rejected.append(row.Index)
     assert set(rejected) == set(net.index[net.p_holm <= .05])
     assert len(rejected) == 285
+    scope = json.loads((OUT / 'report-scope.json').read_text())
+    selected = pd.read_csv(OUT / 'report-net-contrasts.csv')
+    allowed = {(item['environment'], item['method']) for item in scope['includedCells']}
+    expected = net.loc[[(e, m) in allowed for e, m in zip(net.environment, net.method)]]
+    pd.testing.assert_frame_equal(selected.reset_index(drop=True), expected.reset_index(drop=True))
+    assert len(selected) == scope['netContrasts'] == 306
+    assert (scope['environments'], scope['policyCells'], scope['trajectories'], scope['rows']) == (42, 144, 26112, 78336)
+    environments = [e for e in manifest['environments'] if e['family'] != 'training']
+    assert allowed == {(e['id'], p['id']) for e in environments for p in e['policies'] if p['policy'].get('trainingTime', 0) == 0}
+    assert scope['organizationMonths'] == scope['trajectories'] * 240
+    assert scope['trajectories'] == sum(e['n'] for e in environments for p in e['policies'] if (e['id'], p['id']) in allowed)
+    assert scope['significantHolmPositive'] == int(((selected.p_holm < .05) & (selected['mean'] > 0)).sum())
+    assert scope['significantHolmNegative'] == int(((selected.p_holm < .05) & (selected['mean'] < 0)).sum())
+    np.testing.assert_allclose(scope['medianNetMCSE'], selected.mcse.median())
+    np.testing.assert_allclose(scope['maxNetMCSE'], selected.mcse.max())
+    np.testing.assert_allclose(scope['medianPairedVarianceReduction'], selected.pairedVarianceReduction.median())
     for row in net.itertuples():
         # Independent SciPy implementation of the Wilson score interval.
         interval = stats.binomtest(int(row.wins), int(row.n)).proportion_ci(method='wilson')
@@ -70,6 +85,9 @@ def verify():
     equations = json.loads((OUT / 'equations.json').read_text())
     markdown = (OUT / 'report.md').read_text()
     theory = (OUT / 'theory.md').read_text()
+    assert '研修' not in theory and 'training' not in theory
+    assert '04-training' not in markdown and '07-bundles' not in markdown
+    assert len(equations) == 32
     for number, eq in enumerate(equations, 1):
         assert eq['number'] == number and eq['description']
         source = eq['latex'] + rf' \tag{{{number}}}'
@@ -99,7 +117,7 @@ def verify():
     assert all('\ufffc' not in text and '\ufffd' not in text for text in texts)
     assert 'Holm補正' in ''.join(texts) and 'Wilson' in ''.join(texts)
     print(f'OK: {len(equations)} equations, {len(pdf.pages)} PDF pages, '
-          f'{len(html.images)} embedded images, 351 contrasts, unchanged raw data and model sources')
+          f'{len(html.images)} embedded images, 306 selected contrasts, unchanged raw data and verified archived sources')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '1.0.0'
+export const MODEL_VERSION = '1.1.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]

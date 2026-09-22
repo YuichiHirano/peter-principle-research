@@ -2,7 +2,7 @@ import type { OrganizationConfig } from '../../src/domain/organization'
 import type { Policy } from '../../src/domain/policy'
 import { RIVAL_STRATEGIES } from '../../src/simulation/industry'
 
-export const STUDY_ID = 'peter-lab-2026-09'
+export const STUDY_ID = 'peter-lab-2026-09-v2'
 export const MASTER_SEED = 'peter-research-2026-09-fixed-v1'
 export const CHECKPOINTS = [36, 120, 240]
 export const BASE_CONFIG: OrganizationConfig = {
@@ -28,13 +28,6 @@ export function makeDesign(): Environment[] {
     add('window', `r${correlation}-e${performanceNoise}`, { correlation, performanceNoise, workLuck: 20 }, [performance, ...([3, 12] as const).map((evaluationWindow) => ({ id: `window${evaluationWindow}`, label: `${evaluationWindow}か月評価`, policy: { promotion: 'performance' as const, evaluationWindow } }))])
   for (const correlation of [0, .5, 1]) for (const aptitudeNoise of [0, 30])
     add('assessment', `r${correlation}-e${aptitudeNoise}`, { correlation, aptitudeNoise }, [performance, aptitude, mixed])
-  for (const learningRate of [.2, .6, 1.2])
-    add('training', `l${learningRate}`, { growthEnabled: true, learningRate }, [performance,
-      { id: 'current10', label: '全員・現職研修10%', policy: { promotion: 'performance', trainingTime: .1, trainingDirection: 'current', trainingTarget: 'all' } },
-      { id: 'current20', label: '全員・現職研修20%', policy: { promotion: 'performance', trainingTime: .2, trainingDirection: 'current', trainingTarget: 'all' } },
-      { id: 'next20', label: '全員・上位職研修20%', policy: { promotion: 'performance', trainingTime: .2, trainingDirection: 'next', trainingTarget: 'all' } },
-      { id: 'candidate20', label: '候補・上位職研修20%', policy: { promotion: 'performance', trainingTime: .2, trainingDirection: 'next', trainingTarget: 'candidates' } },
-    ])
   for (const learningRate of [.6, 1.2]) for (const developmentAlignment of [0, .3, 1])
     add('incentives', `l${learningRate}-a${developmentAlignment}`, { growthEnabled: true, learningRate, developmentAlignment, behaviorResponse: .8 }, [performance,
       { id: 'learning50', label: '実務50%・学習50%を評価', policy: { promotion: 'performance', performanceReward: 50, learningReward: 50 } },

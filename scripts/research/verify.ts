@@ -16,4 +16,4 @@ for (const family of new Set(design.map((e) => e.family))) {
     assert.deepEqual(app.a, app.b)
   }
 }
-console.log('Research harness verified: 14 full-history/batch comparisons across 7 families; deterministic seed and same-policy agreement.')
+console.log(`Research harness verified: ${new Set(design.map((e) => e.family)).size * 2} full-history/batch comparisons across ${new Set(design.map((e) => e.family)).size} families; deterministic seed and same-policy agreement.`)

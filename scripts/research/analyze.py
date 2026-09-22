@@ -20,14 +20,14 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "research/peter-lab-2026-09"
+OUT = ROOT / "research/peter-lab-2026-09-v2"
 FIG = OUT / "figures"
 FIG.mkdir(exist_ok=True)
 MANIFEST = json.loads((OUT / "manifest.json").read_text())
 METRICS = ["net", "gross", "cost", "satisfaction", "departedSatisfaction", "voluntaryRate", "highRate",
            "managerAbility", "contributorAbility", "executiveAbility", "fit", "mismatch", "kpi",
            "promotedSource", "promotedTarget", "promotionCount", "headcount", "specialists",
-           "payroll", "hiringCost", "assessmentCost", "trainingCost", "specialistPay", "vacancies"]
+           "payroll", "hiringCost", "assessmentCost", "specialistPay", "vacancies"]
 COLORS = ["#24594e", "#526fc2", "#bf7848", "#90558c", "#6e9656"]
 font = Path(os.environ.get("PETER_REPORT_FONT", "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc"))
 if font.exists():
@@ -153,10 +153,11 @@ def summarize(df):
                     effects.append(result)
     cells, effects = pd.DataFrame(cells), pd.DataFrame(effects)
     net = effects.metric.eq("net")
-    assert net.sum() == 351
+    comparisons = sum(len(env['policies']) - 1 for env in MANIFEST['environments']) * len(MANIFEST['checkpoints'])
+    assert net.sum() == comparisons
     effects.loc[net, "p_holm"] = holm(effects.loc[net, "p_raw"])
-    effects.loc[net, "bonferroniLow"] = effects.loc[net, "mean"] - stats.t.ppf(1-.05/(2*351), effects.loc[net, "n"]-1) * effects.loc[net, "mcse"]
-    effects.loc[net, "bonferroniHigh"] = effects.loc[net, "mean"] + stats.t.ppf(1-.05/(2*351), effects.loc[net, "n"]-1) * effects.loc[net, "mcse"]
+    effects.loc[net, "bonferroniLow"] = effects.loc[net, "mean"] - stats.t.ppf(1-.05/(2*comparisons), effects.loc[net, "n"]-1) * effects.loc[net, "mcse"]
+    effects.loc[net, "bonferroniHigh"] = effects.loc[net, "mean"] + stats.t.ppf(1-.05/(2*comparisons), effects.loc[net, "n"]-1) * effects.loc[net, "mcse"]
     cells.to_csv(OUT / "cells.csv", index=False)
     effects.to_csv(OUT / "effects.csv", index=False)
     effects[net].to_csv(OUT / "net-contrasts.csv", index=False)
@@ -182,27 +183,6 @@ def figures(df, cells, effects):
     e = effects[effects.metric.eq("net")].copy()
     for key in ["correlation", "performanceNoise", "learningRate", "developmentAlignment", "marketPay"]:
         e[key] = e.environment.map(lambda x: config[x][key])
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True, layout="constrained")
-    for ax, noise in zip(axes, [0, 15, 30]):
-        part = e[(e.family == 'selection') & (e.month == 120) & (e.performanceNoise == noise)]
-        for color, method, label in zip(COLORS, ['random', 'aptitude', 'mixed'], ['抽選', '適性検査', '実績50%・適性50%']):
-            line(ax, part[part.method == method], 'correlation', color, label)
-        ax.axhline(0, color='#555', linewidth=.8); ax.set_title(f'現職評価の誤差 SD={noise}')
-        ax.set_xlabel('潜在尺度の能力相関 ρ'); ax.set_xticks([0, .25, .5, .75, 1])
-    axes[0].set_ylabel('実績選抜との差（千成果単位）'); axes[0].legend(fontsize=8)
-    save(fig, '01-selection')
-
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), layout="constrained")
-    for ax, metric, title in zip(axes, ['promotedSource', 'managerAbility', 'contributorAbility'], ['昇進者の昇進前の実務能力', '120月末の管理職能力', '120月末の実務担当能力']):
-        part = cells[(cells.family == 'selection') & (cells.month == 120) & (cells.metric == metric)].copy()
-        part['rho'] = part.environment.map(lambda x: config[x]['correlation'])
-        part = part[part.environment.map(lambda x: config[x]['performanceNoise'] == 0)]
-        for color, method, label in zip(COLORS, ['performance', 'random', 'aptitude', 'mixed'], ['実績', '抽選', '適性', '混合']):
-            line(ax, part[part.method == method], 'rho', color, label, 1)
-        ax.set_title(title, fontsize=10); ax.set_xlabel('能力相関 ρ'); ax.set_ylabel('能力（0-100）')
-    axes[0].legend(fontsize=8)
-    save(fig, '02-mechanism')
-
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True, layout='constrained')
     for ax, noise in zip(axes, [0, 20]):
         part = e[(e.family == 'window') & (e.month == 120) & (e.performanceNoise == noise)]
@@ -249,10 +229,10 @@ def figures(df, cells, effects):
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), layout='constrained')
     for ax, env, title in zip(axes, ['bundles-baseline','bundles-growth','bundles-market'], ['成長・市場なし','成長あり','転職市場あり']):
         part = cells[(cells.environment == env) & (cells.month == 120) & (cells.metric == 'net')]
-        for i, (method, label) in enumerate(zip(['performance','nova','grove','craft','chance'], ['MERIT','NOVA','GROVE','CRAFT','CHANCE'])):
+        for i, (method, label) in enumerate(zip(['performance','nova','craft','chance'], ['MERIT','NOVA','CRAFT','CHANCE'])):
             data = part[part.method == method].iloc[0]
             ax.bar(i, data['mean']/1000, yerr=(data.high-data['mean'])/1000, capsize=3, color=COLORS[i])
-        ax.set_xticks(range(5), ['MERIT','NOVA','GROVE','CRAFT','CHANCE'], rotation=35, ha='right'); ax.set_title(title)
+        ax.set_xticks(range(4), ['MERIT','NOVA','CRAFT','CHANCE'], rotation=35, ha='right'); ax.set_title(title)
     axes[0].set_ylabel('120か月累積純成果（千成果単位）')
     save(fig, '07-bundles')
 

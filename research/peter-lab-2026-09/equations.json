@@ -66,106 +66,96 @@
   },
   {
     "number": 14,
-    "latex": "u=(1-h)+4h=1+3h",
-    "description": "研修割合と有効経験時間"
-  },
-  {
-    "number": 15,
-    "latex": "\\dfrac{Y_{\\mathrm{training}}}{Y_{\\mathrm{baseline}}}=0.8\\times0.95\\times0.97=0.7372",
-    "description": "研修開始時点の成果の比率の例"
-  },
-  {
-    "number": 16,
     "latex": "v=0.4br=0.16,\\qquad u=(1-v)+4\\eta v=0.84+0.64\\eta",
     "description": "指標への行動反応と有効経験の関係"
   },
   {
-    "number": 17,
+    "number": 15,
     "latex": "u>1\\ \\Longleftrightarrow\\ \\eta>0.25,\\qquad \\Delta\\mathrm{KPI}=100rv=8",
     "description": "能力成長速度の閾値と観測評価への加算"
   },
   {
-    "number": 18,
+    "number": 16,
     "latex": "\\mathrm{Var}\\!\\left(\\dfrac{1}{w}\\sum_{j=1}^{w}e_j\\right)=\\dfrac{w\\sigma^2+2\\sum_{i<j}\\mathrm{Cov}(e_i,e_j)}{w^2}",
     "description": "月間の相関を含む平均誤差の分散"
   },
   {
-    "number": 19,
+    "number": 17,
     "latex": "s_t=0.7s_{t-1}+0.3s_t^*,\\qquad s_{\\mathrm{out}}-c_{\\mathrm{switch}}-s_t>5",
     "description": "満足度の更新と転職オファーの承諾条件"
   },
   {
-    "number": 20,
+    "number": 18,
     "latex": "D_s=B_s-A_s,\\qquad \\Delta=\\mathrm{E}[D_s],\\qquad \\widehat\\Delta=\\dfrac{1}{n}\\sum_{s=1}^{n}D_s",
     "description": "ペア差、期待差、標本平均の定義"
   },
   {
-    "number": 21,
+    "number": 19,
     "latex": "\\mathrm{Var}(B-A)=\\mathrm{Var}(B)+\\mathrm{Var}(A)-2\\mathrm{Cov}(A,B)",
     "description": "ペア差の分散と共通乱数による分散低減"
   },
   {
-    "number": 22,
+    "number": 20,
     "latex": "s_D^2=\\dfrac{1}{n-1}\\sum_{s=1}^{n}(D_s-\\widehat\\Delta)^2,\\qquad \\mathrm{MCSE}(\\widehat\\Delta)=\\dfrac{s_D}{\\sqrt{n}}",
     "description": "会社差の標本分散と平均差のMonte Carlo標準誤差"
   },
   {
-    "number": 23,
+    "number": 21,
     "latex": "\\widehat\\Delta\\ \\pm\\ t_{n-1,\\,0.975}\\,\\mathrm{MCSE}(\\widehat\\Delta),\\qquad T=\\dfrac{\\widehat\\Delta}{\\mathrm{MCSE}(\\widehat\\Delta)}",
     "description": "平均差の点ごとの信頼区間とt統計量"
   },
   {
-    "number": 24,
+    "number": 22,
     "latex": "\\widehat\\Delta_b^*=\\dfrac{1}{n}\\sum_{j=1}^{n}D_{I_{bj}},\\qquad I_{bj}\\sim\\mathrm{Uniform}\\{1,\\ldots,n\\}",
     "description": "シードのペア差を復元抽出したブートストラップ平均"
   },
   {
-    "number": 25,
+    "number": 23,
     "latex": "\\mathrm{FWER}=\\Pr\\!\\left(\\bigcup_{H_j\\in\\mathcal{H}_0}\\{H_j\\ \\mathrm{rejected}\\}\\right)",
     "description": "真の帰無仮説を一つ以上誤って棄却する確率"
   },
   {
-    "number": 26,
+    "number": 24,
     "latex": "p_{(j)}\\leq\\dfrac{\\alpha}{m-j+1},\\qquad \\alpha=0.05",
     "description": "Holmの逐次棄却の閾値"
   },
   {
-    "number": 27,
+    "number": 25,
     "latex": "\\widetilde p_{(j)}=\\min\\!\\left\\{1,\\ \\max_{1\\leq i\\leq j}\\left[(m-i+1)p_{(i)}\\right]\\right\\}",
     "description": "Holm補正p値の累積最大値による定義"
   },
   {
-    "number": 28,
+    "number": 26,
     "latex": "\\widehat\\Delta_j\\ \\pm\\ t_{n_j-1,\\,1-\\alpha/(2m)}\\,\\mathrm{MCSE}(\\widehat\\Delta_j)",
     "description": "Bonferroni法による平均差の同時信頼区間"
   },
   {
-    "number": 29,
+    "number": 27,
     "latex": "\\Pr\\!\\left(\\bigcup_{j=1}^{m}E_j\\right)\\leq\\sum_{j=1}^{m}\\Pr(E_j)\\leq m\\dfrac{\\alpha}{m}=\\alpha",
     "description": "Bonferroni同時被覆の根拠となる和事象の上限"
   },
   {
-    "number": 30,
+    "number": 28,
     "latex": "\\widehat p=\\dfrac{1}{n}\\sum_{s=1}^{n}\\mathbf{1}\\{D_s>\\epsilon\\},\\qquad \\mathrm{MCSE}(\\widehat p)=\\sqrt{\\dfrac{\\widehat p(1-\\widehat p)}{n}}",
     "description": "勝率とその二項近似による標準誤差"
   },
   {
-    "number": 31,
+    "number": 29,
     "latex": "(\\widehat p-p)^2\\leq\\dfrac{z^2p(1-p)}{n}",
     "description": "Wilson区間を得るための二項スコア検定の不等式"
   },
   {
-    "number": 32,
+    "number": 30,
     "latex": "\\dfrac{\\widehat p+z^2/(2n)\\ \\pm\\ z\\sqrt{\\widehat p(1-\\widehat p)/n+z^2/(4n^2)}}{1+z^2/n}",
     "description": "Wilsonの両側95%区間の端点"
   },
   {
-    "number": 33,
+    "number": 31,
     "latex": "\\widehat F_D(x)=\\dfrac{1}{n}\\sum_{s=1}^{n}\\mathbf{1}\\{D_s\\leq x\\}",
     "description": "シードごとの制度差の経験累積分布"
   },
   {
-    "number": 34,
+    "number": 32,
     "latex": "R=100\\dfrac{\\widehat\\Delta}{\\overline{A}},\\qquad V=1-\\dfrac{s_D^2}{s_A^2+s_B^2}",
     "description": "相対純成果差とペア化の分散減少率"
   }

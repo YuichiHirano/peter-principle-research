@@ -199,13 +199,13 @@ class Report:
             canvas.saveState()
             canvas.setFont('ReportJP',7.5)
             canvas.setFillColor(colors.HexColor('#65706b'))
-            canvas.drawString(44,A4[1]-28,'Peter Lab | 計算モデル 1.0.0 | 本文改訂 2026-09-17')
+            canvas.drawString(44,A4[1]-28,'Peter Lab | 計算モデル 1.0.0 | 本文改訂 2026-09-22')
             canvas.drawRightString(A4[0]-44,25,str(doc.page))
             canvas.setStrokeColor(colors.HexColor('#d5ded9'))
             canvas.line(44,38,A4[0]-44,38)
             canvas.restoreState()
         SimpleDocTemplate(str(PDF),pagesize=A4,leftMargin=44,rightMargin=44,topMargin=53,bottomMargin=51,
-                          title=self.title,author='Peter Lab',subject='28,416 organization simulations; paired Monte Carlo analysis').build(self.flow,onFirstPage=decorate,onLaterPages=decorate)
+                          title=self.title,author='Peter Lab',subject='26,112 selected organization simulations; paired Monte Carlo analysis').build(self.flow,onFirstPage=decorate,onLaterPages=decorate)
         (OUT/'report.md').write_text('\n'.join(self.markdown))
         css='''body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#24332c;background:#f5f7f4;line-height:1.9;margin:0}main{max-width:960px;margin:30px auto;background:white;padding:45px 55px}h1{font-size:28px;line-height:1.5}h2{margin-top:64px;padding-top:24px;border-top:1px solid #cad8ce;font-size:23px}h3{font-size:18px;color:#24594e;margin-top:30px}p{margin:15px 0}table{border-collapse:collapse;width:100%;font-size:13px;margin:22px 0}td,th{padding:9px;border-bottom:1px solid #d7ded8;text-align:left}th{background:#e8efeb}figure{margin:28px 0}img{width:100%}figcaption,.reference{font-size:12px;color:#526258}a{color:#24594e}@media(max-width:700px){main{margin:0;padding:22px}table{font-size:10px}td,th{padding:5px}}@media print{body{background:white}main{margin:0;padding:0}h2{break-before:page}figure,table{break-inside:avoid}}'''
         css += '''.equation{display:flex;align-items:center;gap:20px;padding:20px 12px;margin:18px 0;background:#f7f9f7;border-left:2px solid #d4e1d9;overflow-x:auto;font-size:20px;break-inside:avoid}.equation img{flex:none;max-width:none;margin:auto}.equation span{font-size:12px;color:#65706b;flex:none}.math-inline{width:auto;max-width:none} @media print{.page-break{break-before:page}.equation{background:white}}'''

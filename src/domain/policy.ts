@@ -1,5 +1,5 @@
 export type PromotionRule = 'performance' | 'random' | 'aptitude' | 'mixed'
-export interface Policy { readonly promotion: PromotionRule; readonly performanceWeight?: number; readonly aptitudeWeight?: number; readonly growthWeight?: number; readonly evaluationWindow?: 1 | 3 | 12; readonly trainingTime?: number; readonly trainingTarget?: 'all' | 'candidates'; readonly trainingDirection?: 'current' | 'next'; readonly performanceReward?: number; readonly learningReward?: number; readonly salaryMultiplier?: number; readonly performanceBonus?: number; readonly specialistEnabled?: boolean; readonly specialistThreshold?: number; readonly specialistPremium?: number }
+export interface Policy { readonly promotion: PromotionRule; readonly performanceWeight?: number; readonly aptitudeWeight?: number; readonly growthWeight?: number; readonly evaluationWindow?: 1 | 3 | 12; readonly performanceReward?: number; readonly learningReward?: number; readonly salaryMultiplier?: number; readonly performanceBonus?: number; readonly specialistEnabled?: boolean; readonly specialistThreshold?: number; readonly specialistPremium?: number }
 export const DEFAULT_POLICY: Policy = { promotion: 'performance' }
 export const PROMOTION_LABELS: Record<PromotionRule, string> = { performance: '実績順', random: '候補者から抽選', aptitude: '上位職適性重視', mixed: '実績・適性・成長の混合' }
 

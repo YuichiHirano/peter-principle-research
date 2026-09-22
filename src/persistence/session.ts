@@ -13,18 +13,18 @@ export function captureSession(name: string, a: SimulationState, b: SimulationSt
   if (!name.trim() || name.length > 80) throw new Error('名前は1〜80文字で指定してください。')
   return { kind: 'session', schemaVersion: SCHEMA_VERSION, modelVersion: MODEL_VERSION, name: name.trim(), config: a.organization.config, a: { month: a.month, timeline: a.policyTimeline }, b: { month: b.month, timeline: b.policyTimeline }, ...(branch ? { branch } : {}) }
 }
-export function checkVersion(data: Record<string, unknown>) { if (data.schemaVersion !== SCHEMA_VERSION || data.modelVersion !== MODEL_VERSION) throw new Error(`未対応のバージョンです。モデル${MODEL_VERSION}・形式${SCHEMA_VERSION}が必要です。`) }
-function recipe(value: unknown, duration: number): Recipe {
+export function checkVersion(data: Record<string, unknown>) { if (data.schemaVersion !== SCHEMA_VERSION || ![MODEL_VERSION, '1.0.0'].includes(data.modelVersion as string)) throw new Error(`未対応のバージョンです。モデル${MODEL_VERSION}・形式${SCHEMA_VERSION}が必要です。`) }
+function recipe(value: unknown, duration: number, legacy: boolean): Recipe {
   const data = object(value); keys(data, ['month', 'timeline'])
   if (!integer(data.month, 0, duration) || !Array.isArray(data.timeline) || !data.timeline.length || data.timeline.length > duration + 1) throw new Error('月数・制度履歴が不正です。')
   let last = -1
-  const timeline = data.timeline.map((item, i) => { const entry = object(item); keys(entry, ['month', 'policy']); if (!integer(entry.month, 0, data.month as number) || entry.month <= last || (i === 0 && entry.month !== 0)) throw new Error('制度変更月の順序が不正です。'); last = entry.month; return { month: entry.month, policy: validatePolicy(entry.policy) } })
+  const timeline = data.timeline.map((item, i) => { const entry = object(item); keys(entry, ['month', 'policy']); if (!integer(entry.month, 0, data.month as number) || entry.month <= last || (i === 0 && entry.month !== 0)) throw new Error('制度変更月の順序が不正です。'); last = entry.month; return { month: entry.month, policy: validatePolicy(entry.policy, legacy) } })
   return { month: data.month, timeline }
 }
 export function validateSession(value: unknown): SavedSession {
   const data = object(value); keys(data, ['kind', 'schemaVersion', 'modelVersion', 'name', 'config', 'a', 'b', 'branch']); checkVersion(data)
   if (data.kind !== 'session' || typeof data.name !== 'string' || !data.name.trim() || data.name.length > 80) throw new Error('保存形式または名前が不正です。')
-  const config = validateConfig(data.config), a = recipe(data.a, config.duration ?? 120), b = recipe(data.b, config.duration ?? 120)
+  const config = validateConfig(data.config), a = recipe(data.a, config.duration ?? 120, data.modelVersion === '1.0.0'), b = recipe(data.b, config.duration ?? 120, data.modelVersion === '1.0.0')
   if (a.month !== b.month) throw new Error('A/Bの月が一致しません。')
   let branch: BranchPoint | undefined
   if (data.branch !== undefined) { const raw = object(data.branch); keys(raw, ['month', 'netAtBranch', 'source']); if (!integer(raw.month, 0, a.month) || typeof raw.netAtBranch !== 'number' || !Number.isFinite(raw.netAtBranch) || !['A', 'B'].includes(raw.source as string)) throw new Error('分岐情報が不正です。'); branch = raw as unknown as BranchPoint }

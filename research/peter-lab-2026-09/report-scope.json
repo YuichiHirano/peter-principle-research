@@ -1,0 +1,599 @@
+{
+  "revisedAt": "2026-09-22",
+  "sourceStudy": "peter-lab-2026-09",
+  "sourceModel": "1.0.0",
+  "sourceArchiveCommit": "4d3a602764a213ae5e8edfcd4d734c9885bb4c27",
+  "selectionRule": "Exclude the training experiment family and any policy with positive trainingTime; retain all other conditions regardless of outcome.",
+  "multiplicity": "Retain the original Holm adjusted p-values and Bonferroni intervals over 351 contrasts; do not recalculate after selection.",
+  "environments": 42,
+  "policyCells": 144,
+  "trajectories": 26112,
+  "organizationMonths": 6266880,
+  "rows": 78336,
+  "netContrasts": 306,
+  "originalNetContrasts": 351,
+  "uniqueSeeds": 256,
+  "significantHolmPositive": 175,
+  "significantHolmNegative": 65,
+  "medianNetMCSE": 1135.571123560825,
+  "maxNetMCSE": 5203.507970121601,
+  "medianPairedVarianceReduction": 0.9114670220079248,
+  "includedCells": [
+    {
+      "environment": "assessment-r0-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r0-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r0-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "assessment-r0-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r0-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r0-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "assessment-r0.5-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r0.5-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r0.5-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "assessment-r0.5-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r0.5-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r0.5-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "assessment-r1-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r1-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r1-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "assessment-r1-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "assessment-r1-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "assessment-r1-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "bundles-baseline",
+      "method": "chance"
+    },
+    {
+      "environment": "bundles-baseline",
+      "method": "craft"
+    },
+    {
+      "environment": "bundles-baseline",
+      "method": "nova"
+    },
+    {
+      "environment": "bundles-baseline",
+      "method": "performance"
+    },
+    {
+      "environment": "bundles-growth",
+      "method": "chance"
+    },
+    {
+      "environment": "bundles-growth",
+      "method": "craft"
+    },
+    {
+      "environment": "bundles-growth",
+      "method": "nova"
+    },
+    {
+      "environment": "bundles-growth",
+      "method": "performance"
+    },
+    {
+      "environment": "bundles-market",
+      "method": "chance"
+    },
+    {
+      "environment": "bundles-market",
+      "method": "craft"
+    },
+    {
+      "environment": "bundles-market",
+      "method": "nova"
+    },
+    {
+      "environment": "bundles-market",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l0.6-a0",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l0.6-a0",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l0.6-a0.3",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l0.6-a0.3",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l0.6-a1",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l0.6-a1",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l1.2-a0",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l1.2-a0",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l1.2-a0.3",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l1.2-a0.3",
+      "method": "performance"
+    },
+    {
+      "environment": "incentives-l1.2-a1",
+      "method": "learning50"
+    },
+    {
+      "environment": "incentives-l1.2-a1",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.1-balanced",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.1-balanced",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.1-balanced",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.1-balanced",
+      "method": "specialist"
+    },
+    {
+      "environment": "retention-p1.1-specialty",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.1-specialty",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.1-specialty",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.1-specialty",
+      "method": "specialist"
+    },
+    {
+      "environment": "retention-p1.3-balanced",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.3-balanced",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.3-balanced",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.3-balanced",
+      "method": "specialist"
+    },
+    {
+      "environment": "retention-p1.3-specialty",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.3-specialty",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.3-specialty",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.3-specialty",
+      "method": "specialist"
+    },
+    {
+      "environment": "retention-p1.5-balanced",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.5-balanced",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.5-balanced",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.5-balanced",
+      "method": "specialist"
+    },
+    {
+      "environment": "retention-p1.5-specialty",
+      "method": "performance"
+    },
+    {
+      "environment": "retention-p1.5-specialty",
+      "method": "recognition"
+    },
+    {
+      "environment": "retention-p1.5-specialty",
+      "method": "salary110"
+    },
+    {
+      "environment": "retention-p1.5-specialty",
+      "method": "specialist"
+    },
+    {
+      "environment": "selection-r0-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0-e0",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0-e15",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0-e15",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0-e15",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0-e15",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0-e30",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.25-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.25-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.25-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.25-e0",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.25-e15",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.25-e15",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.25-e15",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.25-e15",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.25-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.25-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.25-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.25-e30",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.5-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.5-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.5-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.5-e0",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.5-e15",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.5-e15",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.5-e15",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.5-e15",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.5-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.5-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.5-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.5-e30",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.75-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.75-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.75-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.75-e0",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.75-e15",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.75-e15",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.75-e15",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.75-e15",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r0.75-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r0.75-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r0.75-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r0.75-e30",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r1-e0",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r1-e0",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r1-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r1-e0",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r1-e15",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r1-e15",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r1-e15",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r1-e15",
+      "method": "random"
+    },
+    {
+      "environment": "selection-r1-e30",
+      "method": "aptitude"
+    },
+    {
+      "environment": "selection-r1-e30",
+      "method": "mixed"
+    },
+    {
+      "environment": "selection-r1-e30",
+      "method": "performance"
+    },
+    {
+      "environment": "selection-r1-e30",
+      "method": "random"
+    },
+    {
+      "environment": "window-r0-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r0-e0",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r0-e0",
+      "method": "window3"
+    },
+    {
+      "environment": "window-r0-e20",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r0-e20",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r0-e20",
+      "method": "window3"
+    },
+    {
+      "environment": "window-r0.5-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r0.5-e0",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r0.5-e0",
+      "method": "window3"
+    },
+    {
+      "environment": "window-r0.5-e20",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r0.5-e20",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r0.5-e20",
+      "method": "window3"
+    },
+    {
+      "environment": "window-r1-e0",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r1-e0",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r1-e0",
+      "method": "window3"
+    },
+    {
+      "environment": "window-r1-e20",
+      "method": "performance"
+    },
+    {
+      "environment": "window-r1-e20",
+      "method": "window12"
+    },
+    {
+      "environment": "window-r1-e20",
+      "method": "window3"
+    }
+  ]
+}

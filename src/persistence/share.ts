@@ -8,7 +8,7 @@ export function conditions(experiment: Experiment): Conditions { return { kind: 
 export function validateConditions(value: unknown): Conditions {
   const data = object(value); keys(data, ['kind', 'schemaVersion', 'modelVersion', 'config', 'policyA', 'policyB']); checkVersion(data)
   if (data.kind !== 'conditions') throw new Error('開始条件の形式が不正です。')
-  return conditions({ config: validateConfig(data.config), policyA: validatePolicy(data.policyA), policyB: validatePolicy(data.policyB) })
+  return conditions({ config: validateConfig(data.config), policyA: validatePolicy(data.policyA, data.modelVersion === '1.0.0'), policyB: validatePolicy(data.policyB, data.modelVersion === '1.0.0') })
 }
 export function shareUrl(base: string, value: Conditions): string {
   const url = new URL(base); url.hash = 'experiment=' + encodeURIComponent(JSON.stringify(validateConditions(value)))

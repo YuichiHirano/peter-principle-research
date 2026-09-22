@@ -23,20 +23,6 @@ it('a promotion learns the month-start role and historical abilities are immutab
   const snapshot = JSON.stringify(next.reports[0]!.employees)
   expect(JSON.stringify(resolveMonth(next, []).reports[0]!.employees)).toBe(snapshot)
 })
-it('training trades current work and cost for next-role development; zero is neutral', () => {
-  const org = createOrganization({ seed: 'training', correlation: .5, growthEnabled: true, learningRate: 1 })
-  const baseline = resolveMonth(createSimulation(org), [])
-  const zero = resolveMonth(createSimulation(org, { promotion: 'performance', trainingTime: 0 }), [])
-  expect(zero.organization).toEqual(baseline.organization)
-  expect(zero.totals).toEqual(baseline.totals)
-  const trained = resolveMonth(createSimulation(org, { promotion: 'performance', trainingTime: .2, trainingDirection: 'next' }), [])
-  expect(trained.totals.trainingCost).toBe(222)
-  expect(trained.totals.grossOutput).toBeLessThan(baseline.totals.grossOutput)
-  const employee = trained.organization.employees.find((person) => person.id === 'E012')!
-  expect(employee.abilities.manager).toBeGreaterThan(org.employees.find((person) => person.id === employee.id)!.abilities.manager)
-  expect(trained.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score).toBeLessThan(baseline.reports[0]!.observations.find((person) => person.employeeId === employee.id)!.score)
-  for (const allocation of trained.reports[0]!.allocations) expect(allocation.work + allocation.training + allocation.learning + allocation.gaming).toBeCloseTo(1)
-})
 it('misaligned incentives can raise KPI while reducing output and genuine learning', () => {
   const original = createOrganization({ seed: 'gaming', correlation: .5, growthEnabled: true, learningRate: 1, behaviorResponse: 0, developmentAlignment: 0 })
   const org = { ...original, employees: original.employees.map((person) => ({ ...person, abilities: { contributor: 10, manager: 10, executive: 10 } })) }
@@ -49,4 +35,10 @@ it('misaligned incentives can raise KPI while reducing output and genuine learni
   expect(misaligned.organization.employees[11]!.abilities.contributor).toBeLessThan(aligned.organization.employees[11]!.abilities.contributor)
   expect(misaligned.reports[0]!.allocations[11]!.gaming).toBeCloseTo(.4)
   expect(baseline.reports[0]!.allocations[11]!.work).toBe(1)
+  for (const state of [baseline, misaligned, aligned]) {
+    for (const allocation of state.reports[0]!.allocations) {
+      expect(allocation.work + allocation.learning + allocation.gaming).toBeCloseTo(1)
+    }
+    expect(state.totals.totalCost).toBe(state.totals.payroll + state.totals.hiringCost + state.totals.assessmentCost)
+  }
 })

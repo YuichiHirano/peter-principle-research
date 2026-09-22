@@ -15,5 +15,5 @@ it('simulates real strategies in sync and reconstructs the same rivals after res
   const full = RIVAL_STRATEGIES.map((s) => { let state = createSimulation(createOrganization(config), s.policy); for (let i = 0; i < 36; i++) state = advanceMonth(state); return state })
   full.forEach((s, i) => expect(companyHistory(s)).toEqual(rivals[i]!.history))
   const initial = industrySeries(createSimulation(), createIndustry(createOrganization().config))
-  expect(rankIndustry(initial, 'net', 0).map((r) => r.rank)).toEqual([1, 1, 1, 1, 1, 1])
+  expect(rankIndustry(initial, 'net', 0).map((r) => r.rank)).toEqual(Array(1 + RIVAL_STRATEGIES.length).fill(1))
 }, 15000)

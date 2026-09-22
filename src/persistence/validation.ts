@@ -14,7 +14,16 @@ export function validateConfig(value: unknown): OrganizationConfig {
   if (('scenarioId' in data) !== ('scenarioVersion' in data)) throw new Error('シナリオIDと版を両方指定してください。')
   const config = data as unknown as OrganizationConfig; createOrganization(config); return config
 }
-export function validatePolicy(value: unknown): Policy {
-  const data = shape(value, { promotion: oneOf('performance', 'random', 'aptitude', 'mixed'), performanceWeight: number(0, 100), aptitudeWeight: number(0, 100), growthWeight: number(0, 100), evaluationWindow: oneOf(1, 3, 12), trainingTime: number(0, .5), trainingTarget: oneOf('all', 'candidates'), trainingDirection: oneOf('current', 'next'), performanceReward: number(0, 100), learningReward: number(0, 100), salaryMultiplier: number(.5, 3), performanceBonus: number(0, 1), specialistEnabled: boolean, specialistThreshold: number(0, 100), specialistPremium: number(0, 1) }, ['promotion'])
+export function validatePolicy(value: unknown, legacy = false): Policy {
+  // Version 1.0 recipes with zero training reproduce exactly; active training cannot be migrated.
+  if (legacy) {
+    const source = { ...object(value) }
+    if (source.trainingTime !== undefined && source.trainingTime !== 0) throw new Error('研修を使用した旧版の保存は再現できません。元のモデル1.0.0で開いてください。')
+    if (source.trainingTarget !== undefined && !oneOf('all', 'candidates')(source.trainingTarget)) throw new Error('trainingTargetの値が不正です。')
+    if (source.trainingDirection !== undefined && !oneOf('current', 'next')(source.trainingDirection)) throw new Error('trainingDirectionの値が不正です。')
+    delete source.trainingTime; delete source.trainingTarget; delete source.trainingDirection
+    value = source
+  }
+  const data = shape(value, { promotion: oneOf('performance', 'random', 'aptitude', 'mixed'), performanceWeight: number(0, 100), aptitudeWeight: number(0, 100), growthWeight: number(0, 100), evaluationWindow: oneOf(1, 3, 12), performanceReward: number(0, 100), learningReward: number(0, 100), salaryMultiplier: number(.5, 3), performanceBonus: number(0, 1), specialistEnabled: boolean, specialistThreshold: number(0, 100), specialistPremium: number(0, 1) }, ['promotion'])
   const policy = data as unknown as Policy; createSimulation(undefined, policy); return policy
 }

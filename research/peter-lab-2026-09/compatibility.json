@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-09-22T10:26:08.328Z",
+  "modelVersion": "1.1.0",
+  "sourceModel": "1.0.0",
+  "cells": 144,
+  "replicatesPerCell": 1,
+  "checkpointsPerCell": 3,
+  "matchedRows": 432,
+  "replayPairs": 4,
+  "comparison": "Exact equality of every retained output field at replicate 0; legacy trainingCost verified zero and omitted. Four imported replay pairs match stored net output within 1e-6."
+}

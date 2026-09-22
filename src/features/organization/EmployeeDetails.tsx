@@ -66,7 +66,7 @@ export function EmployeeDetails({ employee, team, departedMonth, departureReason
 
       <div className="profile-insight"><ArrowUpRight size={18} /><div><strong>最も適性が高い役職：{ROLE_LABELS[strongestRole]}</strong><p>適性 {strongestScore.toFixed(1)} / 100 · 現職との差 +{gap.toFixed(1)}</p></div></div>
 
-      {allocation && <p className="help-text">当月の時間：実務 {(allocation.work * 100).toFixed(0)}%・研修 {(allocation.training * 100).toFixed(0)}%・学習 {(allocation.learning * 100).toFixed(0)}%・指標対策 {(allocation.gaming * 100).toFixed(0)}%。研修先：{ROLE_LABELS[allocation.trainingRole]}。研修費 {allocation.trainingCost.toFixed(1)}。</p>}
+      {allocation && <p className="help-text">当月の時間：実務 {(allocation.work * 100).toFixed(0)}%・学習 {(allocation.learning * 100).toFixed(0)}%・指標対策 {(allocation.gaming * 100).toFixed(0)}%。</p>}
       <details className="employee-history"><summary>能力の推移（{trajectory.length}時点）</summary><p className="help-text">学習特性 {employee.learningFactor?.toFixed(2) ?? '1.00'}倍。月初の役職での経験が月末に反映されます。</p><div className="decision-table" tabIndex={0}><table><caption>月末の能力。0か月目は初期値。</caption><thead><tr><th>月</th><th>役職</th><th>実務</th><th>管理</th><th>経営</th></tr></thead><tbody>{trajectory.map(({ month, employee: person }) => <tr key={month}><td>{month}</td><td>{ROLE_LABELS[person.role]}</td>{ROLES.map((role) => <td key={role}>{person.abilities[role].toFixed(1)}</td>)}</tr>)}</tbody></table></div></details>
       {state && <EmployeeTimeline state={state} id={employee.id} />}
       <div className="latent-note"><CircleHelp size={15} /><p>表示はモデル内の潜在能力です。人事評価や実際の業績を表す値ではありません。</p></div>

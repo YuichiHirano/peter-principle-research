@@ -28,11 +28,8 @@ export interface Compensation { readonly employeeId: string; readonly basePay: n
 export interface TimeAllocation {
   readonly employeeId: string
   readonly work: number
-  readonly training: number
   readonly learning: number
   readonly gaming: number
-  readonly trainingRole: Role
-  readonly trainingCost: number
 }
 
 export interface MarketOffer { readonly employeeId: string; readonly month: number; readonly role: Role; readonly marketScore: number; readonly pay: number }
@@ -68,7 +65,6 @@ export interface Financials {
   readonly specialistPay: number
   readonly hiringCost: number
   readonly assessmentCost: number
-  readonly trainingCost: number
   readonly totalCost: number
   readonly netOutput: number
 }
