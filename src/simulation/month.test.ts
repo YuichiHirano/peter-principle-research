@@ -38,13 +38,10 @@ function assertConsistency(state: SimulationState) {
 }
 
 describe('monthly simulation', () => {
-  it('matches a hand-calculated company: 100 output, 135 payroll, -35 net', () => {
+  it('matches a hand-calculated company: 100 output and unchanged abilities', () => {
     const state = resolveMonth(createSimulation(smallCompany()), [])
     expect(state.month).toBe(1)
     expect(state.reports[0]!.grossOutput).toBeCloseTo(100, 10)
-    expect(state.reports[0]!.payroll).toBe(135)
-    expect(state.reports[0]!.hiringCost).toBe(0)
-    expect(state.reports[0]!.netOutput).toBeCloseTo(-35, 10)
     expect(state.reports[0]!.events).toEqual([])
     assertConsistency(state)
   })
@@ -58,20 +55,16 @@ describe('monthly simulation', () => {
     expect(next.organization.employees.find((employee) => employee.id === 'C01')!.abilities).toEqual({ contributor: 80, manager: 10, executive: 20 })
     expect(next.pendingHires).toEqual([{ positionId: 'T01-member-1', requestedMonth: 1, arrivalMonth: 2 }])
     expect(next.reports[0]!.grossOutput).toBeCloseTo(100, 10)
-    expect(next.reports[0]!.payroll).toBe(135)
     expect(next.reports[0]!.vacancyCount).toBe(1)
     expect(initial).toEqual(before)
     assertConsistency(next)
   })
 
-  it('hires at the following month end, charging the hire but no work or salary before arrival', () => {
+  it('hires at the following month end, without counting work before arrival', () => {
     const one = resolveMonth(createSimulation(smallCompany()), [{ kind: 'natural-departure', employeeId: 'X01' }])
     const two = resolveMonth(one, [])
     const report = two.reports[1]!
     expect(report.grossOutput).toBeCloseTo(20 * 0.84 * 0.92, 10)
-    expect(report.payroll).toBe(115)
-    expect(report.hiringCost).toBe(40)
-    expect(report.netOutput).toBeCloseTo(15.456 - 115 - 40, 10)
     const hired = report.events.find((event) => event.kind === 'hire')!
     expect(hired.employee.id).toBe('H2-T01-member-1')
     expect(hired.employee.name).not.toContain('undefined')
@@ -79,10 +72,8 @@ describe('monthly simulation', () => {
     expect(two.pendingHires).toHaveLength(0)
     expect(two.organization.employees).toHaveLength(4)
     const three = resolveMonth(two, [])
-    expect(three.reports[2]!.payroll).toBe(135)
     expect(three.reports[2]!.observations.some((observation) => observation.employeeId === hired.employee.id)).toBe(true)
-    expect(three.reports[2]!.hiringCost).toBe(0)
-    expect(three.totals.netOutput).toBeCloseTo(three.reports.reduce((sum, item) => sum + item.netOutput, 0), 10)
+    expect(three.totals.grossOutput).toBeCloseTo(three.reports.reduce((sum, item) => sum + item.grossOutput, 0), 10)
     assertConsistency(two)
     assertConsistency(three)
   })
@@ -109,9 +100,7 @@ describe('monthly simulation', () => {
     expect(one.pendingHires).toHaveLength(2)
     const two = resolveMonth(one, [])
     expect(two.reports[1]!.grossOutput).toBe(0)
-    expect(two.reports[1]!.payroll).toBe(0)
     expect(two.organization.employees).toHaveLength(2)
-    expect(two.reports[1]!.hiringCost).toBe(80)
     const three = resolveMonth(two, [])
     expect(three.organization.employees.filter((employee) => employee.role === 'manager')).toHaveLength(1)
     expect(three.organization.employees.filter((employee) => employee.role === 'executive')).toHaveLength(0)
@@ -122,7 +111,6 @@ describe('monthly simulation', () => {
     const original = smallCompany()
     const organization: Organization = { ...original, employees: [original.employees[2]!], teams: [{ ...original.teams[0]!, managerId: null, memberIds: ['C01', null] }] }
     expect(measurePerformance(organization).grossOutput).toBeCloseTo(80 * 0.75 * 0.85, 10)
-    expect(measurePerformance(organization).payroll).toBe(20)
   })
 
   it('selects deterministically from observed scores and handles no candidates', () => {
@@ -153,15 +141,13 @@ describe('monthly simulation', () => {
     for (let month = 1; month <= 120; month += 1) {
       a = advanceMonth(a)
       b = advanceMonth(b)
-      expect(a).toEqual(b)
       assertConsistency(a)
       for (const employee of a.organization.employees) {
         if (abilities.has(employee.id)) expect(employee.abilities).toEqual(abilities.get(employee.id))
         else abilities.set(employee.id, employee.abilities)
       }
-      expect(a.totals.totalCost).toBe(a.totals.payroll + a.totals.hiringCost)
-      expect(a.totals.netOutput).toBeCloseTo(a.totals.grossOutput - a.totals.totalCost, 7)
     }
+    expect(a).toEqual(b)
     expect(a.departures.length).toBeGreaterThan(0)
     expect(a.reports.some((report) => report.events.some((event) => event.kind === 'promotion'))).toBe(true)
   })

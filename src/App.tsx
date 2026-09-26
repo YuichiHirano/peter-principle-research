@@ -48,7 +48,7 @@ export default function App() {
   const [page, setPage] = useState<Page>('board')
   const currentPage = PAGES.find((p) => p.id === page)!
   const own = playback.simulation, other = playback.comparison ?? own
-  const series = useMemo(() => industrySeries(own, playback.rivals ?? []), [own, playback.rivals])
+  const series = useMemo(() => industrySeries(own, own.rivals ?? []), [own, own.rivals])
   function navigate(next: Page) { setPage(next); window.scrollTo({ top: 0 }) }
   function startExperiment(config: OrganizationConfig, a: Policy, b: Policy) {
     const initial = createOrganization(config)
@@ -67,7 +67,7 @@ export default function App() {
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null)
   const modelDialog = useRef<HTMLDialogElement>(null)
   const activeEmployee = organization.employees.find((person) => person.id === selectedId)
-  const departure = simulation.departures.find((record) => record.employee.id === selectedId)
+  const departure = simulation.departures.slice().reverse().find((record) => record.employee.id === selectedId)
   const employee = activeEmployee ?? departure?.employee
   const selectedTeam = organization.teams.find((team) => team.id === employee?.teamId)
   const headcount = organization.employees.length
@@ -106,7 +106,7 @@ export default function App() {
         <span className="header-description">組織経営シミュレーション</span><div className="header-right"><button className="icon-button" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}><BookOpen size={19}/></button></div>
       </header>
       <div className="app-body">
-        <aside className="sidebar" aria-label="ワークスペースのメニュー"><nav aria-label="メインメニュー">{PAGES.map(({id,label,icon: Icon}) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/>{label}{page === id && <ChevronRight size={14}/>}</button>)}</nav><div className="sidebar-rule"/><div className="sidebar-section-title">共通の環境</div><dl className="conditions-list"><div><dt>参加企業</dt><dd>自社 + {RIVAL_STRATEGIES.length}社</dd></div><div><dt>初期の定員</dt><dd>111人 / 社</dd></div><div><dt>能力の共通性</dt><dd>ρ = {own.organization.config.correlation}</dd></div><div><dt>能力の成長</dt><dd>{own.organization.config.growthEnabled ? 'ON' : 'OFF'}</dd></div></dl><button className="text-link" onClick={() => navigate('policy')}>環境を設定<ArrowUpRight size={14}/></button></aside>
+        <aside className="sidebar" aria-label="ワークスペースのメニュー"><nav aria-label="メインメニュー">{PAGES.map(({id,label,icon: Icon}) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/>{label}{page === id && <ChevronRight size={14}/>}</button>)}</nav><div className="sidebar-rule"/><div className="sidebar-section-title">共通の環境</div><dl className="conditions-list"><div><dt>参加企業</dt><dd>自社 + {RIVAL_STRATEGIES.length}社</dd></div><div><dt>初期の定員</dt><dd>111人 / 社</dd></div><div><dt>能力の共通性</dt><dd>ρ = {own.organization.config.correlation}</dd></div><div><dt>能力</dt><dd>入社時から固定</dd></div></dl><button className="text-link" onClick={() => navigate('policy')}>環境を設定<ArrowUpRight size={14}/></button></aside>
         <main id="workspace" className="workspace game-workspace">
           <MonthlyPanel compact state={own} playback={playback} onAdvance={() => dispatch({type:'step'})} onReset={() => {dispatch({type:'reset'}); resetView()}}/>
           {playback.initialError && <p role="alert" className="research-panel">{playback.initialError}</p>}
@@ -122,7 +122,7 @@ export default function App() {
           <div hidden={page !== 'policy'}>
             <ScenariosPanel onSelect={(scenario) => {const {config,policyA,policyB}=scenario.experiment;startExperiment({...config,scenarioId:scenario.id,scenarioVersion:scenario.version},policyA,policyB)}}/>
             <ExperimentSettings expanded key={JSON.stringify([own.organization.config,own.policy,other.policy])} config={own.organization.config} policy={own.policy} policyB={other.policy} onStart={startExperiment}/>
-            <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={own} b={other} onBranch={(policy) => {const {a,b} = branchCompany(simulation,policy);dispatch({type:'replace',simulation:a,comparison:b,branch:{month:simulation.month,netAtBranch:simulation.totals.netOutput,source:activeCompany}});setSelectedMonth(null);navigate('math')}}/>
+            <BranchPanel state={simulation} company={activeCompany} running={playback.running} branch={playback.branch} a={own} b={other} onBranch={(policy) => {const {a,b} = branchCompany(simulation,policy);dispatch({type:'replace',simulation:a,comparison:b,branch:{month:simulation.month,outputAtBranch:simulation.totals.grossOutput,source:activeCompany}});setSelectedMonth(null);navigate('math')}}/>
           </div>
           <div hidden={page !== 'notes'} id="sharing" className="sharing-tools">
             <FilePanel playback={playback} onLoad={({a,b,branch}) => {dispatch({type:'replace',simulation:a,comparison:b,branch});resetView();navigate('board')}}/>
@@ -165,7 +165,7 @@ export default function App() {
       <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
         <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
         <h2 id="model-title">モデルの前提</h2>
-        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は{organization.config.correlation}</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず設定値になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>月末に人が動き、翌月から仕事が変わる</dt><dd>月初の配置で成果と給与を計算し、その後に退職・昇進・入社を処理します。自然退職は年率6%の仮定です。管理職の空席を上位から設定した制度で埋め、実務担当の欠員は翌月末に外部採用で補います。</dd></div><div><dt>昇進は現在の役職での観測実績から</dt><dd>実務担当は本人の実成果、管理職は配下の定員1人当たり成果を0〜100の尺度に換算して選抜します。適性を使う制度は誤差付きの推定値で選抜します。潜在能力を選抜関数に直接渡しません。</dd></div><div><dt>成果とコストの単位</dt><dd>実務成果に上司と経営職の効果を掛けて会社の成果を計算します。月給は実務20・管理35・経営60、採用費は入社1人につき40。すべて実験上のコスト単位です。</dd></div></dl>
+        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は{organization.config.correlation}</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず設定値になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>月末に人が動き、翌月から仕事が変わる</dt><dd>月初の配置で成果を計算し、自然退職・内部昇進・外部採用・企業間転職を順に処理します。自然退職は年率6%の仮定です。管理職の空席を上位から設定した制度で埋め、実務担当の欠員は翌月末に外部採用で補います。</dd></div><div><dt>昇進制度と評価誤差</dt><dd>現職能力・上位職適性の観測値、両者の混合、または抽選で昇進者を選びます。観測値には設定した誤差を加えます。</dd></div><div><dt>固定能力と昇進目的の転職</dt><dd>能力と役職を保ったまま、本人の能力が最も高く評価される企業の同職の空席へ移ります。既定では候補者内の順位を比較します。能力の成長・研修・給与は扱いません。見込み指数は真の昇進確率ではありません。</dd></div></dl>
         <div className="dialog-footnote">適合度はモデル内の値です。実在の社員や企業の成果を予測するものではありません。</div>
       </dialog>
     </div>

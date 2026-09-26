@@ -23,17 +23,8 @@ export interface PerformanceObservation {
   readonly kpi?: number
 }
 
-export interface Compensation { readonly employeeId: string; readonly basePay: number; readonly performancePay: number; readonly specialistPay: number; readonly totalPay: number }
-
-export interface TimeAllocation {
-  readonly employeeId: string
-  readonly work: number
-  readonly learning: number
-  readonly gaming: number
-}
-
-export interface MarketOffer { readonly employeeId: string; readonly month: number; readonly role: Role; readonly marketScore: number; readonly pay: number }
-export interface OfferDecision extends MarketOffer { readonly outsideSatisfaction: number; readonly currentSatisfaction: number; readonly switchingCost: number; readonly advantage: number; readonly accepted: boolean }
+export interface CareerProspect { companyId: string; companyName: string; score: number; outlook: number; candidateCount: number; rank: number; vacancies: number }
+export interface TransferDecision { employeeId: string; month: number; fromCompany: string; toCompany: string; fromName: string; toName: string; currentOutlook: number; targetOutlook: number; advantage: number; accepted: boolean }
 
 export interface CandidateEvaluation {
   readonly employeeId: string
@@ -41,9 +32,6 @@ export interface CandidateEvaluation {
   readonly role: Role
   readonly performance: number
   readonly estimatedAptitude: number | null
-  readonly estimatedGrowth: number
-  readonly growthSlope: number | null
-  readonly growthObservationMonths: number
   readonly totalScore: number
   readonly observedMonths: number
 }
@@ -51,23 +39,14 @@ export interface CandidateEvaluation {
 interface EventBase { readonly id: string; readonly month: number }
 
 export type SimulationEvent = EventBase & (
-  | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string; readonly reason: 'natural' | 'voluntary'; readonly offer?: OfferDecision }
+  | { readonly kind: 'departure'; readonly employee: Employee; readonly positionId: string; readonly reason: 'natural' | 'voluntary'; readonly offer?: TransferDecision }
   | { readonly kind: 'promotion'; readonly employee: Employee; readonly fromRole: Role; readonly fromTeamId: string | null; readonly fromPositionId: string; readonly positionId: string; readonly observedScore: number; readonly candidateCount: number; readonly rule: PromotionRule; readonly candidates: readonly CandidateEvaluation[]; readonly evaluationWindow: number; readonly policy: Policy }
-  | { readonly kind: 'specialist'; readonly employee: Employee; readonly observedScore: number; readonly threshold: number; readonly premium: number }
-  | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string; readonly cost: number }
+  | { readonly kind: 'hire'; readonly employee: Employee; readonly positionId: string }
+  | { readonly kind: 'transfer'; readonly employee: Employee; readonly positionId: string; readonly offer: TransferDecision }
   | { readonly kind: 'vacancy'; readonly positionId: string; readonly role: Role; readonly teamId: string | null; readonly arrivalMonth: number | null }
 )
 
-export interface Financials {
-  readonly grossOutput: number
-  readonly payroll: number
-  readonly bonusPay: number
-  readonly specialistPay: number
-  readonly hiringCost: number
-  readonly assessmentCost: number
-  readonly totalCost: number
-  readonly netOutput: number
-}
+export interface Financials { readonly grossOutput: number }
 
 export interface MonthlyReport extends Financials {
   readonly month: number
@@ -77,33 +56,35 @@ export interface MonthlyReport extends Financials {
   readonly mismatchRate: number
   readonly averageFit: number
   readonly averageKpi: number
-  readonly averageSatisfaction: number
+  readonly incomingTransfers: number
   readonly voluntaryDepartures: number
   readonly naturalDepartures: number
   readonly highAbilityDepartures: number
   readonly highAbilityPersonMonths: number
-  readonly offers: readonly OfferDecision[]
+  readonly offers: readonly TransferDecision[]
   readonly employees: readonly Employee[]
-  readonly allocations: readonly TimeAllocation[]
-  readonly compensation: readonly Compensation[]
   readonly observations: readonly PerformanceObservation[]
   readonly events: readonly SimulationEvent[]
 }
 
+export interface CompanyTrend { month: number; output: number; monthlyOutput: number; outputIndex: number; fit: number | null; headcount: number; turnover: number | null; incoming: number; outgoing: number }
+export interface MarketCompany { id: string; simulation: SimulationState; history: readonly CompanyTrend[] }
 export interface SimulationState {
+  readonly companyId: string
+  readonly rivals?: readonly MarketCompany[]
   readonly policyTimeline: readonly { month: number; policy: Policy }[]
   readonly month: number
   readonly organization: Organization
   readonly policy: Policy
   readonly initialOrganization: Organization
   readonly pendingHires: readonly PendingHire[]
-  readonly departures: readonly { employee: Employee; month: number; reason: 'natural' | 'voluntary'; offer?: OfferDecision }[]
+  readonly departures: readonly { employee: Employee; month: number; reason: 'natural' | 'voluntary'; offer?: TransferDecision }[]
   readonly reports: readonly MonthlyReport[]
   readonly totals: Financials
 }
 
 export interface ExternalDeparture {
   readonly kind: 'natural-departure' | 'voluntary-departure'
-  readonly offer?: OfferDecision
+  readonly offer?: TransferDecision
   readonly employeeId: string
 }

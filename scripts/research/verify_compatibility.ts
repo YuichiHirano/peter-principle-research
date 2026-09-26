@@ -9,6 +9,7 @@ import { makeDesign } from './design'
 import { trajectory } from './trajectory'
 
 // Compare every retained policy cell at seed 0 to frozen model-1.0 observations.
+if (String(MODEL_VERSION) !== '1.1.0') throw new Error('旧モデル1.0/1.1専用の互換性検査です。Git 90019b6のコードで実行してください。モデル2.0の検証は npm run research:verify。')
 const directory = 'research/peter-lab-2026-09'
 const historical = new Map<string, unknown>()
 const input = createInterface({ input: createReadStream(`${directory}/raw.jsonl.gz`).pipe(createGunzip()), crlfDelay: Infinity })

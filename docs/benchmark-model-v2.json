@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-26T06:38:02.198Z",
+  "cpu": "Apple M4 Pro",
+  "platform": "darwin 24.6.0",
+  "memoryGiB": 48,
+  "node": "v25.6.1",
+  "pairs": 100,
+  "months": 120,
+  "elapsedMs": 69461.508458,
+  "processPeakRssMiB": 385.453125,
+  "cancelMs": 3.2064580000005662
+}

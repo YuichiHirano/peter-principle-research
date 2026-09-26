@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '1.1.0'
+export const MODEL_VERSION = '2.0.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]
@@ -14,14 +14,7 @@ export interface Employee {
   readonly name: string
   readonly role: Role
   readonly teamId: string | null
-  readonly specialist?: boolean
   readonly highAbility?: boolean
-  readonly learningFactor?: number
-  readonly preferences?: Readonly<{ promotion: number; pay: number; specialty: number }>
-  readonly satisfaction?: number
-  readonly promotionMisses?: number
-  readonly lastPromotionMonth?: number
-  readonly satisfactionFactors?: Readonly<{ pay: number; career: number; work: number; specialty: number; expectedPay: number; actualPay: number; missedPromotions: number }>
   readonly abilities: Readonly<Record<Role, number>>
 }
 
@@ -40,19 +33,10 @@ export interface OrganizationConfig {
   readonly duration?: 36 | 120 | 240
   readonly workLuck?: number
   readonly performanceNoise?: number
+  readonly mobilityRate?: number
+  readonly mobilityThreshold?: number
+  readonly mobilityBasis?: 'rank' | 'score'
   readonly aptitudeNoise?: number
-  readonly growthEnabled?: boolean
-  readonly learningRate?: number
-  readonly learningVariation?: number
-  readonly behaviorResponse?: number
-  readonly developmentAlignment?: number
-  readonly promotionPreference?: number
-  readonly payPreference?: number
-  readonly specialtyPreference?: number
-  readonly offerRate?: number
-  readonly marketPay?: number
-  readonly switchingCost?: number
-  readonly marketNoise?: number
 }
 
 export interface Organization {

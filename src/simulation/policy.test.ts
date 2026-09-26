@@ -13,7 +13,7 @@ it('lottery is reproducible and selects only eligible surviving candidates', () 
     expect(event.rule).toBe('random')
   }
 })
-it('aptitude assessments change selection, preserve output, and cost one per candidate', () => {
+it('aptitude assessments change selection, preserve output, without changing current output', () => {
   const original = createSimulation().organization
   const organization = { ...original, employees: original.employees.map((employee) => employee.role !== 'contributor' ? employee : { ...employee, abilities: { contributor: employee.id === 'E012' ? 100 : 10, manager: employee.id === 'E013' ? 100 : 0, executive: 0 } }) }
   const departures = [{ kind: 'natural-departure' as const, employeeId: 'E003' }]
@@ -23,8 +23,6 @@ it('aptitude assessments change selection, preserve output, and cost one per can
   expect(event(performance)).toMatchObject({ employee: { id: 'E012' } })
   expect(event(aptitude)).toMatchObject({ employee: { id: 'E013' } })
   expect(aptitude.reports[0]!.grossOutput).toBe(performance.reports[0]!.grossOutput)
-  expect(aptitude.reports[0]!.assessmentCost).toBe(100)
-  expect(aptitude.totals.netOutput).toBeCloseTo(performance.totals.netOutput - 100)
   const promotion = event(aptitude)
   if (promotion.kind === 'promotion') for (const candidate of promotion.candidates) {
     expect(candidate).not.toHaveProperty('abilities')
@@ -32,7 +30,7 @@ it('aptitude assessments change selection, preserve output, and cost one per can
     expect(candidate.estimatedAptitude).toBeLessThanOrEqual(100)
   }
 })
-it('mixed endpoints equal single policies and zero weights are rejected without costs', () => {
+it('mixed endpoints equal single policies and zero weights are rejected ', () => {
   const departures = [{ kind: 'natural-departure' as const, employeeId: 'E003' }]
   for (const rule of ['performance', 'aptitude'] as const) {
     const standalone = resolveMonth(createSimulation(undefined, { promotion: rule }), departures)

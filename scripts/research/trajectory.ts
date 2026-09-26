@@ -33,9 +33,10 @@ export function trajectory(environment: Environment, method: StudyPolicy, replic
         headcount: report.headcountEnd, vacancies, promotionCount, sourceAbilitySum, targetAbilitySum,
         promotedSource: promotionCount ? sourceAbilitySum / promotionCount : null,
         promotedTarget: promotionCount ? targetAbilitySum / promotionCount : null,
-        specialists: employees.filter((p) => p.specialist && p.role === 'contributor').length,
+        marketOutput: state.totals.grossOutput + (state.rivals ?? []).reduce((s, r) => s + r.simulation.totals.grossOutput, 0),
+        marketTransfers: exposure.incoming + (state.rivals ?? []).reduce((s, r) => s + r.history.reduce((n, p) => n + p.incoming, 0), 0),
       }
-      if (Math.abs(row.net - (row.gross - row.cost)) > 1e-6 || row.headcount > 111 || row.month !== month) throw new Error('Accounting or state invariant failed')
+      if (Math.abs(row.output - row.grossOutput) > 1e-6 || row.headcount > 111 || row.month !== month) throw new Error('Accounting or state invariant failed')
       for (const value of Object.values(row)) if (typeof value === 'number' && !Number.isFinite(value)) throw new Error('Nonfinite result')
       rows.push(row)
     }

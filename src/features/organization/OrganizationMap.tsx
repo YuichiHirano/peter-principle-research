@@ -14,7 +14,7 @@ interface Props {
 
 export function matchesEmployee(employee: Employee, query: string): boolean {
   const normalized = query.replace(/\s/g, '').toLowerCase()
-  return `${employee.name}${employee.id}${ROLE_LABELS[employee.role]}${employee.specialist ? '専門職' : ''}`.replace(/\s/g, '').toLowerCase().includes(normalized)
+  return `${employee.name}${employee.id}${ROLE_LABELS[employee.role]}$`.replace(/\s/g, '').toLowerCase().includes(normalized)
 }
 
 export function OrganizationMap({ organization, selectedId, query, onSelect, mode = 'potential', scores = {} }: Props) {
@@ -104,7 +104,7 @@ export function EmployeeList({ organization, selectedId, query, onSelect, mode =
             const team = organization.teams.find((item) => item.id === employee.teamId)
             return <tr key={employee.id} className={selectedId === employee.id ? 'selected-row' : ''}>
               <td><button onClick={() => onSelect(employee.id)} aria-pressed={selectedId === employee.id}><strong>{employee.name}</strong><span>{employee.id}</span></button></td>
-              <td>{ROLE_LABELS[employee.role]}{employee.specialist && employee.role === 'contributor' ? ' · 専門職' : ''}</td><td>{team?.name ?? '経営チーム'}</td>
+              <td>{ROLE_LABELS[employee.role]}</td><td>{team?.name ?? '経営チーム'}</td>
               <td><span className={`table-fit fit-${fit}`}>{scoreText(score(employee))}<small>{displayLabel(score(employee))}</small></span></td>
             </tr>
           })}</tbody>

@@ -29,11 +29,3 @@ it('promotion evidence remains unchanged after later months and policy changes',
   for (let month = 0; month < 4; month++) later = { ...resolveMonth(later, []), policy: later.policy }
   expect(JSON.stringify(later.reports[0]!.events)).toBe(snapshot)
 })
-it('growth estimates use only observed history with neutral short histories', async () => {
-  const { estimateGrowth } = await import('./evaluation')
-  const current = { employeeId: 'E012', role: 'contributor' as const, score: 40 }
-  const report = resolveMonth(createSimulation(), []).reports[0]!
-  const reports = [ { ...report, month: 1, observations: [{ ...current, score: 20 }] }, { ...report, month: 2, observations: [{ ...current, score: 30 }] } ]
-  expect(estimateGrowth([], current)).toMatchObject({ estimatedGrowth: 50, growthSlope: null })
-  expect(estimateGrowth(reports, current)).toEqual({ estimatedGrowth: 100, growthSlope: 10, growthObservationMonths: 3 })
-})

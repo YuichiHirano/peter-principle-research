@@ -1,12 +1,11 @@
 import { expect, it } from 'vitest'
 import { createOrganization } from './initialize'
 import { measurePerformance } from './month'
-it('measurement error changes observations without changing real output or payroll', () => {
+it('measurement error changes observations without changing real output ', () => {
   const org = createOrganization()
   const clean = measurePerformance(org, 4)
   const noisy = measurePerformance({ ...org, config: { ...org.config, performanceNoise: 50 } }, 4)
   expect(noisy.grossOutput).toBe(clean.grossOutput)
-  expect(noisy.payroll).toBe(clean.payroll)
   expect(noisy.observations.map((item) => item.score)).not.toEqual(clean.observations.map((item) => item.score))
   for (const item of clean.observations) expect(item.score).toBeCloseTo(item.rawScore!)
 })

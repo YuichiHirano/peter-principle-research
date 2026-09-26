@@ -8,7 +8,7 @@ it('exports observed rows and matching metadata, protecting spreadsheet expressi
   const state = advanceMonth(advanceMonth(createSimulation()))
   const result = monthlyExport(state, 'A', '=不正な式', 'test-id')
   expect(result.csv.trim().split('\r\n')).toHaveLength(3)
-  expect(result.csv).toContain(String(state.totals.netOutput))
+  expect(result.csv).toContain(String(state.totals.grossOutput))
   expect(result.metadata).toMatchObject({ experimentId: 'test-id', company: 'A', modelVersion: state.organization.modelVersion })
   const summary = summarize(state), experiment = { config: state.organization.config, policyA: state.policy, policyB: state.policy }
   const batch = batchExport(experiment, [{ index: 0, seed: 'paired-seed', a: summary, b: summary }], 10, '比較', 'batch-id')
