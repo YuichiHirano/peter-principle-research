@@ -1,0 +1,132 @@
+[
+  {
+    "number": 1,
+    "latex": "Z_c=\\varepsilon_0,\\quad Z_m=\\rho Z_c+\\sqrt{1-\\rho^2}\\varepsilon_1",
+    "description": "実務と管理の潜在能力"
+  },
+  {
+    "number": 2,
+    "latex": "Z_e=\\rho Z_m+\\sqrt{1-\\rho^2}\\varepsilon_2",
+    "description": "経営の潜在能力"
+  },
+  {
+    "number": 3,
+    "latex": "a_r=\\dfrac{100}{1+\\exp(-Z_r)}",
+    "description": "0-100尺度の固定能力"
+  },
+  {
+    "number": 4,
+    "latex": "\\phi(z)=\\dfrac{e^{-z^2/2}}{\\sqrt{2\\pi}},\\qquad \\Phi(z)=\\int_{-\\infty}^{z}\\phi(u)\\,du",
+    "description": "標準正規の密度と分布関数"
+  },
+  {
+    "number": 5,
+    "latex": "\\lambda(b)=\\dfrac{\\phi(b)}{1-\\Phi(b)},\\qquad E[Z_c\\mid Z_c>b]=\\lambda(b)",
+    "description": "逆ミルズ比と選抜平均"
+  },
+  {
+    "number": 6,
+    "latex": "E[Z_m\\mid Z_c>b]=\\rho\\lambda(b)",
+    "description": "選抜後の上位職能力"
+  },
+  {
+    "number": 7,
+    "latex": "E[Z_c-Z_m\\mid Z_c>b]=(1-\\rho)\\lambda(b)",
+    "description": "職務変更による平均能力差"
+  },
+  {
+    "number": 8,
+    "latex": "E[Z_m\\mid U>b]=\\dfrac{\\rho}{\\sqrt{1+\\tau^2}}\\lambda(b)",
+    "description": "潜在尺度の観測誤差による選抜効果の減衰"
+  },
+  {
+    "number": 9,
+    "latex": "p_{\\mathrm{natural}}=1-(1-0.06)^{1/12}",
+    "description": "自然退職の月率"
+  },
+  {
+    "number": 10,
+    "latex": "x_{i,t}=\\operatorname{clip}(a_{i,r}+\\sigma\\eta_{i,t},0,100)",
+    "description": "現職評価の観測"
+  },
+  {
+    "number": 11,
+    "latex": "\\bar x_{i,t}=\\dfrac{1}{|H_{i,t}|}\\sum_{s\\in H_{i,t}}x_{i,s}",
+    "description": "利用可能な評価期間内の観測平均"
+  },
+  {
+    "number": 12,
+    "latex": "V^*=\\max_z\\sum_{i\\in I}\\sum_{r\\in R}a_{ir}z_{ir}",
+    "description": "職務能力合計の大域的最大化"
+  },
+  {
+    "number": 13,
+    "latex": "\\sum_{r\\in R}z_{ir}=1,\\qquad \\sum_{i\\in I}z_{ir}=n_r,\\qquad z_{ir}\\in\\{0,1\\}",
+    "description": "社員1人1職務と充足席数の制約"
+  },
+  {
+    "number": 14,
+    "latex": "V=\\sum_{i\\in I}a_{i,r(i)},\\qquad G=100\\dfrac{V^*-V}{V^*}",
+    "description": "実際の能力合計と最適配置に対する不足率"
+  },
+  {
+    "number": 15,
+    "latex": "P_i(v)=100\\dfrac{L_i(v)+E_i(v)/2}{N_r}",
+    "description": "同職種内の平均順位による百分位指数"
+  },
+  {
+    "number": 16,
+    "latex": "D_i=P_i(a_{\\cdot,r})-P_i(\\bar x_{\\cdot,t})",
+    "description": "実力順位と評価順位の差"
+  },
+  {
+    "number": 17,
+    "latex": "\\mathrm{exit}_i=\\mathbf{1}\\{D_i>\\delta+10^{-9}\\}",
+    "description": "過小評価を理由とする転職判定"
+  },
+  {
+    "number": 18,
+    "latex": "\\mathrm{exitRate}=100\\dfrac{\\sum_t O_t}{\\sum_t H_t}",
+    "description": "100在籍人月あたりの転職件数"
+  },
+  {
+    "number": 19,
+    "latex": "d_i=Y_{B,i}-Y_{A,i},\\qquad \\bar d=\\dfrac{1}{n}\\sum_{i=1}^{n}d_i",
+    "description": "シードに対応したペア差と平均差"
+  },
+  {
+    "number": 20,
+    "latex": "s_d^2=\\dfrac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2,\\quad \\mathrm{MCSE}=\\dfrac{s_d}{\\sqrt{n}}",
+    "description": "標本分散とMonte Carlo標準誤差"
+  },
+  {
+    "number": 21,
+    "latex": "\\operatorname{Var}(Y_B-Y_A)=\\operatorname{Var}(Y_B)+\\operatorname{Var}(Y_A)-2\\operatorname{Cov}(Y_B,Y_A)",
+    "description": "共通乱数と差の分散"
+  },
+  {
+    "number": 22,
+    "latex": "\\bar d\\ \\pm\\ t_{n-1,0.975}\\dfrac{s_d}{\\sqrt{n}}",
+    "description": "点ごとの95% t信頼区間"
+  },
+  {
+    "number": 23,
+    "latex": "\\bar d_b^*=\\dfrac{1}{n}\\sum_{i=1}^{n}d_{J_{b,i}},\\qquad J_{b,i}\\sim\\mathrm{Uniform}\\{1,\\ldots,n\\}",
+    "description": "ペアbootstrapの再標本平均"
+  },
+  {
+    "number": 24,
+    "latex": "\\mathrm{FWER}=P(\\text{at least one false rejection})",
+    "description": "検定族全体の第一種過誤率"
+  },
+  {
+    "number": 25,
+    "latex": "\\widetilde p_{(k)}=\\min\\left(1,\\max_{j\\leq k}(m-j+1)p_{(j)}\\right)",
+    "description": "Holm補正p値"
+  },
+  {
+    "number": 26,
+    "latex": "y_i=a_{i,c}(0.8+0.004a_{m(i),m})(0.9+0.002a_{e,e})",
+    "description": "既存アプリの実務者成果"
+  }
+]

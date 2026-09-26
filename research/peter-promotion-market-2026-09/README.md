@@ -1,8 +1,10 @@
 # 固定能力・昇進目的の転職：モデル2.0研究レポート
 
+最新の段階別研究は [こちら](../peter-staged-2026-09/README.md)。本ページは5社市場モデルの先行研究で、異なる転職規則と指標を使う。
+
 2026-09-26。現行アプリ2.0.0と同じ計算エンジンで、能力固定・給与なし・順位を比較する企業間転職の条件を再計算した日本語技術研究レポート。
 
-- [26ページのPDF](../../output/pdf/peter-lab-research-2026-09.pdf)
+- [26ページのPDF](../../output/pdf/peter-lab-research-2026-09-model-2-market.pdf)
 - [本文・図表・文献](report.md) / [画像とSVG数式を埋め込んだHTML](report.html)
 - [全108比較の成果差・MCSE・区間・Holm補正p値](output-contrasts.csv)
 - [実行前の計画とソースハッシュ](manifest.json) / [実行完了記録](completion.json) / [検証結果](verification.json)

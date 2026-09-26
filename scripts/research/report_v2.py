@@ -8,7 +8,7 @@ from figures_v2 import make_figures, env, LABELS, METHODS, RHOS
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'research/peter-promotion-market-2026-09'
-PDF = ROOT / 'output/pdf/peter-lab-research-2026-09.pdf'
+PDF = ROOT / 'output/pdf/peter-lab-research-2026-09-model-2-market.pdf'
 
 
 def main():

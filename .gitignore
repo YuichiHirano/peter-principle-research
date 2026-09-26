@@ -9,6 +9,6 @@ playwright-report/
 .env.*
 !.env.example
 research/**/.cache/
-scripts/research/__pycache__/
+scripts/research/**/__pycache__/
 tmp/pdfs/
 .venv-research/

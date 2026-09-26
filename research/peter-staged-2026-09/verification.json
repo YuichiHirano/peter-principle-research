@@ -1,0 +1,15 @@
+{
+  "rawRows": 15360,
+  "sourceFilesVerified": 20,
+  "assignmentLPChecks": 60,
+  "pairedContrastsVerified": 966,
+  "holmFamily": 46,
+  "bodyPages": 8,
+  "appendixPages": 13,
+  "pdfPages": 21,
+  "figures": 5,
+  "equations": 26,
+  "pdfSha256": "fc552a9897b0a03f159a94998fcde53ff4ae9d08165cd50be02fabee3e372e55",
+  "automatedChecks": "passed",
+  "visualReview": "Recorded separately in README after rendering all pages."
+}

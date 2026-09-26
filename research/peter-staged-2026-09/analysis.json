@@ -1,0 +1,14 @@
+{
+  "rows": 15360,
+  "trajectories": 3840,
+  "cells": 60,
+  "seeds": 64,
+  "primaryContrasts": 46,
+  "holmRejections": 41,
+  "assignmentProblemsSolved": 15360,
+  "bootstrapDraws": 10000,
+  "bootstrapSeed": 20260926,
+  "python": "3.12.14",
+  "analysisSha256": "e4956cb99d6dd4620bca40d1906ef6284b1770075b65a09ebf9767444e113868",
+  "snapshotsSha256": "0a0c17d785635873b80b1ce9c9834339657dca9bfd976ade2cffa5dec449244d"
+}

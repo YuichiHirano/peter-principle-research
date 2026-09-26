@@ -1,4 +1,21 @@
-# 固定能力・昇進目的の転職の実験
+# 研究レポートと実験CLI
+
+最新版は [段階別研究](../../research/peter-staged-2026-09/README.md)。単一企業で能力相関と最適配置の差を評価し、過小評価による即時転職、評価期間・順位差の条件へ進む。手法はPDFの付録に収録する。研究版staged-1.0は現行アプリの能力・昇進・補充エンジンを利用し、研究CLIで社外への即時退出を追加している。アプリの5社市場とは異なる条件である。
+
+```bash
+node --import ./scripts/research/register.mjs scripts/research/staged/run.ts --plan
+node --import ./scripts/research/register.mjs --test scripts/research/staged/verify.test.ts
+python scripts/research/staged/test_assignment.py
+node --import ./scripts/research/register.mjs scripts/research/staged/run.ts
+python scripts/research/staged/analyze.py
+python scripts/research/staged/report.py
+python scripts/research/staged/verify.py
+```
+
+Python依存は `requirements.txt`。同梱生データからの再解析には再シミュレーション不要。最新版PDFは `output/pdf/peter-lab-research-2026-09.pdf`。新しい条件は別study IDで実行する。
+
+## 先行する5社市場の研究
+
 
 現行のCLIはモデル2.0.0を使う。原実験の再解析コードはGit `90019b6`（研修除外レポート）および `4d3a602764a213ae5e8edfcd4d734c9885bb4c27`（原実験）に保持されている。
 
@@ -19,7 +36,7 @@ python scripts/research/verify_report_v2.py
 
 解析は平均差、Monte Carlo標準誤差、Student tの点ごとの95%区間、10,000回のペアbootstrap百分位区間、Holm補正p値を出力する。定義と限界は [モデル文書](../../docs/model.md) に記載。Python依存は `requirements.txt`。データ取得・解析から論文本文の解釈を分ける。
 
-`report_v2.py` と `figures_v2.py` が現行モデルの本文・5図・26数式を生成し、`verify_report_v2.py` がソース・統計・PDFの整合を検証する。`render_report.py` は出力先・モデル表記を引数で切り替える共通描画器。PDFは `output/pdf/peter-lab-research-2026-09.pdf`。日本語TrueTypeフォントを `PETER_REPORT_FONT` で指定できる（既定はmacOSのArial Unicode）。
+`report_v2.py` と `figures_v2.py` が現行モデルの本文・5図・26数式を生成し、`verify_report_v2.py` がソース・統計・PDFの整合を検証する。`render_report.py` は出力先・モデル表記を引数で切り替える共通描画器。5社市場のPDFは `output/pdf/peter-lab-research-2026-09-model-2-market.pdf`。日本語TrueTypeフォントを `PETER_REPORT_FONT` で指定できる（既定はmacOSのArial Unicode）。
 
 `report.py`、`report_scope.py`、`verify_report.py`、`archive.py`、`verify_compatibility.ts` は旧研究専用。現行モデルの結果の生成には使わない。旧版の再現手順は旧研究のREADMEを参照する。旧PDFは `peter-lab-research-2026-09-model-1.pdf` に保存した。
 

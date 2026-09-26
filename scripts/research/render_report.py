@@ -26,7 +26,7 @@ from PIL import Image as PILImage
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'research/peter-lab-2026-09'
-PDF = ROOT / 'output/pdf/peter-lab-research-2026-09.pdf'
+PDF = ROOT / 'output/pdf/peter-lab-research-2026-09-model-1.pdf'
 MATH_CACHE = ROOT / 'tmp/pdfs/math'
 MATH_PARSER = MathTextParser('path')
 
