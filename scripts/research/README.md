@@ -7,6 +7,8 @@ npm run research:plan
 npm run research:verify
 npm run research:run
 python scripts/research/analyze.py
+python scripts/research/report_v2.py
+python scripts/research/verify_report_v2.py
 ```
 
 `research:plan` は計画の表示のみ。`research:run` は新規の `research/peter-promotion-market-2026-09` に書く。旧研究のファイルを上書きしない。ソース変更後は別のstudy IDを使う。
@@ -17,4 +19,8 @@ python scripts/research/analyze.py
 
 解析は平均差、Monte Carlo標準誤差、Student tの点ごとの95%区間、10,000回のペアbootstrap百分位区間、Holm補正p値を出力する。定義と限界は [モデル文書](../../docs/model.md) に記載。Python依存は `requirements.txt`。データ取得・解析から論文本文の解釈を分ける。
 
-`report.py`、`report_scope.py`、`render_report.py`、`verify_report.py`、`archive.py`、`verify_compatibility.ts` は旧研究レポート専用。現行モデルの結果のレポート生成には使わない。旧版の再現手順は旧研究のREADMEを参照する。
+`report_v2.py` と `figures_v2.py` が現行モデルの本文・5図・26数式を生成し、`verify_report_v2.py` がソース・統計・PDFの整合を検証する。`render_report.py` は出力先・モデル表記を引数で切り替える共通描画器。PDFは `output/pdf/peter-lab-research-2026-09.pdf`。日本語TrueTypeフォントを `PETER_REPORT_FONT` で指定できる（既定はmacOSのArial Unicode）。
+
+`report.py`、`report_scope.py`、`verify_report.py`、`archive.py`、`verify_compatibility.ts` は旧研究専用。現行モデルの結果の生成には使わない。旧版の再現手順は旧研究のREADMEを参照する。旧PDFは `peter-lab-research-2026-09-model-1.pdf` に保存した。
+
+全実験とPDF生成は2026-09-26に完了。[モデル2.0の成果物と検証記録](../../research/peter-promotion-market-2026-09/README.md)を参照。

@@ -43,6 +43,7 @@ GitHub Pagesのテスト・ビルド・公開workflowは用意済みです。**�
 
 ## 設計と記録
 
+- [モデル2.0の研究レポート・PDF・生データ](research/peter-promotion-market-2026-09/README.md)
 - [旧モデル1.0の研究記録（現行モデルの結果ではありません）](research/peter-lab-2026-09/README.md)
 - [プロダクトバックログ（初版36件＋拡張・簡略化）](docs/product-backlog.md)
 - [実装計画](docs/implementation-plan.md)

@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "aa1701a6f08b54a5a7794029965b53891e8680dd",
+  "sourceFilesVerified": 23,
+  "rawRows": 9216,
+  "statisticalContrastsVerified": 756,
+  "holmFamilySize": 108,
+  "cellSummariesVerified": 2448,
+  "pdfPages": 26,
+  "displayEquations": 26,
+  "figures": 5,
+  "pdfSha256": "7a4bc2985f8243691615e6b25fe2165100d535b1683d9df03b06db881dea47ee",
+  "automatedChecks": "passed",
+  "visualReview": "See README for page rendering review; not inferred from automated checks."
+}

@@ -1,0 +1,12 @@
+{
+  "completedAt": "2026-09-26T06:57:51.953Z",
+  "invocationSeconds": 591.969,
+  "tasks": 48,
+  "trajectories": 3072,
+  "rows": 9216,
+  "marketMonths": 737280,
+  "organizationMonths": 3686400,
+  "rawSha256": "be51a47d011a3baa5ba3f7c87f959c15ac12efb84793acb4bdd5ae0940ce2b94",
+  "bytes": 1522749,
+  "workers": 4
+}

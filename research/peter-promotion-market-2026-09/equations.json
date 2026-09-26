@@ -1,0 +1,132 @@
+[
+  {
+    "number": 1,
+    "latex": "S_{t+1}=F(S_t,\\theta,U_t)",
+    "description": "市場状態の月次更新"
+  },
+  {
+    "number": 2,
+    "latex": "Z_c=\\varepsilon_0,\\qquad Z_m=\\rho Z_c+\\sqrt{1-\\rho^2}\\varepsilon_1",
+    "description": "実務と管理の潜在能力"
+  },
+  {
+    "number": 3,
+    "latex": "Z_e=\\rho Z_m+\\sqrt{1-\\rho^2}\\varepsilon_2",
+    "description": "経営の潜在能力"
+  },
+  {
+    "number": 4,
+    "latex": "a_r=\\dfrac{100}{1+\\exp(-Z_r)},\\qquad r\\in\\{c,m,e\\}",
+    "description": "表示能力へのロジスティック変換"
+  },
+  {
+    "number": 5,
+    "latex": "\\phi(z)=\\dfrac{\\exp(-z^2/2)}{\\sqrt{2\\pi}},\\qquad \\Phi(z)=\\int_{-\\infty}^{z}\\phi(u)\\,du",
+    "description": "標準正規の密度と分布関数"
+  },
+  {
+    "number": 6,
+    "latex": "\\lambda(b)=\\dfrac{\\phi(b)}{1-\\Phi(b)},\\qquad E[Z_c\\mid Z_c>b]=\\lambda(b)",
+    "description": "逆ミルズ比と選抜者の平均"
+  },
+  {
+    "number": 7,
+    "latex": "E[Z_m\\mid Z_c>b]=\\rho\\lambda(b)",
+    "description": "現職能力選抜後の管理潜在能力"
+  },
+  {
+    "number": 8,
+    "latex": "E[Z_c-Z_m\\mid Z_c>b]=(1-\\rho)\\lambda(b)",
+    "description": "職務が変わったときの平均能力差"
+  },
+  {
+    "number": 9,
+    "latex": "U=\\dfrac{X}{\\sqrt{1+\\tau^2}},\\qquad \\operatorname{Corr}(Z_m,U)=\\dfrac{\\rho}{\\sqrt{1+\\tau^2}}",
+    "description": "誤差を含む観測の標準化"
+  },
+  {
+    "number": 10,
+    "latex": "E[Z_m\\mid U>b]=\\dfrac{\\rho}{\\sqrt{1+\\tau^2}}\\lambda(b)",
+    "description": "観測誤差がある選抜の条件付き平均"
+  },
+  {
+    "number": 11,
+    "latex": "y_i=a_{i,c}(0.8+0.004a_{m(i),m})(0.9+0.002a_{e,e})",
+    "description": "実務者の月次成果"
+  },
+  {
+    "number": 12,
+    "latex": "Y_t=\\sum_{i\\in C_t}y_i,\\qquad Q_T=\\sum_{t=1}^{T}Y_t",
+    "description": "企業の月次成果と累積成果"
+  },
+  {
+    "number": 13,
+    "latex": "x_i=\\operatorname{clip}(a_{i,r}+\\sigma_x\\eta_i,0,100)",
+    "description": "現職能力の観測"
+  },
+  {
+    "number": 14,
+    "latex": "s_i=w x_i+(1-w)\\widehat a_{i,\\mathrm{next}}",
+    "description": "内部昇進の選抜点"
+  },
+  {
+    "number": 15,
+    "latex": "v_{ij}=w_j a_{i,r}+(1-w_j)a_{i,\\mathrm{next}}",
+    "description": "社員iの企業jにおける誤差なし評価点"
+  },
+  {
+    "number": 16,
+    "latex": "R_{ij}=100\\dfrac{L_{ij}+(E_{ij}+1)/2}{N_j+1}",
+    "description": "平均順位による昇進見込み指数"
+  },
+  {
+    "number": 17,
+    "latex": "j_i^*\\in\\operatorname{argmax}_{j}R_{ij}",
+    "description": "最も見込み指数が高い企業の選択"
+  },
+  {
+    "number": 18,
+    "latex": "\\sum_j I_{j,t}=\\sum_j O_{j,t},\\qquad \\Delta N_t^{\\mathrm{transfer}}=0",
+    "description": "転入と転出の保存則"
+  },
+  {
+    "number": 19,
+    "latex": "\\Delta_{e,k,T}=E[Q_{e,k,T}-Q_{e,\\mathrm{performance},T}]",
+    "description": "環境eで自社制度kへ変えたときの期待累積成果差"
+  },
+  {
+    "number": 20,
+    "latex": "\\operatorname{Var}(Q_B-Q_A)=\\operatorname{Var}(Q_B)+\\operatorname{Var}(Q_A)-2\\operatorname{Cov}(Q_B,Q_A)",
+    "description": "共通乱数による差の分散"
+  },
+  {
+    "number": 21,
+    "latex": "\\bar d=\\dfrac{1}{n}\\sum_{i=1}^{n}d_i,\\qquad s_d^2=\\dfrac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2",
+    "description": "平均ペア差と標本分散"
+  },
+  {
+    "number": 22,
+    "latex": "\\operatorname{MCSE}(\\bar d)=\\dfrac{s_d}{\\sqrt{n}},\\qquad \\bar d\\ \\pm\\ t_{n-1,0.975}\\dfrac{s_d}{\\sqrt{n}}",
+    "description": "Monte Carlo標準誤差と点ごとの95%信頼区間"
+  },
+  {
+    "number": 23,
+    "latex": "\\bar d_b^*=\\dfrac{1}{n}\\sum_{i=1}^{n}d_{J_{b,i}},\\qquad J_{b,i}\\sim\\mathrm{Uniform}\\{1,\\ldots,n\\}",
+    "description": "ペアbootstrapの再標本平均"
+  },
+  {
+    "number": 24,
+    "latex": "\\mathrm{FWER}=P(\\text{at least one false rejection})",
+    "description": "検定族全体の第一種過誤率"
+  },
+  {
+    "number": 25,
+    "latex": "\\widetilde p_{(k)}=\\min\\!\\left(1,\\max_{1\\leq j\\leq k}(m-j+1)p_{(j)}\\right)",
+    "description": "Holmの段階的補正p値"
+  },
+  {
+    "number": 26,
+    "latex": "\\mathrm{rate}=100\\dfrac{\\sum_t O_t}{\\sum_t H_t}",
+    "description": "在籍人月を分母とした転出率"
+  }
+]

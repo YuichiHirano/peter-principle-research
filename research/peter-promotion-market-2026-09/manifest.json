@@ -1,0 +1,631 @@
+{
+  "studyId": "peter-promotion-market-2026-09",
+  "designHash": "92021bd9b5af70d498b688fc97d3881eda4c9bd8dac30fa7a6e7c9aedbc90cd5",
+  "createdAt": "2026-09-26T06:47:59.972Z",
+  "sourceCommit": "aa1701a6f08b54a5a7794029965b53891e8680dd",
+  "sourceHashes": {
+    "scripts/research/design.ts": "c29bd86586a700305e3c911a3332dfa5da666d3a7bd27e7b2f5f9ba2b40a5fe5",
+    "scripts/research/register.mjs": "9ff3c28db47954274ea0402a1e123a820591593bc460e984778c68e43d41d646",
+    "scripts/research/run.ts": "a5b1afadbc836787b5bb4841644045d4403043769bb2995bb1d5b285b37c0ebd",
+    "scripts/research/trajectory.ts": "74e38263ee5d298b6d66c1baf116bec7b0d4735cd87d639738670bb6894ebe53",
+    "scripts/research/verify.ts": "3cdd8bd870fd9a7345e20f6cf34e56eee07b2c2611aa031809d81e4a07181da7",
+    "scripts/research/verify_compatibility.ts": "47594ba08ed5ae56260db17553cd87e31bf10f9d5b986a8c9f10d5d82105e71e",
+    "src/domain/organization.ts": "8501940e7d67c3763f9ec3c0b0923cb1d9337dceee27ffe4a473c1f9d70312b5",
+    "src/domain/policy.ts": "0aa3556d761b79580a20e443dd8319feb22572cd4fac70409a9955ee8e65ae62",
+    "src/domain/simulation.ts": "99aca136bc03e13e2aa500ba250ef8fa5225334c5b1b5da78745e24419f5e4de",
+    "src/simulation/assessment.ts": "d2bbf7bc7f1abdbaddf05eabde6d3db82b309259e6bb327eb33f1d3eec638dd8",
+    "src/simulation/batch.ts": "2c9258467fb33aea6e568f5200bdeb67f5edc636869d00f54a9fef6f7c58112a",
+    "src/simulation/batch.worker.ts": "7bf5538f29bd93afe4a36a3bd6386481058621fc9d90c4257fa302bb09a5f867",
+    "src/simulation/branch.ts": "174595e0074ce95a5393a345153736f5c062c54222f30334f520902a9af2e5c7",
+    "src/simulation/constants.ts": "eb2dfb21f0b3b3ab38126732bdab1b2fe99990d91be9ace6e2347d0a43ae3996",
+    "src/simulation/evaluation.ts": "d6ace91bcc1cb5d9f3e99fb79b556d0abfd77bd6ac23bf7926c43a893abb1197",
+    "src/simulation/industry.ts": "b992e31f1cfd0d53ce8a81a428affe26317cef3a0cfc3f0585c0e413ec92f233",
+    "src/simulation/initialize.ts": "789e951a6ae54a658424cba8115d60469506f3e03fc2980d901481e27a3781d9",
+    "src/simulation/market.ts": "57339d7e85e23a68ebc17ab61e183ed0b216b731c584f6cf00deb194b540d2ea",
+    "src/simulation/metrics.ts": "c4ae6dd49e4de2e0bb883914ff558d13b2729ae277b0a169d95d3bab8ced089d",
+    "src/simulation/month.ts": "c21e56f57229c8c57c8977977240eafe55e0db55d415946491bf06c1c35fd3d8",
+    "src/simulation/random.ts": "92f47ab293255f4dc8b0e542ecfa7babd5cc9b89d6cbd2c5750e4de6ad990e46",
+    "src/simulation/statistics.ts": "1e1f97b9bba63d804943d09ca6949187459b098b8b74e1674fb96a4fa3f6b2d6",
+    "src/simulation/strategies.ts": "e022ddcabb61cf60bcd0b40bcb0c75e80274c41e7fa0ce2bd8125297c3378301"
+  },
+  "modelVersion": "2.0.0",
+  "nodeVersion": "v25.6.1",
+  "masterSeed": "peter-promotion-market-fixed-v2",
+  "checkpoints": [
+    36,
+    120,
+    240
+  ],
+  "environments": [
+    {
+      "id": "selection-r0-e0",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0-e15",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.5-e0",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r0.5-e15",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r1-e0",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection-r1-e15",
+      "family": "selection",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 0,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r0-e0",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r0-e15",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r0.5-e0",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r0.5-e15",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 0.5,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r1-e0",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 0,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility-r1-e15",
+      "family": "mobility",
+      "n": 64,
+      "config": {
+        "seed": "peter-promotion-market-fixed-v2",
+        "correlation": 1,
+        "duration": 240,
+        "workLuck": 0,
+        "performanceNoise": 15,
+        "aptitudeNoise": 10,
+        "mobilityRate": 1,
+        "mobilityThreshold": 0,
+        "mobilityBasis": "rank"
+      },
+      "policies": [
+        {
+          "id": "performance",
+          "label": "現職能力重視",
+          "policy": {
+            "promotion": "performance"
+          }
+        },
+        {
+          "id": "random",
+          "label": "抽選",
+          "policy": {
+            "promotion": "random"
+          }
+        },
+        {
+          "id": "aptitude",
+          "label": "上位職適性重視",
+          "policy": {
+            "promotion": "aptitude"
+          }
+        },
+        {
+          "id": "mixed",
+          "label": "現職50%・上位職50%",
+          "policy": {
+            "promotion": "mixed",
+            "performanceWeight": 50,
+            "aptitudeWeight": 50
+          }
+        }
+      ]
+    }
+  ],
+  "plannedTrajectories": 3072,
+  "analysis": {
+    "primaryOutcome": "cumulative output at month 120",
+    "baseline": "performance",
+    "primaryFamily": "selection",
+    "allPrespecifiedContrasts": "Every nonbaseline policy vs performance within environment, at 36/120/240 months",
+    "multiplicity": "Holm over all output contrasts and all three checkpoints",
+    "confidenceIntervals": "Pointwise Student t and 10,000 paired bootstrap resamples",
+    "replicateUnit": "five-company market seed; focal policies and conditions share keyed random inputs",
+    "winsTolerance": 0.000001,
+    "bootstrapSeed": 20260914,
+    "missingPolicy": "Fail on nonfinite outputs; nullable rates reported with denominators",
+    "stopping": "Fixed n, no significance-dependent extension"
+  }
+}

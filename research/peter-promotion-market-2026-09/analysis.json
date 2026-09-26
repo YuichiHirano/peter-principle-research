@@ -1,0 +1,16 @@
+{
+  "rows": 9216,
+  "marketTrajectories": 3072,
+  "companyTrajectories": 15360,
+  "uniqueSeeds": 64,
+  "nPerCell": 64,
+  "primaryMonth": 120,
+  "holmFamilySize": 108,
+  "holmRejected": 75,
+  "bootstrapResamples": 10000,
+  "bootstrapSeed": 20260914,
+  "relativePercentDefinition": "100 * mean paired difference / mean baseline; not mean of individual ratios",
+  "replicateUnit": "five-company market seed; same seed reused across cells",
+  "python": "3.12.14",
+  "analysisSourceSha256": "d2dcbcd16512c398bdc9db2b471a8f69b58ea0c2d2a6bfd1512240a14b17dc46"
+}
