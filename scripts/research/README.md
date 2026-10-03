@@ -1,6 +1,18 @@
 # 研究レポートと実験CLI
 
-最新版は [段階別研究](../../research/peter-staged-2026-09/README.md)。単一企業で能力相関と最適配置の差を評価し、過小評価による即時転職、評価期間・順位差の条件へ進む。手法はPDFの付録に収録する。研究版staged-1.0は現行アプリの能力・昇進・補充エンジンを利用し、研究CLIで社外への即時退出を追加している。アプリの5社市場とは異なる条件である。
+最新の追加検証は [現職能力の評価と人材流出](../../research/peter-retention-2026-10/README.md)。5社の昇進と採用の基準を分け、転職によって制度の優劣が逆転する条件を3,968市場で検証した。研究用の `retention/` を使い、既存アプリと以下の過去研究は変更しない。
+
+```bash
+node --import ./scripts/research/register.mjs --test scripts/research/retention/verify.test.ts
+node --import ./scripts/research/register.mjs scripts/research/retention/run.ts
+python scripts/research/retention/analyze.py
+python scripts/research/retention/report.py
+python scripts/research/retention/verify.py
+```
+
+## 段階別研究
+
+[段階別研究](../../research/peter-staged-2026-09/README.md)は、単一企業で能力相関と最適配置の差を評価し、過小評価による即時転職、評価期間・順位差の条件へ進む。手法はPDFの付録に収録する。研究版staged-1.0は現行アプリの能力・昇進・補充エンジンを利用し、研究CLIで社外への即時退出を追加している。アプリの5社市場とは異なる条件である。
 
 ```bash
 node --import ./scripts/research/register.mjs scripts/research/staged/run.ts --plan
@@ -12,7 +24,7 @@ python scripts/research/staged/report.py
 python scripts/research/staged/verify.py
 ```
 
-Python依存は `requirements.txt`。同梱生データからの再解析には再シミュレーション不要。最新版PDFは `output/pdf/peter-lab-research-2026-09.pdf`。新しい条件は別study IDで実行する。
+Python依存は `requirements.txt`。同梱生データからの再解析には再シミュレーション不要。段階別研究のPDFは `output/pdf/peter-lab-research-2026-09.pdf`。新しい条件は別study IDで実行する。
 
 ## 先行する5社市場の研究
 

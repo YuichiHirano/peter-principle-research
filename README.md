@@ -43,7 +43,8 @@ GitHub Pagesのテスト・ビルド・公開workflowは用意済みです。**�
 
 ## 設計と記録
 
-- [段階別の研究レポート（最新版PDF・実験データ）](research/peter-staged-2026-09/README.md)
+- [現職能力の評価と人材流出の仮説検証（2026-10、PDF・実験データ）](research/peter-retention-2026-10/README.md)
+- [段階別の研究レポート（単一企業・最適配置・過小評価）](research/peter-staged-2026-09/README.md)
 - [5社市場の先行研究（モデル2.0）](research/peter-promotion-market-2026-09/README.md)
 - [旧モデル1.0の研究記録（現行モデルの結果ではありません）](research/peter-lab-2026-09/README.md)
 - [プロダクトバックログ（初版36件＋拡張・簡略化）](docs/product-backlog.md)

@@ -1,0 +1,9 @@
+{
+  "rows": 198400,
+  "trajectories": 3968,
+  "holmFamily": 94,
+  "maxCapacityResidual": 1.4551915228366852e-11,
+  "sourceHashesVerified": true,
+  "rho1Equal": true,
+  "analysisSha256": "029292fdbdc6145679c89390ea94e5a949118243c93c52a1c17278a59879c04e"
+}

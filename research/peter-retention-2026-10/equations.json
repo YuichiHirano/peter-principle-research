@@ -1,0 +1,97 @@
+[
+  {
+    "number": 1,
+    "latex": "Z_c=\\varepsilon_0,\\quad Z_m=\\rho Z_c+\\sqrt{1-\\rho^2}\\varepsilon_1",
+    "description": "実務と管理の潜在能力"
+  },
+  {
+    "number": 2,
+    "latex": "Z_e=\\rho Z_m+\\sqrt{1-\\rho^2}\\varepsilon_2,\\quad a_r=\\dfrac{100}{1+\\exp(-Z_r)}",
+    "description": "経営の潜在能力と表示能力"
+  },
+  {
+    "number": 3,
+    "latex": "S_{ij}=w_j\\widehat a_{i,r}+(1-w_j)\\widehat a_{i,r^+}",
+    "description": "会社別の昇進評価点"
+  },
+  {
+    "number": 4,
+    "latex": "Y_{jt}=\\sum_{k}\\sum_{i\\in k}a_{i,c}(0.8+0.004a_{k,m})(0.9+0.002a_{j,e})",
+    "description": "月初の会社成果"
+  },
+  {
+    "number": 5,
+    "latex": "V_{jt}=\\sum_{i\\in j}a_{i,r_i(t)},\\qquad \\overline{V}_j=\\dfrac{1}{120}\\sum_{t=1}^{120}V_{jt}",
+    "description": "現職能力の合計と期間平均"
+  },
+  {
+    "number": 6,
+    "latex": "Q_{ij}=100\\dfrac{L_{ij}+(E_{ij}+1)/2}{N_{ij}+1}",
+    "description": "昇進点の順位百分位"
+  },
+  {
+    "number": 7,
+    "latex": "j_i^*\\in\\arg\\max_j Q_{ij},\\qquad Q_{ij_i^*}-Q_{i,\\mathrm{current}}>\\delta",
+    "description": "転職先の選択と必要な差"
+  },
+  {
+    "number": 8,
+    "latex": "D=X-M,\\qquad \\mathrm{Var}(D)=2(1-\\rho),\\quad \\mathrm{Cov}(X,D)=1-\\rho",
+    "description": "現職重視が有利となる評価差"
+  },
+  {
+    "number": 9,
+    "latex": "\\lambda(z)=\\dfrac{\\phi(z)}{1-\\Phi(z)},\\qquad z=\\dfrac{d}{\\sqrt{2(1-\\rho)}}",
+    "description": "逆Mills比と標準化した差"
+  },
+  {
+    "number": 10,
+    "latex": "\\Pr(D>d)=1-\\Phi(z)",
+    "description": "現職重視企業への移動希望の割合"
+  },
+  {
+    "number": 11,
+    "latex": "\\mathbb{E}[X\\mid D>d]=\\sqrt{\\dfrac{1-\\rho}{2}}\\lambda(z)",
+    "description": "移動希望者の現職能力"
+  },
+  {
+    "number": 12,
+    "latex": "\\mathbb{E}[M\\mid D>d]=-\\sqrt{\\dfrac{1-\\rho}{2}}\\lambda(z)",
+    "description": "移動希望者の上位職適性"
+  },
+  {
+    "number": 13,
+    "latex": "V_{t+1}-V_t=-A_t+P_t+H_t+I_t-O_t",
+    "description": "会社の現職能力合計の会計恒等式"
+  },
+  {
+    "number": 14,
+    "latex": "\\dfrac{C_B}{C_A}<\\dfrac{0.8+0.004M_A}{0.8+0.004M_B}",
+    "description": "適性重視の成果が逆転する条件"
+  },
+  {
+    "number": 15,
+    "latex": "d_s=Y_s^{(B)}-Y_s^{(A)},\\qquad \\widehat\\Delta=\\dfrac{1}{n}\\sum_{s=1}^{n}d_s,\\quad n=64",
+    "description": "シードごとの対応差と平均差"
+  },
+  {
+    "number": 16,
+    "latex": "\\mathrm{MCSE}=\\dfrac{s_d}{\\sqrt{n}},\\qquad s_d^2=\\dfrac{1}{n-1}\\sum_{s=1}^{n}(d_s-\\widehat\\Delta)^2",
+    "description": "Monte Carlo標準誤差"
+  },
+  {
+    "number": 17,
+    "latex": "\\widehat\\Delta\\ \\pm\\ t_{63,0.975}\\,\\mathrm{MCSE}",
+    "description": "平均差の95%点ごと区間"
+  },
+  {
+    "number": 18,
+    "latex": "D_s=(Y_{s,u}^{(B)}-Y_{s,u}^{(A)})-(Y_{s,0}^{(B)}-Y_{s,0}^{(A)})",
+    "description": "転職の導入による制度差の差"
+  },
+  {
+    "number": 19,
+    "latex": "p^{\\mathrm{Holm}}_{(k)}=\\min\\left\\{1,\\max_{i\\leq k}[(K-i+1)p_{(i)}]\\right\\}",
+    "description": "Holm補正済みp値"
+  }
+]

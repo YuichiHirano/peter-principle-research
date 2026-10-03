@@ -1,0 +1,64 @@
+{
+  "pages": 12,
+  "displayEquations": 19,
+  "primaryTestsRecomputed": 94,
+  "gaussianTheoryNumericallyVerified": [
+    {
+      "rho": 0,
+      "threshold": 0,
+      "integral": 0.5641895835477565,
+      "formula": 0.5641895835477564
+    },
+    {
+      "rho": 0,
+      "threshold": 0.5,
+      "integral": 0.7323841266109888,
+      "formula": 0.7323841266109887
+    },
+    {
+      "rho": 0,
+      "threshold": 1,
+      "integral": 0.9163528206493486,
+      "formula": 0.9163528206493494
+    },
+    {
+      "rho": 0.5,
+      "threshold": 0,
+      "integral": 0.39894228040143215,
+      "formula": 0.3989422804014327
+    },
+    {
+      "rho": 0.5,
+      "threshold": 0.5,
+      "integral": 0.5705388851840322,
+      "formula": 0.5705388851840324
+    },
+    {
+      "rho": 0.5,
+      "threshold": 1,
+      "integral": 0.7625676380804906,
+      "formula": 0.7625676380804906
+    },
+    {
+      "rho": 0.9,
+      "threshold": 0,
+      "integral": 0.1784124116152796,
+      "formula": 0.1784124116152771
+    },
+    {
+      "rho": 0.9,
+      "threshold": 0.5,
+      "integral": 0.36234636566962397,
+      "formula": 0.3623463656696241
+    },
+    {
+      "rho": 0.9,
+      "threshold": 1,
+      "integral": 0.5777724558670858,
+      "formula": 0.577772455867086
+    }
+  ],
+  "pdfSha256": "f9ac28e8ee83847dc27e6bfb190d530388dcabfe7e1f18655adeac3ff9fa1498",
+  "sourceAndRawHashesVerified": true,
+  "visualReview": "See README for final rendered-page inspection."
+}
