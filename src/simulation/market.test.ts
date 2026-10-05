@@ -2,14 +2,14 @@ import { expect, it } from 'vitest'
 import { MODEL_VERSION, type Employee, type Organization } from '../domain/organization'
 import type { Policy } from '../domain/policy'
 import { careerProspects, matchTransfers } from './market'
-import { createSimulation, resolveMonth, advanceMonth, getPositions } from './month'
-const person = (id: string, current: number, next: number): Employee => ({ id, name: id, role: 'contributor', teamId: 'T01', abilities: { contributor: current, manager: next, executive: 50 } })
+import { createSimulation, resolveTurn, advanceTurn, getPositions } from './turn'
+const person = (id: string, current: number, next: number): Employee => ({ id, name: id, birthTurn: -120, entryType: 'initial', role: 'contributor', teamId: 'T01', abilities: { contributor: current, manager: next, executive: 50 } })
 function company(id: string, promotion: Policy['promotion'], employees: Employee[], vacancies = 0, basis: 'score' | 'rank' = 'score') {
   const boss: Employee = { ...person(id + ':boss', 50, 50), role: 'manager' }
-  const organization: Organization = { modelVersion: MODEL_VERSION, config: { seed: 'market-unit', correlation: 0, mobilityBasis: basis }, employees: [boss, ...employees], teams: [{ id: 'T01', name: 'team', managerId: boss.id, memberIds: [...employees.map((p) => p.id), ...Array<string | null>(vacancies).fill(null)] }] }
-  // Add a top seat so the manager is not promoted during the fixture month.
+  const organization: Organization = { modelVersion: MODEL_VERSION, config: { seed: 'market-unit', correlation: 0, mobilityBasis: basis, mobilityRate: 1, mobilityThreshold: 0 }, employees: [boss, ...employees], teams: [{ id: 'T01', name: 'team', managerId: boss.id, memberIds: [...employees.map((p) => p.id), ...Array<string | null>(vacancies).fill(null)] }] }
+  // Add a top seat so the manager is not promoted during the fixture turn.
   const executive: Employee = { ...person(id + ':top', 50, 50), role: 'executive', teamId: null }
-  return resolveMonth(createSimulation({ ...organization, employees: [...organization.employees, executive] }, { promotion }, id, false), [])
+  return resolveTurn(createSimulation({ ...organization, employees: [...organization.employees, executive] }, { promotion }, id, false), [])
 }
 it('a strong practitioner prefers the company evaluating current-role ability; inverse strengths prefer aptitude', () => {
   const practitioner = person('p', 90, 10), manager = person('m', 10, 90)
@@ -55,7 +55,7 @@ it('full destinations wait; equal outlook and top-level agents stay; zero mobili
   const off = [company('nova', 'aptitude', [p]), company('merit', 'performance', [], 1)].map((c) => ({ ...c, organization: { ...c.organization, config: { ...c.organization.config, mobilityRate: 0 } } }))
   expect(matchTransfers(off).flatMap((c) => c.reports.at(-1)!.offers)).toEqual([])
 })
-it('keeps population, seats, fixed abilities and transfer accounting consistent over many months', () => {
+it('keeps population, seats, fixed abilities and transfer accounting consistent over many turns', () => {
   let state = createSimulation()
   const abilities = new Map<string, Employee['abilities']>()
   const world = (s: typeof state) => [s, ...s.rivals!.map((r) => r.simulation)]
@@ -63,10 +63,10 @@ it('keeps population, seats, fixed abilities and transfer accounting consistent 
   let totalTransfers = 0
   for (let m = 0; m < 48; m++) {
     const beforeCount = world(state).reduce((s, c) => s + c.organization.employees.length, 0)
-    state = advanceMonth(state)
+    state = advanceTurn(state)
     const companies = world(state), reports = companies.map((c) => c.reports.at(-1)!)
     const people = companies.flatMap((c) => c.organization.employees)
-    expect(people.length).toBe(beforeCount - reports.reduce((s, r) => s + r.naturalDepartures, 0) + reports.flatMap((r) => r.events).filter((e) => e.kind === 'hire').length)
+    expect(people.length).toBe(beforeCount - reports.reduce((s, r) => s + r.naturalDepartures + r.retirements, 0) + reports.flatMap((r) => r.events).filter((e) => e.kind === 'hire').length)
     expect(new Set(people.map((p) => p.id)).size).toBe(people.length)
     const incoming = reports.reduce((s, r) => s + r.incomingTransfers, 0), outgoing = reports.reduce((s, r) => s + r.voluntaryDepartures, 0)
     expect(incoming).toBe(outgoing); totalTransfers += incoming

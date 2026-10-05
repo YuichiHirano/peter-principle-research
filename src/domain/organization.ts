@@ -1,4 +1,4 @@
-export const MODEL_VERSION = '2.0.0'
+export const MODEL_VERSION = '3.0.0'
 
 export const ROLES = ['contributor', 'manager', 'executive'] as const
 export type Role = (typeof ROLES)[number]
@@ -16,6 +16,9 @@ export interface Employee {
   readonly teamId: string | null
   readonly highAbility?: boolean
   readonly abilities: Readonly<Record<Role, number>>
+  /** Birth date on the simulation's quarter clock; negative before the initial state. */
+  readonly birthTurn: number
+  readonly entryType: 'initial' | 'graduate'
 }
 
 export interface Team {
@@ -30,13 +33,19 @@ export interface OrganizationConfig {
   readonly scenarioVersion?: number
   readonly seed: string
   readonly correlation: number
-  readonly duration?: 36 | 120 | 240
+  readonly duration?: 12 | 40 | 80
   readonly workLuck?: number
   readonly performanceNoise?: number
   readonly mobilityRate?: number
   readonly mobilityThreshold?: number
   readonly mobilityBasis?: 'rank' | 'score'
   readonly aptitudeNoise?: number
+  readonly entryAge?: number
+  readonly retirementAge?: number
+  readonly retirementEnabled?: boolean
+  readonly annualExitRate?: number
+  readonly hiringCycle?: 'quarterly' | 'annual'
+  readonly transferHiring?: 'current' | 'linked'
 }
 
 export interface Organization {
@@ -49,6 +58,25 @@ export interface Organization {
 export const DEFAULT_CONFIG: OrganizationConfig = {
   seed: 'peter-001',
   correlation: 0.5,
+  duration: 40,
+  mobilityRate: 0.15,
+  mobilityThreshold: 5,
+  aptitudeNoise: 0,
+  entryAge: 22,
+  retirementAge: 65,
+  retirementEnabled: true,
+  annualExitRate: 0.06,
+  hiringCycle: 'quarterly',
+  transferHiring: 'current',
+}
+
+export const TURNS_PER_YEAR = 4
+export const MONTHS_PER_TURN = 3
+export const ageAt = (person: Employee, turn: number) => (turn - person.birthTurn) / TURNS_PER_YEAR
+export const turnLabel = (turn: number) => turn === 0 ? '開始前' : `${Math.floor((turn - 1) / 4) + 1}年目 Q${(turn - 1) % 4 + 1}`
+export function nextHiringTurn(turn: number, config: OrganizationConfig): number {
+  const next = turn + 1
+  return config.hiringCycle === 'annual' ? next + (1 - next % 4 + 4) % 4 : next
 }
 
 export type FitBand = 'high' | 'medium' | 'low'

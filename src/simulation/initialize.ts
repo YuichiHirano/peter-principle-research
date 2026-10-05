@@ -7,7 +7,7 @@ import {
   type Role,
 } from '../domain/organization'
 import { HIGH_ABILITY_THRESHOLD } from './constants'
-import { keyedNormal } from './random'
+import { keyedNormal, keyedUniform } from './random'
 
 const FAMILY_NAMES = ['佐藤', '鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田']
 const GIVEN_NAMES = ['葵', '悠', '陽菜', '蓮', '美月', '湊', '結衣', '樹', '紬', '律', '楓', '晴']
@@ -42,13 +42,18 @@ export function createEmployee(
   nameIndex: number,
   role: Role,
   teamId: string | null,
+  arrivalTurn?: number,
 ): Employee {
   const latent = generateLatentAbilities(config.seed, id, config.correlation)
+  const entryAge = config.entryAge ?? 22, retirementAge = config.retirementAge ?? 65
+  const initialAgeTurns = entryAge * 4 + Math.floor(keyedUniform(config.seed, 'initial-age', id) * (retirementAge - entryAge) * 4)
   return {
     id,
     name: `${FAMILY_NAMES[nameIndex % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(nameIndex / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`,
     role,
     teamId,
+    birthTurn: arrivalTurn === undefined ? -initialAgeTurns : arrivalTurn - entryAge * 4,
+    entryType: arrivalTurn === undefined ? 'initial' : 'graduate',
     highAbility: toAbilityScore(latent.contributor) >= HIGH_ABILITY_THRESHOLD,
     abilities: {
       contributor: toAbilityScore(latent.contributor),
@@ -63,8 +68,14 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
     throw new RangeError('シードは1〜128文字で指定してください。')
   }
 
-  if (![36, 120, 240].includes(config.duration ?? 120)) throw new RangeError('実験期間は36・120・240か月から選んでください。')
-  for (const [label, value, max] of [['転職検討率', config.mobilityRate ?? 1, 1], ['転職に必要な見込み差', config.mobilityThreshold ?? 0, 100], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 10, 50]] as const) {
+  if (![12, 40, 80].includes(config.duration ?? 40)) throw new RangeError('実験期間は12・40・80ターンから選んでください。')
+  const entryAge = config.entryAge ?? 22, retirementAge = config.retirementAge ?? 65
+  if (!Number.isInteger(entryAge) || entryAge < 18 || entryAge > 30 || !Number.isInteger(retirementAge) || retirementAge < 50 || retirementAge > 75 || entryAge >= retirementAge) throw new RangeError('入社年齢は18〜30歳、定年は50〜75歳で指定してください。')
+  if (config.retirementEnabled !== undefined && typeof config.retirementEnabled !== 'boolean') throw new RangeError('定年の有効・無効が不正です。')
+  if (config.hiringCycle !== undefined && !['quarterly', 'annual'].includes(config.hiringCycle)) throw new RangeError('新卒採用の周期が不正です。')
+  if (config.transferHiring !== undefined && !['current', 'linked'].includes(config.transferHiring)) throw new RangeError('転入者の採用基準が不正です。')
+  if (!Number.isFinite(config.annualExitRate ?? .06) || (config.annualExitRate ?? .06) < 0 || (config.annualExitRate ?? .06) > 1) throw new RangeError('その他の退職年率は0〜1で指定してください。')
+  for (const [label, value, max] of [['転職検討率', config.mobilityRate ?? .15, 1], ['転職に必要な見込み差', config.mobilityThreshold ?? 0, 100], ['仕事の運', config.workLuck ?? 0, 50], ['現職評価の誤差', config.performanceNoise ?? 0, 50], ['上位職適性の誤差', config.aptitudeNoise ?? 0, 50]] as const) {
     if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
   }
   if (config.mobilityBasis !== undefined && !['rank', 'score'].includes(config.mobilityBasis)) throw new RangeError('転職の判断基準が不正です。')

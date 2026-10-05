@@ -1,13 +1,13 @@
-import type { MonthlyReport, SimulationState } from '../domain/simulation'
-export interface Exposure { personMonths: number; highPersonMonths: number; voluntary: number; highDepartures: number; incoming: number }
-export const emptyExposure = (): Exposure => ({ personMonths: 0, highPersonMonths: 0, voluntary: 0, highDepartures: 0, incoming: 0 })
-export function addExposure(total: Exposure, report: MonthlyReport): Exposure {
-  return { personMonths: total.personMonths + report.headcountStart, highPersonMonths: total.highPersonMonths + report.highAbilityPersonMonths, voluntary: total.voluntary + report.voluntaryDepartures, highDepartures: total.highDepartures + report.highAbilityDepartures, incoming: total.incoming + report.incomingTransfers }
+import type { TurnReport, SimulationState } from '../domain/simulation'
+export interface Exposure { personTurns: number; highPersonTurns: number; voluntary: number; highDepartures: number; incoming: number }
+export const emptyExposure = (): Exposure => ({ personTurns: 0, highPersonTurns: 0, voluntary: 0, highDepartures: 0, incoming: 0 })
+export function addExposure(total: Exposure, report: TurnReport): Exposure {
+  return { personTurns: total.personTurns + report.headcountStart, highPersonTurns: total.highPersonTurns + report.highAbilityPersonTurns, voluntary: total.voluntary + report.voluntaryDepartures, highDepartures: total.highDepartures + report.highAbilityDepartures, incoming: total.incoming + report.incomingTransfers }
 }
 export function summarize(state: SimulationState, exposure = state.reports.reduce(addExposure, emptyExposure())) {
   const rate = (n: number, d: number) => d ? n / d * 100 : null
   const people = state.organization.employees
-  return { month: state.month, output: state.totals.grossOutput, fit: people.length ? people.reduce((s, p) => s + p.abilities[p.role], 0) / people.length : null, outputPerPersonMonth: exposure.personMonths ? state.totals.grossOutput / exposure.personMonths : null, voluntaryRate: rate(exposure.voluntary, exposure.personMonths), highRate: rate(exposure.highDepartures, exposure.highPersonMonths), ...exposure }
+  return { turn: state.turn, output: state.totals.grossOutput, fit: people.length ? people.reduce((s, p) => s + p.abilities[p.role], 0) / people.length : null, outputPerPersonTurn: exposure.personTurns ? state.totals.grossOutput / exposure.personTurns : null, voluntaryRate: rate(exposure.voluntary, exposure.personTurns), highRate: rate(exposure.highDepartures, exposure.highPersonTurns), ...exposure }
 }
 export type Summary = ReturnType<typeof summarize>
 export type Objective = 'output' | 'fit' | 'highRate'

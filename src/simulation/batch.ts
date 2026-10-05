@@ -1,7 +1,7 @@
 import type { OrganizationConfig } from '../domain/organization'
 import type { Policy } from '../domain/policy'
 import { createOrganization } from './initialize'
-import { advanceMonth, createSimulation } from './month'
+import { advanceTurn, createSimulation } from './turn'
 import { addExposure, emptyExposure, summarize, type Summary } from './metrics'
 import { keyedUniform } from './random'
 export interface Experiment { config: OrganizationConfig; policyA: Policy; policyB: Policy }
@@ -15,10 +15,10 @@ export function runPair(experiment: Experiment, index: number): PairResult {
   const run = (policy: Policy) => {
     let state = createSimulation(createOrganization(config), policy)
     let exposure = emptyExposure()
-    for (let month = 0; month < (config.duration ?? 120); month++) {
-      state = advanceMonth(state)
+    for (let turn = 0; turn < (config.duration ?? 40); turn++) {
+      state = advanceTurn(state)
       exposure = addExposure(exposure, state.reports.at(-1)!)
-      // All policy history windows are at most 12 months. Keep only what the next month needs.
+      // All policy history windows are at most 12 turns. Keep only what the next turn needs.
       state = { ...state, reports: state.reports.slice(-12), departures: [] }
     }
     return summarize(state, exposure)
@@ -38,7 +38,7 @@ export function replayPair(experiment: Experiment, row: PairResult) {
   const initial = createOrganization({ ...experiment.config, seed: row.seed })
   let a = createSimulation(initial, experiment.policyA)
   let b = createSimulation(initial, experiment.policyB)
-  for (let month = 0; month < (experiment.config.duration ?? 120); month++) { a = advanceMonth(a); b = advanceMonth(b) }
+  for (let turn = 0; turn < (experiment.config.duration ?? 40); turn++) { a = advanceTurn(a); b = advanceTurn(b) }
   if (JSON.stringify(summarize(a)) !== JSON.stringify(row.a) || JSON.stringify(summarize(b)) !== JSON.stringify(row.b)) throw new Error('再実行結果が元の組と一致しません。モデルと条件を確認してください。')
   return { a, b }
 }

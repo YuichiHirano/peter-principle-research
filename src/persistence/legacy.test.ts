@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createSimulation } from '../simulation/month'
+import { createSimulation } from '../simulation/turn'
 import { snapshotFile, importFile } from './files'
 import { conditions, validateConditions } from './share'
 it('rejects older models rather than reinterpreting salary and growth experiments', () => {

@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { createSimulation, resolveMonth } from './month'
+import { createSimulation, resolveTurn } from './turn'
 it('lottery is reproducible and selects only eligible surviving candidates', () => {
   const state = createSimulation(undefined, { promotion: 'random' })
   const departures = [{ kind: 'natural-departure' as const, employeeId: 'E003' }]
-  const next = resolveMonth(state, departures)
-  expect(resolveMonth(state, departures)).toEqual(next)
+  const next = resolveTurn(state, departures)
+  expect(resolveTurn(state, departures)).toEqual(next)
   const event = next.reports[0]!.events.find((item) => item.kind === 'promotion')!
   expect(event.kind).toBe('promotion')
   if (event.kind === 'promotion') {
@@ -17,8 +17,8 @@ it('aptitude assessments change selection, preserve output, without changing cur
   const original = createSimulation().organization
   const organization = { ...original, employees: original.employees.map((employee) => employee.role !== 'contributor' ? employee : { ...employee, abilities: { contributor: employee.id === 'E012' ? 100 : 10, manager: employee.id === 'E013' ? 100 : 0, executive: 0 } }) }
   const departures = [{ kind: 'natural-departure' as const, employeeId: 'E003' }]
-  const performance = resolveMonth(createSimulation(organization), departures)
-  const aptitude = resolveMonth(createSimulation(organization, { promotion: 'aptitude' }), departures)
+  const performance = resolveTurn(createSimulation(organization), departures)
+  const aptitude = resolveTurn(createSimulation(organization, { promotion: 'aptitude' }), departures)
   const event = (state: typeof performance) => state.reports[0]!.events.find((item) => item.kind === 'promotion')!
   expect(event(performance)).toMatchObject({ employee: { id: 'E012' } })
   expect(event(aptitude)).toMatchObject({ employee: { id: 'E013' } })
@@ -33,8 +33,8 @@ it('aptitude assessments change selection, preserve output, without changing cur
 it('mixed endpoints equal single policies and zero weights are rejected ', () => {
   const departures = [{ kind: 'natural-departure' as const, employeeId: 'E003' }]
   for (const rule of ['performance', 'aptitude'] as const) {
-    const standalone = resolveMonth(createSimulation(undefined, { promotion: rule }), departures)
-    const mixed = resolveMonth(createSimulation(undefined, { promotion: 'mixed', performanceWeight: rule === 'performance' ? 100 : 0, aptitudeWeight: rule === 'aptitude' ? 100 : 0 }), departures)
+    const standalone = resolveTurn(createSimulation(undefined, { promotion: rule }), departures)
+    const mixed = resolveTurn(createSimulation(undefined, { promotion: 'mixed', performanceWeight: rule === 'performance' ? 100 : 0, aptitudeWeight: rule === 'aptitude' ? 100 : 0 }), departures)
     expect(mixed.organization).toEqual(standalone.organization)
     expect(mixed.totals).toEqual(standalone.totals)
   }

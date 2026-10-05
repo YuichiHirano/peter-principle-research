@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { createOrganization } from './initialize'
-import { measurePerformance } from './month'
+import { measurePerformance } from './turn'
 it('measurement error changes observations without changing real output ', () => {
   const org = createOrganization()
   const clean = measurePerformance(org, 4)
@@ -9,7 +9,7 @@ it('measurement error changes observations without changing real output ', () =>
   expect(noisy.observations.map((item) => item.score)).not.toEqual(clean.observations.map((item) => item.score))
   for (const item of clean.observations) expect(item.score).toBeCloseTo(item.rawScore!)
 })
-it('work luck affects real outputs, is reproducible, and uses different monthly draws', () => {
+it('work luck affects real outputs, is reproducible, and uses different quarterly draws', () => {
   const org = createOrganization({ seed: 'peter-001', correlation: .5, workLuck: 40 })
   expect(measurePerformance(org, 1)).toEqual(measurePerformance(org, 1))
   expect(measurePerformance(org, 1).grossOutput).not.toBe(measurePerformance(org, 2).grossOutput)

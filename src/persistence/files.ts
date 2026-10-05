@@ -2,12 +2,12 @@ import { MODEL_VERSION } from '../domain/organization'
 import type { SimulationState } from '../domain/simulation'
 import type { BranchPoint } from '../simulation/branch'
 import { createOrganization } from '../simulation/initialize'
-import { createSimulation } from '../simulation/month'
+import { createSimulation } from '../simulation/turn'
 import { captureSession, checkVersion, restoreSession, SCHEMA_VERSION } from './session'
 import { validateConditions } from './share'
 import { keys, object } from './validation'
 export const MAX_FILE_BYTES = 8 * 1024 * 1024
-export function checkpoint(state: SimulationState): unknown { return { companyId: state.companyId, rivals: state.rivals?.map((r) => ({ id: r.id, simulation: checkpoint(r.simulation) })) ?? [], month: state.month, organization: state.organization, policy: state.policy, pendingHires: state.pendingHires, totals: state.totals } }
+export function checkpoint(state: SimulationState): unknown { return { companyId: state.companyId, rivals: state.rivals?.map((r) => ({ id: r.id, simulation: checkpoint(r.simulation) })) ?? [], turn: state.turn, organization: state.organization, policy: state.policy, pendingHires: state.pendingHires, totals: state.totals } }
 export function snapshotFile(name: string, a: SimulationState, b: SimulationState, branch?: BranchPoint) { return { kind: 'snapshot', schemaVersion: SCHEMA_VERSION, modelVersion: MODEL_VERSION, session: captureSession(name, a, b, branch), checkpoint: { a: checkpoint(a), b: checkpoint(b) } } }
 // Validate every snapshot field against regenerated state; untrusted employee/seat references never enter the engine.
 export function equivalent(actual: unknown, expected: unknown): boolean {
