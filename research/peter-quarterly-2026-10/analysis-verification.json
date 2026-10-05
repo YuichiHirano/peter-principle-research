@@ -1,0 +1,17 @@
+{
+  "rows": 69120,
+  "trajectories": 4608,
+  "reusedMonthlyTrajectories": 1728,
+  "holmFamily": 132,
+  "maxCapacityResidual": 2.546585164964199e-11,
+  "maxTransferResidual": 4.3655745685100555e-11,
+  "sourceHashesVerified": true,
+  "baselineHashesVerified": true,
+  "rho1Equal": true,
+  "analysisSha256": "4af11469bf89ff5ec65604affd14df5d7cf9227e8ed2e5f8a2f7082d6baecdc7",
+  "derivedHashes": {
+    "own-runs.csv.gz": "a20f8257ac5d366f837d47b5f088c734c2e927a9ccae0927e9bbc0a2dc76aa9b",
+    "cell-means.csv": "ed8127d1b67f11e69a70cd627deafb71c54a1e93ac64cfc68cc5c2bb09bb0411",
+    "effects.csv": "454c2e9d6fd5c45916cae79afb14fab369a112371a1d285e17fe9ae712e74563"
+  }
+}

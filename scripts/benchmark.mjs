@@ -6,7 +6,7 @@ const name = (await readdir(new URL('../dist/assets/', import.meta.url))).find(n
 if (!name) throw new Error('Run npm run build first')
 const bundle = new URL('../dist/assets/' + name, import.meta.url).href
 const source = `const {parentPort}=require('node:worker_threads');globalThis.postMessage=m=>parentPort.postMessage(m);import(${JSON.stringify(bundle)}).then(()=>parentPort.on('message',data=>globalThis.onmessage({data})));`
-const request = { id: 1, count: 100, experiment: { config: { seed: 'benchmark-v1', correlation: .5, duration: 120 }, policyA: { promotion: 'performance' }, policyB: { promotion: 'random' } } }
+const request = { id: 1, count: 100, experiment: { config: { seed: 'benchmark-v3', correlation: .5, duration: 40 }, policyA: { promotion: 'performance' }, policyB: { promotion: 'random' } } }
 let peakRss = process.memoryUsage().rss
 const timer = setInterval(() => { peakRss = Math.max(peakRss, process.memoryUsage().rss) }, 20)
 const task = new Worker(source, { eval: true })
@@ -18,4 +18,4 @@ await task.terminate(); clearInterval(timer)
 const cancelTask = new Worker(source, { eval: true }); cancelTask.postMessage(request)
 await new Promise(r=>setTimeout(r,100))
 const cancelStart = performance.now(); await cancelTask.terminate()
-console.log(JSON.stringify({date:new Date().toISOString(),cpu:cpus()[0].model,platform:platform()+' '+release(),memoryGiB:totalmem()/2**30,node:process.version,pairs:rows,months:120,elapsedMs,processPeakRssMiB:peakRss/2**20,cancelMs:performance.now()-cancelStart},null,2))
+console.log(JSON.stringify({date:new Date().toISOString(),cpu:cpus()[0].model,platform:platform()+' '+release(),memoryGiB:totalmem()/2**30,node:process.version,pairs:rows,turns:40,years:10,elapsedMs,processPeakRssMiB:peakRss/2**20,cancelMs:performance.now()-cancelStart},null,2))

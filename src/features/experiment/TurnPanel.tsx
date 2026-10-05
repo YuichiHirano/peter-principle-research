@@ -18,7 +18,7 @@ export function TurnPanel({ state, playback, onAdvance, onReset, compact = false
       <div className="simulation-mode"><strong>{PROMOTION_LABELS[state.policy.promotion]}で昇進</strong><span>1ターン＝3か月 · 新卒採用は{state.organization.config.hiringCycle === 'annual' ? '毎年Q1' : '毎四半期'}</span></div>
       <div className="playback-actions"><label className="speed-control">速度<select aria-label="再生速度" value={playback.speed} onChange={(event) => playback.dispatch({ type: 'speed', speed: Number(event.target.value) })}>{PLAYBACK_SPEEDS.map((speed) => <option key={speed} value={speed}>{speed}倍</option>)}</select></label>
       <button className="advance-button" disabled={state.turn >= playback.limit} onClick={() => playback.dispatch({ type: playback.running ? 'pause' : 'play' })}>{playback.running ? <Pause size={16} /> : <Play size={16} />}{playback.running ? '一時停止' : '再生'}</button>
-      <button className="secondary-button" disabled={playback.running || state.turn >= playback.limit} onClick={onAdvance}>1ターン進める<ArrowRight size={15} /></button>
+      <button className="secondary-button" disabled={playback.running || state.turn >= playback.limit} onClick={onAdvance}>1四半期進める<ArrowRight size={15} /></button>
       <button className="icon-button" aria-label="同じ会社でやり直す" title="同じ会社でやり直す（0ターンに戻ります）" onClick={onReset}><RotateCcw size={17} /></button></div>
     </section>
     {!compact && <section className="quarterly-panel" aria-label="四半期の成果と転職">
@@ -55,7 +55,7 @@ export function TurnEvents({ report, organization, onSelect }: { report: TurnRep
   return <section className="events-panel" aria-label="選択したターンの出来事">
     <div className="events-heading"><h2>選択したターンの出来事</h2><span>{report ? `${report.turn}ターン目・期末の人事異動` : '時間を進めて観察'}</span></div>
     <div className="event-counts">{types.map(({ kind, label, Icon }) => <span key={kind} className={`event-count event-${kind}`}><Icon size={13} />{label}<strong>{report?.events.filter((event) => event.kind === kind).length ?? 0}</strong></span>)}</div>
-    {!report || !report.events.length ? <p className="empty-events">{report ? '今期は人事異動も欠員もありませんでした。' : '「1ターン進める」で、退職・昇進・入社の記録がここに表示されます。'}</p>
+    {!report || !report.events.length ? <p className="empty-events">{report ? '今期は人事異動も欠員もありませんでした。' : '「1四半期進める」で、退職・昇進・入社の記録がここに表示されます。'}</p>
       : <ol className="event-list" tabIndex={0} aria-label="選択したターンのイベント一覧">{report.events.map((event) => {
         const { title, detail } = eventText(event, organization)
         const Icon = types.find((item) => item.kind === event.kind)!.Icon

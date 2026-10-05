@@ -1,0 +1,11 @@
+{
+  "pages": 10,
+  "displayEquations": 15,
+  "primaryTestsRecomputed": 132,
+  "sourceAndBaselineHashesVerified": true,
+  "hazardConversionVerified": true,
+  "pdfSha256": "704c8b311a48cc9723345a6f20eefd0ad9ec07a59b6dce975aea7b84386c76cc",
+  "reportSourceSha256": "6e737c5f2c095c2e6dc7d836d6c118e5dd4da736ffad03b759eead9586518c4b",
+  "figuresSourceSha256": "e7ed0befee7458cc97375ea7e7c20c1d599b2fab035d7202745d891b1059f8a4",
+  "visualReview": "All 10 rendered pages reviewed; formula pages also inspected at full resolution."
+}

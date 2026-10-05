@@ -1,0 +1,77 @@
+[
+  {
+    "number": 1,
+    "latex": "A_i(t)=\\dfrac{t-b_i}{4},\\qquad b_{\\mathrm{new}}=t_{\\mathrm{entry}}-4\\times22",
+    "description": "年齢と入社時の出生ターン"
+  },
+  {
+    "number": 2,
+    "latex": "q_{\\mathrm{exit}}=1-(1-0.06)^{1/4},\\qquad q_{\\mathrm{move}}=1-(1-m)^3",
+    "description": "年間退出率と月次検討率の四半期換算"
+  },
+  {
+    "number": 3,
+    "latex": "Z_c=\\varepsilon_0,\\quad Z_m=\\rho Z_c+\\sqrt{1-\\rho^2}\\varepsilon_1",
+    "description": "実務・管理能力の生成"
+  },
+  {
+    "number": 4,
+    "latex": "Z_e=\\rho Z_m+\\sqrt{1-\\rho^2}\\varepsilon_2,\\qquad a_r=\\dfrac{100}{1+\\exp(-Z_r)}",
+    "description": "経営能力と表示尺度"
+  },
+  {
+    "number": 5,
+    "latex": "S_{ij}=w_j\\widehat a_{i,r}+(1-w_j)\\widehat a_{i,r^+}",
+    "description": "会社別の昇進評価点"
+  },
+  {
+    "number": 6,
+    "latex": "Y_{jt}=3\\sum_k\\sum_{i\\in k}a_{i,c}(0.8+0.004a_{k,m})(0.9+0.002a_{j,e})",
+    "description": "四半期の会社成果"
+  },
+  {
+    "number": 7,
+    "latex": "V_{jt}=\\sum_{i\\in j}a_{i,r_i(t)},\\qquad \\overline{V}_j=\\dfrac{1}{40}\\sum_{t=1}^{40}V_{jt}",
+    "description": "期末の現職能力合計と10年平均"
+  },
+  {
+    "number": 8,
+    "latex": "Q_{ij}=100\\dfrac{L_{ij}+(E_{ij}+1)/2}{N_{ij}+1}",
+    "description": "昇進点の順位百分位"
+  },
+  {
+    "number": 9,
+    "latex": "j_i^*\\in\\arg\\max_j Q_{ij},\\qquad Q_{ij_i^*}-Q_{i,\\mathrm{current}}>5",
+    "description": "希望先と移動に必要な改善"
+  },
+  {
+    "number": 10,
+    "latex": "\\Delta V_j=-L_j-R_j+P_j+H_j+I_j-O_j",
+    "description": "期末能力合計の収支"
+  },
+  {
+    "number": 11,
+    "latex": "d_s=Y_s^{(B)}-Y_s^{(A)},\\qquad \\widehat\\Delta=\\dfrac{1}{n}\\sum_{s=1}^{n}d_s",
+    "description": "シードで対応させた平均差"
+  },
+  {
+    "number": 12,
+    "latex": "\\mathrm{MCSE}=\\dfrac{s_d}{\\sqrt{n}},\\quad s_d^2=\\dfrac{1}{n-1}\\sum_{s=1}^{n}(d_s-\\widehat\\Delta)^2",
+    "description": "Monte Carlo標準誤差"
+  },
+  {
+    "number": 13,
+    "latex": "\\widehat\\Delta\\ \\pm\\ t_{63,0.975}\\,\\mathrm{MCSE}",
+    "description": "平均差の点ごと95%区間"
+  },
+  {
+    "number": 14,
+    "latex": "D_s=(Y_s^{B,\\mathrm{on}}-Y_s^{A,\\mathrm{on}})-(Y_s^{B,\\mathrm{off}}-Y_s^{A,\\mathrm{off}})",
+    "description": "定年導入による制度差の差"
+  },
+  {
+    "number": 15,
+    "latex": "p^{\\mathrm{Holm}}_{(k)}=\\min\\left\\{1,\\max_{i\\leq k}[(K-i+1)p_{(i)}]\\right\\}",
+    "description": "小さい順に並べたp値のHolm補正"
+  }
+]

@@ -1,0 +1,706 @@
+{
+  "studyId": "peter-quarterly-2026-10",
+  "studyModel": "quarterly-1.0",
+  "sharedEngine": "Peter Lab 3.0.0",
+  "createdAt": "2026-10-05T15:45:39.462Z",
+  "sourceCommit": "ba13e144a67ee39b73cbb72d5b68495ae3d5eb83",
+  "sourceHashes": {
+    "scripts/research/quarterly/engine.ts": "693952d3880869aa12f424fc84f7bdfa4ea4ff139c2179c656b3ddf5ff1a0bb4",
+    "scripts/research/quarterly/run.ts": "57abeac370dbfec41b791274e84a07136b11188aa6bf466fc6cb9666d7e2dd15",
+    "scripts/research/register.mjs": "9ff3c28db47954274ea0402a1e123a820591593bc460e984778c68e43d41d646",
+    "src/domain/organization.ts": "29aebfcd35c09908198a7eb19cefae6164b17ebfe0fe9eaaf568a61431b5200b",
+    "src/domain/policy.ts": "c0b0400f01ed82f3ec205b4693734cec31a2ee92234e0ac926fcb65672d0ff38",
+    "src/domain/simulation.ts": "d05c915d6fcf39aab4b006a57a841095db9b0d5a3cd94c47cb5d5985e0573b4d",
+    "src/simulation/assessment.ts": "502a560b37493d67fc6089704bcc6255f2c0f32b4d82aea5d537351d77d63631",
+    "src/simulation/batch.ts": "06aa3e9b1351061f7df706ebbc0f9e522bb1700b6c7c0f92d811c9ba4af27422",
+    "src/simulation/batch.worker.ts": "7bf5538f29bd93afe4a36a3bd6386481058621fc9d90c4257fa302bb09a5f867",
+    "src/simulation/branch.ts": "06e59c5e3f45b796f40015d7b2a4e80561f3bd7f49aef20fa23bbdeedce59ab4",
+    "src/simulation/constants.ts": "ec7d5c06cbc0279682a4b9446b22f9264ebc1e4ef4e3832bb1ac566c189fff79",
+    "src/simulation/evaluation.ts": "3a62063aa63e5fbbfbc9ebd363d7f8e43798e80d2b9953714d1473dd6ddc484f",
+    "src/simulation/industry.ts": "7b43f55ee8122aebeb8a3480159055d4a37384a51b918f6e9939d760ff44b0df",
+    "src/simulation/initialize.ts": "e320dcccc789071b919aef4af8f8d728ace2aa68dfa022f5b2884d0fb8906c0a",
+    "src/simulation/market.ts": "81528eb2711ae93e3d1f6499cb9c9d09dadacc4160b950070fd466c33eca8cc6",
+    "src/simulation/metrics.ts": "9404c4ac4947db72c3b903d663bb0b7ba324089dcb19e21d3c926ea11a3ce5aa",
+    "src/simulation/random.ts": "92f47ab293255f4dc8b0e542ecfa7babd5cc9b89d6cbd2c5750e4de6ad990e46",
+    "src/simulation/statistics.ts": "1e1f97b9bba63d804943d09ca6949187459b098b8b74e1674fb96a4fa3f6b2d6",
+    "src/simulation/strategies.ts": "e022ddcabb61cf60bcd0b40bcb0c75e80274c41e7fa0ce2bd8125297c3378301",
+    "src/simulation/turn.ts": "b0d671c6a5259265a1a80d0468687172d93a3007695b79d6590419dd4ad4c131"
+  },
+  "designHash": "f53689b1d4db736879ae1d3be9088f8bd3549e3c2a449c467598d18a779fded4",
+  "conditions": [
+    {
+      "id": "quarter-no-retirement-r0-m0-w0",
+      "environment": "quarter-no-retirement-r0-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0-w0.5",
+      "environment": "quarter-no-retirement-r0-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0-w1",
+      "environment": "quarter-no-retirement-r0-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.05-w0",
+      "environment": "quarter-no-retirement-r0-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.05-w0.5",
+      "environment": "quarter-no-retirement-r0-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.05-w1",
+      "environment": "quarter-no-retirement-r0-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.2-w0",
+      "environment": "quarter-no-retirement-r0-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.2-w0.5",
+      "environment": "quarter-no-retirement-r0-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0-m0.2-w1",
+      "environment": "quarter-no-retirement-r0-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0-w0",
+      "environment": "quarter-no-retirement-r0.5-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0-w0.5",
+      "environment": "quarter-no-retirement-r0.5-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0-w1",
+      "environment": "quarter-no-retirement-r0.5-m0",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.05-w0",
+      "environment": "quarter-no-retirement-r0.5-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.05-w0.5",
+      "environment": "quarter-no-retirement-r0.5-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.05-w1",
+      "environment": "quarter-no-retirement-r0.5-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.2-w0",
+      "environment": "quarter-no-retirement-r0.5-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.2-w0.5",
+      "environment": "quarter-no-retirement-r0.5-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r0.5-m0.2-w1",
+      "environment": "quarter-no-retirement-r0.5-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0-w0",
+      "environment": "quarter-no-retirement-r1-m0",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0-w0.5",
+      "environment": "quarter-no-retirement-r1-m0",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0-w1",
+      "environment": "quarter-no-retirement-r1-m0",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.05-w0",
+      "environment": "quarter-no-retirement-r1-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.05-w0.5",
+      "environment": "quarter-no-retirement-r1-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.05-w1",
+      "environment": "quarter-no-retirement-r1-m0.05",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.2-w0",
+      "environment": "quarter-no-retirement-r1-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.2-w0.5",
+      "environment": "quarter-no-retirement-r1-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-no-retirement-r1-m0.2-w1",
+      "environment": "quarter-no-retirement-r1-m0.2",
+      "family": "quarter-no-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0-m0-w0",
+      "environment": "quarter-retirement-r0-m0",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0-m0-w0.5",
+      "environment": "quarter-retirement-r0-m0",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0-m0-w1",
+      "environment": "quarter-retirement-r0-m0",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0-m0.05-w0",
+      "environment": "quarter-retirement-r0-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0-m0.05-w0.5",
+      "environment": "quarter-retirement-r0-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0-m0.05-w1",
+      "environment": "quarter-retirement-r0-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0-m0.2-w0",
+      "environment": "quarter-retirement-r0-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0-m0.2-w0.5",
+      "environment": "quarter-retirement-r0-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0-m0.2-w1",
+      "environment": "quarter-retirement-r0-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0-w0",
+      "environment": "quarter-retirement-r0.5-m0",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0-w0.5",
+      "environment": "quarter-retirement-r0.5-m0",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0-w1",
+      "environment": "quarter-retirement-r0.5-m0",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.05-w0",
+      "environment": "quarter-retirement-r0.5-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.05-w0.5",
+      "environment": "quarter-retirement-r0.5-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.05-w1",
+      "environment": "quarter-retirement-r0.5-m0.05",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.2-w0",
+      "environment": "quarter-retirement-r0.5-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.2-w0.5",
+      "environment": "quarter-retirement-r0.5-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r0.5-m0.2-w1",
+      "environment": "quarter-retirement-r0.5-m0.2",
+      "family": "quarter-retirement",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r1-m0-w0",
+      "environment": "quarter-retirement-r1-m0",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r1-m0-w0.5",
+      "environment": "quarter-retirement-r1-m0",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r1-m0-w1",
+      "environment": "quarter-retirement-r1-m0",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r1-m0.05-w0",
+      "environment": "quarter-retirement-r1-m0.05",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r1-m0.05-w0.5",
+      "environment": "quarter-retirement-r1-m0.05",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r1-m0.05-w1",
+      "environment": "quarter-retirement-r1-m0.05",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "quarter-retirement-r1-m0.2-w0",
+      "environment": "quarter-retirement-r1-m0.2",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "quarter-retirement-r1-m0.2-w0.5",
+      "environment": "quarter-retirement-r1-m0.2",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "quarter-retirement-r1-m0.2-w1",
+      "environment": "quarter-retirement-r1-m0.2",
+      "family": "quarter-retirement",
+      "rho": 1,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0-m0-w0",
+      "environment": "annual-hires-r0-m0",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0-m0-w0.5",
+      "environment": "annual-hires-r0-m0",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0-m0-w1",
+      "environment": "annual-hires-r0-m0",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0-m0.05-w0",
+      "environment": "annual-hires-r0-m0.05",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0-m0.05-w0.5",
+      "environment": "annual-hires-r0-m0.05",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0-m0.05-w1",
+      "environment": "annual-hires-r0-m0.05",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0-m0.2-w0",
+      "environment": "annual-hires-r0-m0.2",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0-m0.2-w0.5",
+      "environment": "annual-hires-r0-m0.2",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0-m0.2-w1",
+      "environment": "annual-hires-r0-m0.2",
+      "family": "annual-hires",
+      "rho": 0,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0.5-m0-w0",
+      "environment": "annual-hires-r0.5-m0",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0.5-m0-w0.5",
+      "environment": "annual-hires-r0.5-m0",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0.5-m0-w1",
+      "environment": "annual-hires-r0.5-m0",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0,
+      "mobility": 0,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0.5-m0.05-w0",
+      "environment": "annual-hires-r0.5-m0.05",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0.5-m0.05-w0.5",
+      "environment": "annual-hires-r0.5-m0.05",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0.5-m0.05-w1",
+      "environment": "annual-hires-r0.5-m0.05",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.05,
+      "mobility": 0.1426250000000001,
+      "weight": 1
+    },
+    {
+      "id": "annual-hires-r0.5-m0.2-w0",
+      "environment": "annual-hires-r0.5-m0.2",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0
+    },
+    {
+      "id": "annual-hires-r0.5-m0.2-w0.5",
+      "environment": "annual-hires-r0.5-m0.2",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 0.5
+    },
+    {
+      "id": "annual-hires-r0.5-m0.2-w1",
+      "environment": "annual-hires-r0.5-m0.2",
+      "family": "annual-hires",
+      "rho": 0.5,
+      "monthlyMobility": 0.2,
+      "mobility": 0.4879999999999999,
+      "weight": 1
+    }
+  ],
+  "n": 64,
+  "turns": 80,
+  "checkpoints": [
+    12,
+    40,
+    80
+  ],
+  "plannedTrajectories": 4608,
+  "primaryTurn": 40,
+  "primaryMetrics": [
+    "output",
+    "meanCapacity"
+  ],
+  "primaryContrasts": "48 quarterly policy contrasts + 9 retirement interactions + 9 time-step interactions, each for 2 metrics; 132-test Holm family. Other times and the reused monthly policy contrasts are descriptive.",
+  "protocolSha256": "27a3923ea0148d441b386e316ac306972e255701a33398f22297a07fec46aa46",
+  "baselineHashes": {
+    "research/peter-retention-2026-10/own-runs.csv.gz": "ba53f898ef2db9fdb14f65a3f28847b9b7b725efc84efbe5f9c8588a382e188a",
+    "research/peter-retention-2026-10/trajectories.jsonl.gz": "12ecc8f208472792219d9f2860e80207deaa8d2949d671292078f38818a60f26",
+    "research/peter-retention-2026-10/manifest.json": "f801e82d500ee90f3f906bffed8ffe198467d975892bffa67e45fc09a4b9bbe3"
+  },
+  "analysis": {
+    "fixedN": true,
+    "pairedSeeds": true,
+    "interval": "pointwise Student t 95%",
+    "independentUnit": "market seed, not company or quarter"
+  }
+}

@@ -9,9 +9,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
-    "research:plan": "node --import ./scripts/research/register.mjs scripts/research/run.ts --plan",
-    "research:verify": "node --import ./scripts/research/register.mjs scripts/research/verify.ts",
-    "research:run": "node --import ./scripts/research/register.mjs scripts/research/run.ts"
+    "research:plan": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts --plan",
+    "research:verify": "node --import ./scripts/research/register.mjs --test scripts/research/quarterly/verify.test.ts",
+    "research:run": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts"
   },
   "engines": {
     "node": ">=22.12.0"
