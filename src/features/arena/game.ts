@@ -1,10 +1,7 @@
-import { ageAt, DEFAULT_CONFIG, type Employee, type Role } from '../../domain/organization'
-import type { SimulationState, TransferDecision } from '../../domain/simulation'
-import { createOrganization } from '../../simulation/initialize'
-import { careerScore, finishMarketTurn, prospectEvaluator } from '../../simulation/market'
-import { keyedUniform } from '../../simulation/random'
+import { type Employee } from '../../domain/organization'
 import { RIVAL_STRATEGIES } from '../../simulation/strategies'
-import { createSimulation, generateExternalDepartures, resolveTurn } from '../../simulation/turn'
+import { DIVISIONS, HEADS, SIZE, score, resolveCompany, transfer, draw, type Market, type Worker } from './enterprise'
+export { startMarket } from './enterprise'
 
 export const FIRMS = [{ id:'own', name:'PETER', rule:'現職75%' },
   ...RIVAL_STRATEGIES.map((s,i) => ({ id:s.id, name:s.name, rule:['現職100%','適性100%','折半','抽選'][i]! }))]
@@ -14,17 +11,12 @@ export interface Setup {
   seed:number
   mobility:number
   rho:number
+  aptitudeNoise:number
   cost:number
   preference:'individual'|'promotion'|'evaluation'
   search:'ranked'|'first'
 }
-export const DEFAULT_SETUP:Setup = { seed:3, mobility:.25, rho:.5, cost:4, preference:'individual', search:'ranked' }
-
-export function startMarket(setup:Setup) {
-  const config = { ...DEFAULT_CONFIG, seed:`channels-${setup.seed}`, correlation:setup.rho, mobilityRate:setup.mobility,
-    mobilityThreshold:setup.cost, transferHiring:'current' as const }
-  return createSimulation(createOrganization(config),{promotion:'mixed',performanceWeight:75,aptitudeWeight:25})
-}
+export const DEFAULT_SETUP:Setup = { seed:3, mobility:.25, rho:.5, aptitudeNoise:0, cost:4, preference:'individual', search:'ranked' }
 
 export interface Option {
   firm:number
@@ -58,7 +50,6 @@ export interface Match {
   attempts:Record<string,Attempt[]>
 }
 
-const superior:Partial<Record<Role,Role>> = { contributor:'manager',manager:'executive' }
 const EPS = 1e-9
 
 // Distribution of openings among today's supervisors. Each can leave at most once.
@@ -71,54 +62,82 @@ export function openings(exitProbabilities:number[]) {
   return dist
 }
 
-export function searches(companies:SimulationState[],setup:Setup, only?:Set<string>): Search[] {
-  const estimate = prospectEvaluator(companies)
-  const {turn,organization:{config}} = companies[0]!
-  const retirement = config.retirementAge ?? 65
-  const ties = companies.map(c => {
-    const ids = new Map<string,string[]>()
-    for (const e of c.organization.employees) {
-      const key = e.role+'/'+careerScore(e,c)
-      const tied = ids.get(key) ?? []
-      tied.push(e.id)
-      ids.set(key,tied)
-    }
-    return ids
-  })
-  const distributions = new Map<string,number[]>()
-  function opportunities(firm:number,role:Role,horizon:number) {
-    const key = [firm,role,horizon].join('/')
-    if (!distributions.has(key)) {
-      const bosses = companies[firm]!.organization.employees.filter(e => e.role === superior[role])
-      const exit = 1-(1-(config.annualExitRate ?? .06))**(horizon/4)
-      distributions.set(key,openings(bosses.map(b => ageAt(b,turn+horizon) >= retirement ? 1 : exit)))
-    }
-    return distributions.get(key)!
+// The distribution depends on the number of certain retirements, not identities.
+const tails=new Map<number,{survival:number[];mean:number}>()
+function openingsFor(count:number,certain:number,h:number) {
+  const key=(count*101+certain)*13+h
+  let dist=tails.get(key)
+  if(!dist) {
+    const p=1-.94**(h/4)
+    const survival=openings(Array(count-certain).fill(p))
+    for(let i=survival.length-2;i>=0;i--) survival[i]!+=survival[i+1]!
+    dist={survival,mean:certain+p*(count-certain)}
+    tails.set(key,dist)
   }
-  return companies.flatMap((c,from) => {
-    const changed = new Set(c.reports.at(-1)!.events.flatMap(e => e.kind === 'promotion' || e.kind === 'hire' ? [e.employee.id] : []))
-    return c.organization.employees.filter(p => !only || only.has(p.id)).map((person):Search => {
-      const priority = setup.preference === 'individual' ? .3+.6*keyedUniform(config.seed,'career-priority',person.id)
-        : setup.preference === 'promotion' ? 1 : 0
-      const horizon = Math.min(12,Math.max(0,retirement*4+person.birthTurn-turn-1))
-      const status = !superior[person.role] ? 'top' : changed.has(person.id) ? 'new'
-        : keyedUniform(config.seed,'consider-transfer',turn,person.id) < setup.mobility ? 'search' : 'inactive'
-      const options = status === 'top' ? [] : estimate(person).map((p,firm) => {
-        const dest = companies[firm]!
-        const lottery = dest.policy.promotion === 'random'
-        // The promotion engine breaks ties by ID, including cloned initial cohorts.
-        const tiedAhead = lottery ? 0 : (ties[firm]!.get(person.role+'/'+p.score) ?? []).filter(id => id < person.id).length
-        const rank = p.rank+tiedAhead
-        const dist = opportunities(firm,person.role,horizon)
-        const chance = 100*sum(dist.map((prob,k) => prob*(lottery ? Math.min(1,k/p.candidateCount) : Number(k >= rank))))
-        const utility = priority*chance + (1-priority)*p.score - (firm === from ? 0 : setup.cost)
-        return {firm,rank:lottery ? 0 : rank,seats:p.vacancies,evaluation:p.score,chance,utility,gain:0}
-      })
-      for (const o of options) o.gain = o.utility-options[from]!.utility
-      options.sort((a,b) => b.utility-a.utility || Number(b.firm===from)-Number(a.firm===from) || a.firm-b.firm)
-      return { person, from, priority, cost:setup.cost, horizon, status, options }
-    })
-  })
+  return dist
+}
+
+function target(market:Market,firm:number,manager:boolean) {
+  const {seats,policy}=market.companies[firm]!
+  const start=manager?DIVISIONS:HEADS,end=manager?HEADS:SIZE
+  const order:{value:number,id:string}[]=[]
+  for(let i=start;i<end;i++) {
+    const person=seats[i]
+    if(person) order.push({value:score(person,policy),id:person.id})
+  }
+  if(policy!=='lottery') order.sort((a,b)=>b.value-a.value || (a.id<b.id?-1:1))
+  const certain=Array<number>(13).fill(0)
+  let count=0
+  for(let i=manager?0:DIVISIONS;i<start;i++) {
+    const e=seats[i]
+    if(!e) continue
+    count++
+    for(let h=Math.max(0,260+e.birthTurn-market.turn);h<=12;h++) certain[h]!++
+  }
+  return (person:Worker,h:number,from:number,priority:number,cost:number):Option=>{
+    const evaluation=score(person,policy)
+    const n=order.length+Number(from!==firm)
+    const retired=certain[h]!
+    const dist=openingsFor(count,retired,h)
+    let rank=0,chance=0
+    if(policy==='lottery') {
+      // In this hierarchy openings <= 100 and cohorts usually exceed that.
+      chance=100*dist.mean/n
+      if(n<count) {
+        chance=0
+        for(let k=1;k<=n;k++) chance+=100*(k<=retired?1:dist.survival[k-retired]??0)/n
+      }
+    } else {
+      let lo=0,hi=order.length
+      while(lo<hi) {
+        const mid=(lo+hi)>>>1,other=order[mid]!
+        if(other.value>evaluation || (other.value===evaluation && other.id<person.id)) lo=mid+1
+        else hi=mid
+      }
+      rank=lo+1
+      chance=rank<=retired?100:100*(dist.survival[rank-retired]??0)
+    }
+    const utility=priority*chance+(1-priority)*evaluation-(firm===from?0:cost)
+    return {firm,rank,seats:end-start-order.length,evaluation,chance,utility,gain:0}
+  }
+}
+
+export function searches(market:Market,setup:Setup,batch=false,only?:Set<string>):Search[] {
+  const people:Search[]=[]
+  const optionsByRole=[false,true].map(manager=>market.companies.map((_,i)=>target(market,i,manager)))
+  for(const [from,company] of market.companies.entries()) for(const person of company.seats) {
+    if(!person || (only && !only.has(person.id))) continue
+    const status=person.role==='executive'?'top':person.entered===market.turn?'new':
+      draw(person.key,market.turn,1)<setup.mobility?'search':'inactive'
+    if(batch && status!=='search') continue
+    const priority=setup.preference==='individual'?.3+.6*draw(person.key,0,5):setup.preference==='promotion'?1:0
+    const horizon=Math.max(0,Math.min(12,259+person.birthTurn-market.turn))
+    const options=status==='top'?[]:optionsByRole[Number(person.role==='manager')]!.map(fn=>fn(person,horizon,from,priority,setup.cost))
+    for(const o of options) o.gain=o.utility-options[from]!.utility
+    options.sort((a,b)=>b.utility-a.utility || Number(b.firm===from)-Number(a.firm===from) || a.firm-b.firm)
+    people.push({person,from,priority,cost:setup.cost,horizon,status,options})
+  }
+  return people
 }
 
 // All firms have the same hiring priority within a role. In each wave serial
@@ -185,31 +204,46 @@ export function compareLimits(people:Search[], mode:Setup['search'], match:Match
   })
 }
 
-export function stepMarket(start:SimulationState,setup:Setup) {
-  const {rivals,...own} = start
-  const companies = [own,...rivals!.map(r => r.simulation)].map(c => resolveTurn(c,generateExternalDepartures(c)))
-  const people = searches(companies,setup)
-  const byId = new Map(people.map(s => [s.person.id,s]))
-  const ranked = clearMarket(people,'ranked'), first = clearMarket(people,'first')
-  const match = setup.search === 'ranked' ? ranked : first
-  const flows = FIRMS.map(() => FIRMS.map(() => 0))
-  const assignments = match.moves.map(({id,from,to,gain}):TransferDecision => {
+function settle(start:Market,setup:Setup,record:boolean) {
+  const turn=start.turn+1
+  const companies=start.companies.map((c,i)=>resolveCompany(c,i,start.seed,turn,setup))
+  const state={...start,companies,turn}
+  const people=(!record && !setup.mobility)?[]:searches(state,setup,!record)
+  const byId=new Map(people.map(s=>[s.person.id,s]))
+  const match=clearMarket(people,setup.search)
+  const flows=FIRMS.map(()=>FIRMS.map(()=>0))
+  const empty=companies.map(c=>c.seats.flatMap((e,i)=>e?[]:[i]))
+  for(const {id,from,to} of match.moves) {
+    const person=byId.get(id)!.person as Worker
+    const dest=empty[to]!
+    const index=dest.findIndex(i=>person.role==='manager'?i>=DIVISIONS && i<HEADS:i>=HEADS)
+    if(index<0) throw Error('空席なし')
+    const seat=dest.splice(index,1)[0]!
+    transfer(companies[from]!,companies[to]!,person,seat,turn)
+    empty[from]!.push(person.seat)
     flows[from]![to]!++
-    const current = byId.get(id)!.options.find(o => o.firm===from)!.utility
-    return { employeeId:id,turn:start.turn+1,fromCompany:FIRMS[from]!.id,toCompany:FIRMS[to]!.id,
-      fromName:FIRMS[from]!.name,toName:FIRMS[to]!.name,currentOutlook:current,targetOutlook:current+gain,advantage:gain,accepted:true }
-  })
-  const state = finishMarketTurn(companies,rivals!,assignments)
+  }
+  return {state,companies,people,byId,match,flows}
+}
+
+export function stepFirms(start:Market,setup:Setup) {
+  return settle(start,setup,false).state
+}
+
+export function stepMarket(start:Market,setup:Setup,includeInactive=true) {
+  const {state,companies,people,byId,match,flows} = settle(start,setup,includeInactive)
+  const ranked = setup.search === 'ranked' ? match : clearMarket(people,'ranked')
+  const first = setup.search === 'first' ? match : clearMarket(people,'first')
   // Revalue the accepted job with the actual new coworkers, keeping the original
   // staying utility as benchmark. This is a forecast check, not another move.
   const updatedGain:Record<string,number> = {}
-  const updated = searches([state,...state.rivals!.map(r => r.simulation)],setup,new Set(match.moves.map(m => m.id)))
+  const updated = searches(state,setup,false,new Set(match.moves.map(m => m.id)))
   for (const s of updated) {
     const before = byId.get(s.person.id)!
     const stay = before.options.find(o => o.firm === before.from)!.utility
     updatedGain[s.person.id] = s.options.find(o => o.firm === s.from)!.utility - setup.cost - stay
   }
-  const promotions = companies.map(c => c.reports.at(-1)!.events.filter(e=>e.kind==='promotion').length)
+  const promotions = companies.map(c => c.promoted.length)
   return {state,frame:{ turn:state.turn,people,match,updatedGain,first:first.moves,ranked:ranked.moves,flows,promotions }}
 }
 export type Frame = ReturnType<typeof stepMarket>['frame']

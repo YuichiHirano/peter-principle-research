@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { ArrowRight, Pin, PinOff, Search as SearchIcon } from 'lucide-react'
-import { ageAt, ROLE_LABELS, turnLabel } from '../../domain/organization'
+import { ageAt, turnLabel } from '../../domain/organization'
 import { FIRMS, type Frame, type Search, type Move } from './game'
+import { LABELS as ROLE_LABELS } from './enterprise'
 import { matchesEmployee } from '../organization/display'
 import { Portrait } from '../Portrait'
 import { diff, FirmName } from './MarketMap'
 
 const company = (i:number) => FIRMS[i]!.name
-const statusText = { new:'今期入社・昇進', inactive:'検討なし', top:'経営職', search:'転職を検討' }
+const statusText = { new:'今期入社・昇進', inactive:'検討なし', top:'部長', search:'転職を検討' }
 const outcome = (s:Search,move?:Move) => move ? `第${move.preference}希望へ` :
   s.status !== 'search' ? statusText[s.status] : s.options[0]!.gain > 1e-9 ? '選考・空席待ち' : '残留を選択'
 
@@ -37,7 +38,7 @@ export function EmployeeSearch({frame,id,watch,choose}:{
       <Portrait id={id}/>
       <div>
         <h2>{person.name}</h2>
-        <span>{Math.floor(ageAt(person,frame.turn))}歳 ・ {ROLE_LABELS[person.role]} ・ {person.id}</span>
+        <span>{Math.floor(ageAt(person,frame.turn))}歳 ・ {ROLE_LABELS[person.role]} ・ {person.id} ・ {person.teamId}</span>
       </div>
     </div>
     <div className="staff-route">
@@ -68,11 +69,11 @@ export function EmployeeSearch({frame,id,watch,choose}:{
           best.gain <= 1e-9 ? '転職コストを引くと、現職より有利な転職先がありません。' : '残留より有利な応募先で、今期は席を確保できませんでした。'}</p>}
       </div>
       <details><summary>候補順位と応募の経緯</summary>
-        <p>今後 {s.horizon} 四半期の昇進を推計。実務 {person.abilities.contributor.toFixed(1)}　管理 {person.abilities.manager.toFixed(1)}　経営 {person.abilities.executive.toFixed(1)}</p>
+        <p>今後 {s.horizon} 四半期の昇進を推計。担当者 {person.abilities.contributor.toFixed(1)}　課長 {person.abilities.manager.toFixed(1)}　部長 {person.abilities.executive.toFixed(1)}</p>
         {options.map(o => <p key={o.firm}>{company(o.firm)}　{o.rank ? `候補${o.rank}位` : '抽選'}　同職の初期空席 {o.seats}　効用 {o.utility.toFixed(2)}</p>)}
         {attempts.map((a,i) => <p key={i}>{a.wave}巡目　{company(a.firm)}　{a.outcome==='hired' ? '採用' : a.outcome==='lost' ? '他の応募者を優先' : '空席なし'}</p>)}
       </details>
-    </> : <p>経営職の上位にポストがないため、昇進目的の転職はしません。</p>}
+    </> : <p>部長は昇進の最終段階です。経営層は固定のため、部長は転職市場に参加しません。</p>}
   </div>
 }
 

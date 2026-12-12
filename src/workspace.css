@@ -151,3 +151,24 @@
   .game-mobile-nav button[aria-current] { border-color: currentColor; color: var(--accent); font-weight: 600; }
   html { scroll-padding-bottom: 86px; }
 }
+
+.options-dialog { color: var(--ink); background: white; border-color: var(--edge); padding: 24px; }
+.options-dialog .dialog-header { margin-bottom: 16px; }
+.options-dialog h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.option-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: white;
+  color: var(--accent);
+  text-align: left;
+}
+.option-link + .option-link { margin-top: 10px; }
+.option-link:hover { background: var(--paper); }
+.option-link span { font-size: 13px; line-height: 1.6; color: var(--slate); }
+.option-link strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 3px; }
