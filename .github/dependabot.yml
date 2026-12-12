@@ -1,0 +1,33 @@
+version: 2
+
+# A zero limit disables routine version PRs. Security PRs have a separate limit.
+updates:
+  - package-ecosystem: "npm" # Includes pnpm-lock.yaml.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      pnpm-security:
+        applies-to: "security-updates"
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pip"
+    directory: "/scripts/research"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      research-security:
+        applies-to: "security-updates"
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: "security-updates"
+        update-types: ["minor", "patch"]

@@ -33,6 +33,14 @@ pnpm run preview
 
 一括実験の処理時間を計測するには、`pnpm run build` の後に `node scripts/benchmark.mjs` を実行します。
 
+## Dependabot による脆弱性対応
+
+[Dependabot の設定](../.github/dependabot.yml)を `main` にマージしたら、管理者が [Settings → Advanced Security](https://github.com/YuichiHirano/peter-principle-research/settings/security_analysis) で **Dependency graph** が有効であることを確認し、**Dependabot alerts** と **Dependabot security updates** を順に有効にします。[GitHub の設定手順](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates)も参照してください。
+
+対象は pnpm の依存関係、研究用の `scripts/research/requirements.txt`、GitHub Actions です。通常のバージョン更新 PR は作成しません。修正版がある[アラート](https://github.com/YuichiHirano/peter-principle-research/security/dependabot)に対して、Dependabot が週次スケジュールを待たずに修正 PR の作成を試みます。パッチ・マイナー更新は対象ごとにまとめ、メジャー更新は個別に確認します。
+
+PR では修正版の差分と CI の結果を確認します。研究用 Python パッケージは現在の CI の対象外なので、変更時には[実験の再現手順](../scripts/research/README.md)に沿って影響を確認してください。
+
 ## 設計と検証記録
 
 - [プロダクトバックログ](product-backlog.md) · [実装計画](implementation-plan.md)
