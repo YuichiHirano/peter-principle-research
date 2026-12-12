@@ -6,6 +6,12 @@
 
 現行モデルの実験は、[起動と検証](../../README.md#起動と検証)に従ってリポジトリ直下で `pnpm install --frozen-lockfile` を実行してから開始する。
 
+## 統合レポートの図
+
+リポジトリ直下で `uv run --locked scripts/research/report_figures.py` を実行すると、保存された個票・履歴・集計から [研究レポート](../../output/README.md)の図1〜3を `output/figures/` に再生成する。市場の再計算は不要。図1は通常配置の履歴、図2は制度を交換した配置も含む推定値、図3は順位方式・相関0.5・検討率2%の64組を使う。
+
+[Python 環境](../../docs/development.md#研究用の-python-環境)と日本語フォントを使用する。ヒラギノ角ゴシック、Noto Sans CJK JP、Noto Sans JP、游ゴシックを自動検出する。別のフォントを使う場合は環境変数 `PETER_REPORT_FONT` にフォントファイルのパスを指定する。
+
 ## 企業の総合力と上位職の適性
 
 [1,600市場の実験・データ](../../research/peter-strength-2026-12/README.md)。`pnpm run research:strength:verify` は市場別データから画面用集計を検算する。`pnpm run research:strength` は8ワーカーで大企業5社の全市場を再計算し、個票と集計を更新した後、うち128市場を再生して図表用の履歴を保存する。
