@@ -8,9 +8,13 @@
 
 ## 統合レポートの図
 
-リポジトリ直下で `uv run --locked scripts/research/report_figures.py` を実行すると、保存された個票・履歴・集計から [研究レポート](../../output/README.md)の図1〜6と補足の散布図を `output/figures/` に再生成する。市場の再計算は不要。図1は通常配置の履歴、図2・3は制度を交換した配置も含む推定値、図4と散布図は順位方式・相関0.5・検討率2%の64組を使う。図5・6には[人数制約と降格の実験](../../research/peter-mobility-2026-12/README.md)の集計を使う。
+リポジトリ直下で `uv run --locked scripts/research/report_figures.py` を実行すると、保存された個票・履歴・集計から [研究レポート](../../output/README.md)の図1〜7と補足の散布図を `output/figures/` に再生成する。市場の再計算は不要。図1は通常配置の履歴、図2・3は制度を交換した配置も含む推定値、図4と散布図は順位方式・相関0.5・検討率2%の64組を使う。図5・6には[人数制約と降格の実験](../../research/peter-mobility-2026-12/README.md)の集計を使う。図7は[専門職と不完全な適性検査の制度差](../../research/peter-specialist-2026-12/effects.csv)から描く。
 
 [Python 環境](../../docs/development.md#研究用の-python-環境)と日本語フォントを使用する。ヒラギノ角ゴシック、Noto Sans CJK JP、Noto Sans JP、游ゴシックを自動検出する。別のフォントを使う場合は環境変数 `PETER_REPORT_FONT` にフォントファイルのパスを指定する。
+
+## 専門職と不完全な適性検査
+
+[2,240市場の実験と再現手順](../../research/peter-specialist-2026-12/README.md)。保存済みの市場別個票と集計CSVの整合性は `python3 scripts/research/specialist/analyze.py --verify` で検算する。
 
 ## 企業の総合力と上位職の適性
 

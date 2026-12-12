@@ -246,6 +246,44 @@ def mobility():
     save(fig, "headcount-bounds")
 
 
+def specialist():
+    folder = ROOT / "research/peter-specialist-2026-12"
+    with (folder / "effects.csv").open() as stream:
+        differences = {(row["scenario"], row["metric"]): row for row in csv.DictReader(stream)
+                       if row["contrast"] == "E-D"}
+    fig = plt.figure(figsize=(10, 5.8))
+    fig.text(.045, .90, "検査で新任課長の適性が上がっても、転職があると総合力で劣る",
+             fontsize=19, weight="bold")
+    fig.text(.045, .817, "専門職のある2社を比較   ｜   検査で昇進（E）から現職実績で昇進（D）を引いた差",
+             fontsize=13, color=MUTED)
+    fig.text(.045, .717, "検査相関", color=MUTED)
+    for left, metric, label, low, high in [
+            (.208, "managerFit", "新任課長の真の適性差（点）", -19, 25),
+            (.616, "index", "10年の総合力の差（点）", -37, 12)]:
+        ax = fig.add_axes([left, .167, .342, .516])
+        fig.text(left+.171, .717, label, ha="center", weight="bold")
+        ax.set(xlim=(low, high), ylim=(-.49, 3.49), yticks=[], xticks=[])
+        ax.axvline(0, color=INK, lw=1)
+        ax.axhline(.55, color=GRID, lw=1.25)
+        for y, scenario, name in [(3,"low","0.3"), (2,"standard","0.7  標準"),
+                                  (1,"high","0.9"), (0,"closed","0.7  転職なし")]:
+            row = differences[scenario, metric]
+            v = float(row["mean"])
+            pos = v > 0
+            color = BLUE if pos else ORANGE
+            if metric == "managerFit":
+                ax.text((.045-left)/.342, y, name, transform=ax.get_yaxis_transform(),
+                        va="center", weight="bold" if scenario=="standard" else "normal")
+            ax.barh(y, v, height=.34, color=color)
+            ax.annotate(f"{v:+.1f}".replace("-", "−"), (v, y), xytext=(6 if pos else -6, 0),
+                        textcoords="offset points", ha="left" if pos else "right",
+                        va="center", color=color, weight="bold", fontsize=14)
+        ax.text(0, -.63, "0", ha="center", va="center", color=MUTED)
+    fig.text(.046, .05, "左（−） 現職実績の方が高い", color=ORANGE, weight="bold")
+    fig.text(.56, .05, "右（＋） 検査の方が高い", color=BLUE, weight="bold")
+    save(fig, "specialist-assessment")
+
+
 if __name__ == "__main__":
     setup()
     cells = json.loads((LARGE / "summary.json").read_text())
@@ -255,3 +293,4 @@ if __name__ == "__main__":
     contrasts(summary)
     spillovers()
     mobility()
+    specialist()

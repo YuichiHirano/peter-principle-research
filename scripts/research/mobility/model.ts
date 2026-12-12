@@ -12,8 +12,8 @@ export const rules:Rule[] = [0,50,100,200,500].flatMap(width =>
 rules.push(...[0,20,30].map(external => ({width:200,external,internal:false})),
   {width:200,external:null,internal:true}, {width:200,external:10,internal:true})
 
-type Person = Omit<Worker,'role'|'teamId'> & {section:number; role:Role; teamId:string|null}
-type Company = Omit<Firm,'seats'> & {seats:Person[]}
+export type Person = Omit<Worker,'role'|'teamId'> & {section:number; role:Role; teamId:string|null}
+export type Company = Omit<Firm,'seats'> & {seats:Person[]}
 const cmp = (a:{id:string},b:{id:string}) => a.id.localeCompare(b.id)
 export const empty = () => ({production:0,personQuarters:0,incoming:0,outgoing:0,retired:0,
   managerDrops:0,directorDrops:0,managerHires:0,directorHires:0,lowManagers:0,lowDirectors:0,
@@ -44,14 +44,14 @@ export function production(seats:Person[]) {
 }
 
 // Replace a departing manager from the next tier, always leaving one staff seat to fill.
-function promote(f:Company, seat:number, turn:number) {
+function promote(f:Company, seat:number, turn:number, noise=15) {
   const from=seat<DIVISIONS?DIVISIONS:HEADS
   const end=seat<DIVISIONS?HEADS:f.seats.length
   let best:Person|undefined, high=-Infinity
   for(let i=from;i<end;i++) {
     const e=f.seats[i]!
     if(e.entered===turn) continue
-    const score=promotionScore(e,f.policy,turn,15)
+    const score=promotionScore(e,f.policy,turn,noise)
     if(score>high || (score===high && best && e.id<best.id)) {
       best=e
       high=score
@@ -63,7 +63,7 @@ function promote(f:Company, seat:number, turn:number) {
   return old
 }
 
-function turnover(f:Company, company:number, seed:string, turn:number, stats:Totals) {
+export function turnover(f:Company, company:number, seed:string, turn:number, stats:Totals, noise=15) {
   const vacancies:number[]=[]
   for(const e of f.seats) {
     if(turn-e.birthTurn>=260 || draw(e.key,turn,0)<QUARTERLY_DEPARTURE_RATE) {
@@ -76,7 +76,7 @@ function turnover(f:Company, company:number, seed:string, turn:number, stats:Tot
   for(let k=0;k<vacancies.length;k++) {
     let seat=vacancies[k]!
     let section=f.seats[seat]!.section
-    while(seat<HEADS) ({seat,section}=promote(f,seat,turn))
+    while(seat<HEADS) ({seat,section}=promote(f,seat,turn,noise))
     const id='graduate-'+company+'-'+turn+'-'+k
     const grad=createEmployee(config,id,seat,'contributor',null,turn)
     const key=Math.floor(keyedUniform(seed,'person',id)*4294967296)

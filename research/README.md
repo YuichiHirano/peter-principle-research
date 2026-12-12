@@ -6,6 +6,7 @@
 
 | 実験 | 規模 | 集計データ |
 | --- | ---: | --- |
+| [専門職と不完全な適性検査](peter-specialist-2026-12/README.md) | 2,240市場 | [7条件の集計](peter-specialist-2026-12/summary.csv)・[対応差](peter-specialist-2026-12/effects.csv) |
 | [人数制約と降格](peter-mobility-2026-12/README.md) | 主480市場・補足96市場 | [18条件の集計](peter-mobility-2026-12/summary.csv)・[対応差](peter-mobility-2026-12/effects.csv) |
 | [企業の総合力](peter-strength-2026-12/README.md) | 1,600市場 | [主実験](peter-strength-2026-12/summary.json)・[追加実験](peter-strength-2026-12/sensitivity.json) |
 | [社内選抜と転職判断](peter-channels-2026-12/README.md) | 5,632市場 | [要因別の推定値](peter-channels-2026-12/summary.json) |
