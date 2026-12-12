@@ -44,7 +44,7 @@
 - 初回の幅1280pxと、実際の表示領域798×803pxで、全162画像の読み込み成功を確認。表示数式34本、文中数式、8図を含み、未読込・破損画像0。ブラウザのwarning/errorログ0。
 - 798px幅でページ全体の横はみ出し0、表示数式コンテナの横はみ出し0、表・図の本文領域外へのはみ出し0。
 - 潜在能力・逆ミルズ比の式、Holm補正の式と計算例、主結果のグラフと表を画面で確認。分数・根号・添字・積分記号、文中数式の位置、表の列と改行に表示上の問題は見つからなかった。
-- 確認画面：[数式](../../output/browser-check/report-math-desktop.png)、[Holm補正](../../output/browser-check/report-holm-desktop.png)、[主結果](../../output/browser-check/report-results-desktop.png)。今回は表示の確認のみで、レポート本文・描画コード・PDF・解析結果に変更はない。スマートフォンや他のブラウザでの表示確認は行っていない。
+- 確認画面：[数式](browser-check/report-math-desktop.png)、[Holm補正](browser-check/report-holm-desktop.png)、[主結果](browser-check/report-results-desktop.png)。今回は表示の確認のみで、レポート本文・描画コード・PDF・解析結果に変更はない。スマートフォンや他のブラウザでの表示確認は行っていない。
 
 これらは計算と文書の整合検査であり、モデルの実証的妥当性の検証ではない。
 
@@ -61,5 +61,5 @@
 - `verify_report.py`：32数式・22ページ・156埋込画像・対象306比較・元データハッシュ・保存ソースハッシュの検査成功。選択セルと集計件数、MCSE集計値、補正後の正175件／負65件を照合。元351比較のHolm逐次棄却規則・Wilson区間の検算も維持した。
 - Popplerで全22ページを描画し、全ページの余白・改ページ・式番号・表・図を目視確認。数式フォントの欠字、本文との重なり、図表の切れは見られなかった。
 - ブラウザの確認用タブ（1280×720）で36か月まで進め、自社と他社4社のグラフ・順位・戦略を確認。研修・GROVEの表示なし、時間式は「実務＋自主学習＋指標対策＝1」。ページ全体の横はみ出し0、warning/errorログ0。既存タブの736px幅でもレポート全156画像が読込済み、32数式を確認し、横はみ出し・warning/errorログ0。
-- 更新画面：[業界比較](../../output/browser-check/no-training-industry.png)、[研修を除いた数理説明](../../output/browser-check/no-training-report-math.png)。旧スクリーンショットは以前の表示確認の記録として保持。
+- 更新画面：[業界比較](browser-check/no-training-industry.png)、[研修を除いた数理説明](browser-check/no-training-report-math.png)。旧スクリーンショットは以前の表示確認の記録として保持。
 - 本稿の部分集計は原実験の結果を使う。現行の新規実験ID `peter-lab-2026-09-v2` の全26,112試行は、この変更では実行していない。

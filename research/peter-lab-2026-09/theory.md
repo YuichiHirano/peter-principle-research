@@ -1,6 +1,6 @@
 # 数学的背景と統計手法の定義
 
-本文の第0・2・3・5節と同じ内容から生成した。数式番号は本文と共通。参考文献番号は[本文の参考文献](report.md#参考文献)を参照。PDF・HTMLには組版済みの数式を収録する。
+モデル1.0の旧版の第0・2・3・5節を収録。式番号と[参考文献番号](https://github.com/YuichiHirano/peter-principle-research/blob/c7e462a2b26bd64571d6549c49627c5f4c991f1958748209c6518378d25bd492/research/peter-lab-2026-09/report.md#参考文献)は当時のもの。[現在の研究レポート](../../output/README.md)も参照。
 
 ## 0. 原典と本研究での定義
 
