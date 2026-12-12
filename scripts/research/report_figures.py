@@ -1,4 +1,4 @@
-"""Render the three figures in output/README.md from the archived December runs."""
+"""Render the figures in output/README.md from the archived December runs."""
 import gzip
 import json
 import os
@@ -41,9 +41,9 @@ def setup():
 
 
 def chart(title, subtitle, bounds):
-    fig = plt.figure(figsize=(10, 5.5))
-    fig.text(.045, .90, title, fontsize=19, weight="bold")
-    fig.text(.045, .827, subtitle, fontsize=12.5, color=MUTED)
+    fig = plt.figure(figsize=(10, 5.8))
+    fig.text(.045, .90, title, fontsize=20, weight="bold")
+    fig.text(.045, .827, subtitle, fontsize=14, color=MUTED)
     return fig, fig.add_axes(bounds)
 
 
@@ -55,13 +55,16 @@ def save(fig, name):
 def trajectories(summary):
     with gzip.open(LARGE / "paths.json.gz") as stream:
         data = json.load(stream)
-    fig, ax = chart("現職重視の会社で、適性不足の管理職はどう変わるか",
-                    "課長・部長 110 人のうち該当する人数  ｜  検討率 5%・32 市場の平均",
-                    [.102, .16, .695, .596])
-    ax.set(xlim=(0, 10), ylim=(10, 46), yticks=range(10, 46, 5),
-           xticks=range(11), xlabel="経過年数")
+    fig, ax = chart("適性不足の管理職が増えたのは、役職間の能力相関が 0 のときだけ",
+                    "現職の成績で昇進を決める会社  ｜  適性不足の人数の増減（管理職 110 人中）",
+                    [.105, .123, .62, .635])
+    ax.set(xlim=(0, 10), ylim=(-25, 8.5), yticks=range(-25, 6, 5),
+           xticks=range(0, 11, 2), xticklabels=["開始時", "2年", "4年", "6年", "8年", "10年"])
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:+.0f}".replace("-", "−") if v else "0人")
     ax.grid(axis="y")
-    for rho, color, style, dy in [(0, ORANGE, "-", 0), (.5, BLUE, "--", .6), (.9, TEAL, "-.", -.65)]:
+    ax.axhline(0, color=INK, lw=1.35)
+    ax.axhspan(0, 8.5, color="#fff3eb", zorder=-2)
+    for rho, color, style, dy in [(0, ORANGE, "-", .2), (.5, BLUE, "--", 1.5), (.9, TEAL, "-.", -.3)]:
         setup = (rho, .05, 15)
         rows = [r for r in data["paths"] if
                 tuple(r["setup"][k] for k in ("rho", "mobility", "aptitudeNoise")) == setup]
@@ -71,41 +74,78 @@ def trajectories(summary):
         assert observations.shape == (32, 40)
         y = np.r_[merit["initialLow"], observations.mean(axis=0)]
         np.testing.assert_allclose(y[-1], merit["low"], atol=1e-6)
-        ax.plot(np.arange(41)/4, y, color=color, linestyle=style, lw=2.6)
-        ax.scatter([10], y[-1], s=44, color=color, clip_on=False)
-        ax.text(10.24, y[-1]+dy, f"相関 {rho}   {y[-1]:.1f} 人", color=color, va="center")
+        change = y - y[0]
+        ax.plot(np.arange(41)/4, change, color=color, linestyle=style, lw=3)
+        ax.scatter([10], change[-1], s=56, color=color, clip_on=False, zorder=4)
+        label = f"能力相関 {rho}"
+        direction = "増" if change[-1] > 0 else "減"
+        ax.text(10.31, change[-1]+dy+1.17, label, color=MUTED, va="center", fontsize=13)
+        ax.text(10.31, change[-1]+dy-1.17, f"{abs(change[-1]):.1f} 人{direction}",
+                color=color, va="center", fontsize=17, weight="bold")
     save(fig, "manager-fit")
+
+
+def difference_axis(ax, low, high):
+    ax.set(xlim=(-21, 6), ylim=(low, high), xticks=[-20, -15, -10, -5, 0, 5], yticks=[])
+    ax.grid(axis="x")
+    ax.axvline(0, color=INK, lw=1.4)
+
+
+def difference_bar(ax, y, value, *, total=False, interval=None):
+    color = BLUE if value > 0 else ORANGE
+    ax.barh(y, value, height=.58, color=color, alpha=1 if total else .50)
+    if interval is not None:
+        ax.errorbar(value, y, xerr=interval, color=INK, capsize=6, capthick=1.8, lw=2)
+    inside = abs(value) > 8
+    offset = 0.7 + (interval or 0)
+    left = value < 0 and not inside
+    ax.text(value - offset if left else value + offset, y, f"{value:+.2f}".replace("-", "−"),
+            ha="right" if left else "left",
+            va="center", color=("white" if total else INK) if inside else color, weight="bold", fontsize=15)
+
+
+def decomposition(summary):
+    fig, ax = chart("転職検討率 5% では、担当者の減産が管理職の改善分を上回る",
+                    "10 年間の総合力の差（適性重視 − 現職重視、点）",
+                    [.305, .115, .62, .57])
+    difference_axis(ax, -.65, 6.65)
+    fig.text(.305, .71, "← 現職重視が優位", color=ORANGE, weight="bold")
+    fig.text(.925, .71, "適性重視が優位 →", color=BLUE, weight="bold", ha="right")
+    ax.plot([.045, .945], [.4, .4], transform=fig.transFigure, color=GRID, clip_on=False)
+    for top, rate, label in [(6, 0, "転職なし"), (2, .05, "転職検討率\n5%")]:
+        cell = summary[.5, rate, 15]
+        total = cell["balanced"]["mean"]
+        np.testing.assert_allclose(cell["front"]+cell["leadership"], total, atol=2e-6)
+        trans = ax.get_yaxis_transform()
+        ax.text(-.405, top-1, label, va="center", transform=trans, weight="bold", fontsize=15)
+        for row, (name, value) in enumerate([("管理職分", cell["leadership"]),
+                                             ("担当者分", cell["front"]), ("合計", total)]):
+            ax.text(-.038, top-row, name, fontsize=14, ha="right", va="center", transform=trans,
+                    weight="bold" if row == 2 else "normal")
+            difference_bar(ax, top-row, value, total=row == 2)
+    save(fig, "production-breakdown")
 
 
 def contrasts(summary):
     sensitivity = json.loads((LARGE / "sensitivity.json").read_text())
-    def estimate(m, cost=4, pref="individual"):
-        if (cost, pref) == (4, "individual") and (.5, m, 15) in summary:
-            return summary[.5, m, 15]["balanced"]
-        return next(c for c in sensitivity if (c["mobility"], c["cost"], c["preference"]) == (m, cost, pref))
+    def estimate(cost, pref):
+        return next(c for c in sensitivity if (c["mobility"], c["cost"], c["preference"]) == (.05, cost, pref))
 
-    fig, ax = chart("転職の機会と動機で、優位な昇進制度が変わる",
-                    "総合力の差（適性重視 − 現職重視）  ｜  32 組の平均と近似 95% 区間",
-                    [.295, .15, .575, .61])
-    ax.set(xlim=(-26, 6), ylim=(-.65, 7.65), xticks=range(-25, 6, 5))
-    ax.grid(axis="x")
-    ax.axvline(0, color=INK, lw=1.2)
-    ax.axhline(1.5, color=GRID)
-    rows = [(f"検討率  {100*m:g}%", estimate(m)) for m in (0, .005, .01, .02, .05, .25)]
-    rows += [("5%   費用を 15 点に", estimate(.05, 15)),
-             ("5%   昇進見込みのみ", estimate(.05, 4, "promotion"))]
-    ax.set_yticks([])
-    for i, (label, stats) in enumerate(rows):
-        y = 7-i
-        mu = stats["mean"]
-        color = BLUE if mu > 0 else ORANGE
-        ax.text(-.04, y, label, ha="right", va="center", transform=ax.get_yaxis_transform())
-        ax.errorbar(mu, y, xerr=1.96*stats["se"], color=color, fmt="o" if i<6 else "D",
-                    markersize=6.5, capsize=5, elinewidth=2, capthick=1.5)
-        ax.text(1.03, y, f"{mu:+.2f}".replace("-", "−"), color=color, va="center",
-                transform=ax.get_yaxis_transform(), weight="bold")
-    fig.text(.295, .023, "← 現職重視が優位", color=ORANGE)
-    fig.text(.87, .023, "適性重視が優位 →", color=BLUE, ha="right")
+    fig, ax = chart("社員が昇進の見込みだけで転職先を選ぶと、適性重視が勝る",
+                    "四半期の転職検討率はすべて 5%  ｜  総合力の差（適性重視 − 現職重視、点）",
+                    [.305, .14, .64, .565])
+    difference_axis(ax, -.5, 2.5)
+    rows = [("昇進と評価", 4, summary[.5, .05, 15]["balanced"]),
+            ("昇進だけ", 4, estimate(4, "promotion")),
+            ("昇進と評価", 15, estimate(15, "individual"))]
+    for y, (motive, cost, stats) in zip([2, 1, 0], rows):
+        trans = ax.get_yaxis_transform()
+        ax.text(-.405, y+.12, motive, transform=trans, va="center", weight="bold", fontsize=16)
+        ax.text(-.405, y-.15, f"移動費用 {cost} 点", transform=trans, va="center", color=MUTED)
+        difference_bar(ax, y, stats["mean"], total=True, interval=1.96*stats["se"])
+    ax.plot([.045, .945], [.328, .328], transform=fig.transFigure, color=GRID, clip_on=False)
+    fig.text(.305, .73, "← 現職重視が優位", color=ORANGE, weight="bold")
+    fig.text(.945, .73, "適性重視が優位 →", color=BLUE, weight="bold", ha="right")
     save(fig, "policy-difference")
 
 
@@ -115,24 +155,45 @@ def spillovers():
     assert sorted(r["replicate"] for r in cases) == list(range(1, 65))
     x, y = np.array([[(r["worlds"][3][k] - r["worlds"][0][k])*100/r["base"]
                       for k in ("own", "market")] for r in cases]).T
-    fig, ax = chart("自社の成果が下がっても、5社の合計は増えることがある",
-                    "適性重視 − 現職重視（点）  ｜  検討率 2%・1 点が同じ初期条件の 1 組",
+    assert np.all(x != 0) and np.all(y != 0)
+    groups = [(True, True), (True, False), (False, True), (False, False)]
+    masks = [((x < 0) == left) & ((y > 0) == top) for left, top in groups]
+    counts = [int(keep.sum()) for keep in masks]
+    assert counts == [33, 15, 16, 0], "Check labels and interpretation in the report"
+    fig, ax = chart("64 組中 33 組で、自社の成果は減り、5社合計は増えた",
+                    "自社だけが現職重視から適性重視に変更  ｜  転職検討率 2%・10 年間の累積成果",
+                    [.345, .075, .605, .58])
+    ax.set(xlim=(0, 41), ylim=(-.5, 3.5))
+    ax.axis("off")
+    for xpos, header in [(.102, "自社"), (.244, "5社合計"), (.35, "該当する組数")]:
+        fig.text(xpos, .705, header, ha="left" if xpos == .35 else "center", color=MUTED, fontsize=14)
+    for i, ((own_down, market_up), count) in enumerate(zip(groups, counts)):
+        y0 = 3-i
+        color = BLUE if not i else "#8296ab"
+        if not i:
+            ax.axhspan(y0-.48, y0+.48, xmin=-.505, xmax=1.025, color="#edf4ff", clip_on=False)
+        for xpos, up in [(-.402, not own_down), (-.167, market_up)]:
+            ax.text(xpos, y0, "↑ 増加" if up else "↓ 減少", transform=ax.get_yaxis_transform(),
+                    ha="center", va="center", fontsize=16, color=BLUE if not i else INK,
+                    weight="bold" if not i else "normal")
+        ax.barh(y0, count, color=color, height=.48)
+        ax.text(count+1, y0, f"{count} 組", va="center", fontsize=16, weight="bold", color=BLUE if not i else INK)
+    ax.axvline(0, color=GRID)
+    save(fig, "market-counts")
+
+    fig, ax = chart("自社と 5 社合計の変化が逆向きになった 33 組",
+                    "青い点は自社の成果が減り、5社合計が増えた市場  ｜  検討率 2%",
                     [.12, .175, .835, .58])
     ax.set(xlim=(-12, 12), ylim=(-10, 23), xticks=range(-12, 13, 4),
            yticks=range(-10, 21, 5), xlabel="自社の成果差（点）", ylabel="5社合計の成果差（点）")
     ax.grid()
     ax.axhline(0, color=INK, lw=1.2)
     ax.axvline(0, color=INK, lw=1.2)
-    assert np.all(x != 0) and np.all(y != 0)
     assert np.max(abs(x)) < 12 and y.min() > -10 and y.max() < 23
-    for left, top, color in [(True, True, BLUE), (False, True, TEAL),
-                             (True, False, ORANGE), (False, False, MUTED)]:
-        keep = ((x < 0) == left) & ((y > 0) == top)
-        ax.scatter(x[keep], y[keep], s=55, color=color, alpha=.82, edgecolors="white", lw=.7)
-        ax.text(-11.6 if left else 11.6, 20.5 if top else -7.4, f"{keep.sum()} 組",
-                ha="left" if left else "right", va="center", color=color, weight="bold",
-                bbox=dict(facecolor="white", edgecolor="none", pad=1))
-    print("自社減・5社増", ((x < 0) & (y > 0)).sum(), "組 / 平均", x.mean(), y.mean())
+    ax.fill_between([-12, 0], 0, 23, color="#edf4ff", zorder=-2)
+    for keep, color in [(~masks[0], "#8695a6"), (masks[0], BLUE)]:
+        ax.scatter(x[keep], y[keep], s=65, color=color, alpha=.9, edgecolors="white", lw=.7)
+    ax.text(-11.4, 19.4, "自社 ↓   5社合計 ↑", color=BLUE, weight="bold", fontsize=15)
     save(fig, "market-spillovers")
 
 
@@ -141,5 +202,6 @@ if __name__ == "__main__":
     cells = json.loads((LARGE / "summary.json").read_text())
     summary = {(c["rho"], c["mobility"], c["noise"]): c for c in cells}
     trajectories(summary)
+    decomposition(summary)
     contrasts(summary)
     spillovers()
