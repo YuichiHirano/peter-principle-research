@@ -14,3 +14,8 @@ scripts/research/**/__pycache__/
 tmp/pdfs/
 .venv-research/
 .venv/
+
+# Local exports from the historical report generators
+/output/pdf/
+/research/peter-*/report.html
+/research/peter-*/report.md

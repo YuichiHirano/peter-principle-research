@@ -1,0 +1,1922 @@
+[
+  {
+    "seed": 1,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 656,
+      "profitable": 100,
+      "regret": 582.8471427592913,
+      "affected": 267
+    },
+    "hires": 3615,
+    "fallback": 657,
+    "reversal": 48,
+    "expected": 26623.966514820113,
+    "updated": 24795.621221036497,
+    "movers": 3348,
+    "promotedMovers": 252,
+    "promoted": 531,
+    "output": 30300596.976202592
+  },
+  {
+    "seed": 2,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 647,
+      "profitable": 91,
+      "regret": 460.09444229152365,
+      "affected": 319
+    },
+    "hires": 3825,
+    "fallback": 680,
+    "reversal": 67,
+    "expected": 26070.339117841457,
+    "updated": 24207.776326517567,
+    "movers": 3512,
+    "promotedMovers": 218,
+    "promoted": 407,
+    "output": 30712718.278067853
+  },
+  {
+    "seed": 3,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 655,
+      "profitable": 82,
+      "regret": 380.74169360868666,
+      "affected": 119
+    },
+    "hires": 3666,
+    "fallback": 674,
+    "reversal": 50,
+    "expected": 24652.15757222397,
+    "updated": 23006.14605364162,
+    "movers": 3375,
+    "promotedMovers": 259,
+    "promoted": 510,
+    "output": 30249681.593364913
+  },
+  {
+    "seed": 4,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 660,
+      "profitable": 101,
+      "regret": 464.206845623964,
+      "affected": 247
+    },
+    "hires": 3818,
+    "fallback": 705,
+    "reversal": 78,
+    "expected": 28987.655614194176,
+    "updated": 26621.508640017222,
+    "movers": 3493,
+    "promotedMovers": 275,
+    "promoted": 506,
+    "output": 30352441.65508744
+  },
+  {
+    "seed": 5,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 645,
+      "profitable": 127,
+      "regret": 710.7734581054273,
+      "affected": 337
+    },
+    "hires": 3773,
+    "fallback": 731,
+    "reversal": 45,
+    "expected": 24888.26442993872,
+    "updated": 23683.371670444416,
+    "movers": 3487,
+    "promotedMovers": 248,
+    "promoted": 497,
+    "output": 30274013.125799324
+  },
+  {
+    "seed": 6,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 652,
+      "profitable": 97,
+      "regret": 550.9444600837178,
+      "affected": 231
+    },
+    "hires": 3703,
+    "fallback": 682,
+    "reversal": 48,
+    "expected": 23768.82669300271,
+    "updated": 22375.9833731753,
+    "movers": 3407,
+    "promotedMovers": 241,
+    "promoted": 476,
+    "output": 29903620.934926294
+  },
+  {
+    "seed": 7,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 628,
+      "profitable": 84,
+      "regret": 452.6340523508863,
+      "affected": 225
+    },
+    "hires": 3797,
+    "fallback": 650,
+    "reversal": 49,
+    "expected": 26601.379589967964,
+    "updated": 24939.75580957754,
+    "movers": 3512,
+    "promotedMovers": 229,
+    "promoted": 458,
+    "output": 30054144.4394906
+  },
+  {
+    "seed": 8,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 673,
+      "profitable": 71,
+      "regret": 552.4689091055135,
+      "affected": 129
+    },
+    "hires": 3697,
+    "fallback": 667,
+    "reversal": 68,
+    "expected": 25073.2292833744,
+    "updated": 23556.714495099633,
+    "movers": 3416,
+    "promotedMovers": 257,
+    "promoted": 531,
+    "output": 29250215.61746578
+  },
+  {
+    "seed": 9,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 641,
+      "profitable": 91,
+      "regret": 369.55999512042797,
+      "affected": 333
+    },
+    "hires": 3801,
+    "fallback": 692,
+    "reversal": 71,
+    "expected": 26356.58128454399,
+    "updated": 24349.5827584368,
+    "movers": 3506,
+    "promotedMovers": 282,
+    "promoted": 543,
+    "output": 31308533.48151715
+  },
+  {
+    "seed": 10,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 703,
+      "profitable": 97,
+      "regret": 543.4416723543784,
+      "affected": 229
+    },
+    "hires": 3748,
+    "fallback": 652,
+    "reversal": 52,
+    "expected": 26522.601564797114,
+    "updated": 24476.10327005878,
+    "movers": 3448,
+    "promotedMovers": 234,
+    "promoted": 477,
+    "output": 29618817.473880388
+  },
+  {
+    "seed": 11,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 633,
+      "profitable": 89,
+      "regret": 410.3905006119214,
+      "affected": 264
+    },
+    "hires": 3663,
+    "fallback": 680,
+    "reversal": 51,
+    "expected": 26192.367197393603,
+    "updated": 24019.572012556804,
+    "movers": 3388,
+    "promotedMovers": 254,
+    "promoted": 526,
+    "output": 30374591.86943446
+  },
+  {
+    "seed": 12,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 691,
+      "profitable": 104,
+      "regret": 578.6848987555281,
+      "affected": 345
+    },
+    "hires": 3605,
+    "fallback": 644,
+    "reversal": 69,
+    "expected": 25634.16926918673,
+    "updated": 23440.829313813956,
+    "movers": 3343,
+    "promotedMovers": 261,
+    "promoted": 485,
+    "output": 29756497.892236184
+  },
+  {
+    "seed": 13,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 713,
+      "profitable": 107,
+      "regret": 494.2089660833782,
+      "affected": 237
+    },
+    "hires": 3663,
+    "fallback": 657,
+    "reversal": 65,
+    "expected": 25237.352952523466,
+    "updated": 23426.626490390925,
+    "movers": 3367,
+    "promotedMovers": 234,
+    "promoted": 455,
+    "output": 29533031.37964573
+  },
+  {
+    "seed": 14,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 621,
+      "profitable": 99,
+      "regret": 570.650493521203,
+      "affected": 237
+    },
+    "hires": 3736,
+    "fallback": 667,
+    "reversal": 61,
+    "expected": 25036.86945248664,
+    "updated": 23131.936357768194,
+    "movers": 3447,
+    "promotedMovers": 236,
+    "promoted": 454,
+    "output": 30627313.387414586
+  },
+  {
+    "seed": 15,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 635,
+      "profitable": 112,
+      "regret": 535.7225088180643,
+      "affected": 145
+    },
+    "hires": 3747,
+    "fallback": 734,
+    "reversal": 64,
+    "expected": 24736.064821704927,
+    "updated": 23312.447220872302,
+    "movers": 3443,
+    "promotedMovers": 249,
+    "promoted": 454,
+    "output": 30638149.876969513
+  },
+  {
+    "seed": 16,
+    "preference": "individual",
+    "search": "ranked",
+    "opening": {
+      "applicants": 733,
+      "profitable": 108,
+      "regret": 669.5167388816868,
+      "affected": 259
+    },
+    "hires": 3762,
+    "fallback": 687,
+    "reversal": 67,
+    "expected": 26242.16801308271,
+    "updated": 24527.386587696466,
+    "movers": 3455,
+    "promotedMovers": 272,
+    "promoted": 543,
+    "output": 29879639.900783565
+  },
+  {
+    "seed": 1,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 656,
+      "profitable": 76,
+      "regret": 241.5209792057916,
+      "affected": 84
+    },
+    "hires": 3184,
+    "fallback": 0,
+    "reversal": 52,
+    "expected": 27125.075387030993,
+    "updated": 25444.865789903244,
+    "movers": 3164,
+    "promotedMovers": 256,
+    "promoted": 534,
+    "output": 30300376.30993453
+  },
+  {
+    "seed": 2,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 647,
+      "profitable": 107,
+      "regret": 357.90966640272495,
+      "affected": 243
+    },
+    "hires": 3343,
+    "fallback": 0,
+    "reversal": 78,
+    "expected": 26865.531839202842,
+    "updated": 24949.45016807989,
+    "movers": 3295,
+    "promotedMovers": 218,
+    "promoted": 414,
+    "output": 30857772.257915366
+  },
+  {
+    "seed": 3,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 655,
+      "profitable": 100,
+      "regret": 273.2970378619931,
+      "affected": 151
+    },
+    "hires": 3159,
+    "fallback": 0,
+    "reversal": 48,
+    "expected": 25333.743804254267,
+    "updated": 23705.434680330098,
+    "movers": 3126,
+    "promotedMovers": 255,
+    "promoted": 503,
+    "output": 30263323.176933803
+  },
+  {
+    "seed": 4,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 660,
+      "profitable": 100,
+      "regret": 391.55238195292895,
+      "affected": 287
+    },
+    "hires": 3239,
+    "fallback": 0,
+    "reversal": 76,
+    "expected": 27903.401388544033,
+    "updated": 25829.270859138072,
+    "movers": 3201,
+    "promotedMovers": 260,
+    "promoted": 498,
+    "output": 30248502.94867972
+  },
+  {
+    "seed": 5,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 645,
+      "profitable": 101,
+      "regret": 415.3910688726342,
+      "affected": 235
+    },
+    "hires": 3242,
+    "fallback": 0,
+    "reversal": 46,
+    "expected": 25878.425392195735,
+    "updated": 24613.19060850859,
+    "movers": 3227,
+    "promotedMovers": 243,
+    "promoted": 503,
+    "output": 30377640.970297236
+  },
+  {
+    "seed": 6,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 652,
+      "profitable": 108,
+      "regret": 389.9991050937492,
+      "affected": 155
+    },
+    "hires": 3246,
+    "fallback": 0,
+    "reversal": 43,
+    "expected": 25391.54014641681,
+    "updated": 23924.801543045476,
+    "movers": 3224,
+    "promotedMovers": 248,
+    "promoted": 481,
+    "output": 29918273.58533254
+  },
+  {
+    "seed": 7,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 628,
+      "profitable": 74,
+      "regret": 315.9276637438323,
+      "affected": 128
+    },
+    "hires": 3294,
+    "fallback": 0,
+    "reversal": 58,
+    "expected": 26985.656780413152,
+    "updated": 25394.67348373752,
+    "movers": 3262,
+    "promotedMovers": 238,
+    "promoted": 462,
+    "output": 30011783.817225624
+  },
+  {
+    "seed": 8,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 673,
+      "profitable": 89,
+      "regret": 279.6586286729135,
+      "affected": 141
+    },
+    "hires": 3224,
+    "fallback": 0,
+    "reversal": 66,
+    "expected": 26848.502718193922,
+    "updated": 25253.64297777159,
+    "movers": 3195,
+    "promotedMovers": 257,
+    "promoted": 532,
+    "output": 29207673.201662987
+  },
+  {
+    "seed": 9,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 641,
+      "profitable": 111,
+      "regret": 378.55352418282007,
+      "affected": 151
+    },
+    "hires": 3375,
+    "fallback": 0,
+    "reversal": 56,
+    "expected": 26674.91812751725,
+    "updated": 24650.314519296502,
+    "movers": 3350,
+    "promotedMovers": 285,
+    "promoted": 543,
+    "output": 31237731.32057185
+  },
+  {
+    "seed": 10,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 703,
+      "profitable": 91,
+      "regret": 281.4171557529126,
+      "affected": 143
+    },
+    "hires": 3289,
+    "fallback": 0,
+    "reversal": 53,
+    "expected": 27239.68862703558,
+    "updated": 25199.21130988193,
+    "movers": 3250,
+    "promotedMovers": 226,
+    "promoted": 475,
+    "output": 29665382.499266922
+  },
+  {
+    "seed": 11,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 633,
+      "profitable": 85,
+      "regret": 324.4783766594083,
+      "affected": 99
+    },
+    "hires": 3207,
+    "fallback": 0,
+    "reversal": 54,
+    "expected": 27856.57952867729,
+    "updated": 25798.682903333385,
+    "movers": 3191,
+    "promotedMovers": 259,
+    "promoted": 511,
+    "output": 30428403.43785509
+  },
+  {
+    "seed": 12,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 691,
+      "profitable": 113,
+      "regret": 399.00198330359177,
+      "affected": 137
+    },
+    "hires": 3169,
+    "fallback": 0,
+    "reversal": 64,
+    "expected": 27065.343560462105,
+    "updated": 24945.475862932974,
+    "movers": 3146,
+    "promotedMovers": 268,
+    "promoted": 484,
+    "output": 29712949.50842946
+  },
+  {
+    "seed": 13,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 713,
+      "profitable": 108,
+      "regret": 384.2448570994772,
+      "affected": 131
+    },
+    "hires": 3204,
+    "fallback": 0,
+    "reversal": 71,
+    "expected": 26044.819445506895,
+    "updated": 24180.10548920295,
+    "movers": 3159,
+    "promotedMovers": 228,
+    "promoted": 462,
+    "output": 29712284.36897635
+  },
+  {
+    "seed": 14,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 621,
+      "profitable": 112,
+      "regret": 442.77926566196686,
+      "affected": 142
+    },
+    "hires": 3235,
+    "fallback": 0,
+    "reversal": 67,
+    "expected": 25391.42916537223,
+    "updated": 23690.263796971347,
+    "movers": 3209,
+    "promotedMovers": 235,
+    "promoted": 463,
+    "output": 30679568.205690842
+  },
+  {
+    "seed": 15,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 635,
+      "profitable": 106,
+      "regret": 370.7883299757813,
+      "affected": 121
+    },
+    "hires": 3250,
+    "fallback": 0,
+    "reversal": 66,
+    "expected": 25630.100316091393,
+    "updated": 24117.218161069784,
+    "movers": 3218,
+    "promotedMovers": 251,
+    "promoted": 455,
+    "output": 30573442.717815857
+  },
+  {
+    "seed": 16,
+    "preference": "individual",
+    "search": "first",
+    "opening": {
+      "applicants": 733,
+      "profitable": 112,
+      "regret": 495.9723815920767,
+      "affected": 440
+    },
+    "hires": 3209,
+    "fallback": 0,
+    "reversal": 65,
+    "expected": 27484.51550361422,
+    "updated": 25946.39719658561,
+    "movers": 3173,
+    "promotedMovers": 291,
+    "promoted": 561,
+    "output": 29830112.70398447
+  },
+  {
+    "seed": 1,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 62,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 424,
+    "fallback": 0,
+    "reversal": 83,
+    "expected": 26372.94550542376,
+    "updated": 22654.92297448138,
+    "movers": 402,
+    "promotedMovers": 243,
+    "promoted": 548,
+    "output": 30102601.28628897
+  },
+  {
+    "seed": 2,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 69,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 408,
+    "fallback": 0,
+    "reversal": 98,
+    "expected": 21409.587954858802,
+    "updated": 17947.631457251027,
+    "movers": 355,
+    "promotedMovers": 182,
+    "promoted": 410,
+    "output": 30851791.943089683
+  },
+  {
+    "seed": 3,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 43,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 431,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 24760.927912456595,
+    "updated": 20351.405959186683,
+    "movers": 395,
+    "promotedMovers": 233,
+    "promoted": 493,
+    "output": 30442226.24456324
+  },
+  {
+    "seed": 4,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 62,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 485,
+    "fallback": 0,
+    "reversal": 119,
+    "expected": 26687.124694591093,
+    "updated": 22213.699873205587,
+    "movers": 449,
+    "promotedMovers": 251,
+    "promoted": 499,
+    "output": 30270947.77603946
+  },
+  {
+    "seed": 5,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 47,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 460,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 25363.588867784147,
+    "updated": 21802.774575861673,
+    "movers": 421,
+    "promotedMovers": 239,
+    "promoted": 516,
+    "output": 30227019.984676883
+  },
+  {
+    "seed": 6,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 44,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 434,
+    "fallback": 0,
+    "reversal": 84,
+    "expected": 23720.9706823768,
+    "updated": 20320.780426812922,
+    "movers": 400,
+    "promotedMovers": 235,
+    "promoted": 464,
+    "output": 30007914.287799593
+  },
+  {
+    "seed": 7,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 60,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 386,
+    "fallback": 0,
+    "reversal": 69,
+    "expected": 23571.50626649958,
+    "updated": 20377.928048425125,
+    "movers": 362,
+    "promotedMovers": 185,
+    "promoted": 438,
+    "output": 30041457.12540365
+  },
+  {
+    "seed": 8,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 47,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 456,
+    "fallback": 0,
+    "reversal": 100,
+    "expected": 26889.900862571034,
+    "updated": 22735.892610242863,
+    "movers": 414,
+    "promotedMovers": 231,
+    "promoted": 521,
+    "output": 29174455.035418645
+  },
+  {
+    "seed": 9,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 49,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 456,
+    "fallback": 0,
+    "reversal": 104,
+    "expected": 25402.73631072866,
+    "updated": 21091.00860700682,
+    "movers": 423,
+    "promotedMovers": 257,
+    "promoted": 540,
+    "output": 31133073.8105136
+  },
+  {
+    "seed": 10,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 56,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 435,
+    "fallback": 0,
+    "reversal": 101,
+    "expected": 22263.499603263437,
+    "updated": 18642.894052968873,
+    "movers": 398,
+    "promotedMovers": 228,
+    "promoted": 504,
+    "output": 29816422.730993118
+  },
+  {
+    "seed": 11,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 58,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 453,
+    "fallback": 0,
+    "reversal": 102,
+    "expected": 25862.325987377746,
+    "updated": 22307.79825426833,
+    "movers": 423,
+    "promotedMovers": 252,
+    "promoted": 511,
+    "output": 30495130.698921498
+  },
+  {
+    "seed": 12,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 69,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 432,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 24691.116341651785,
+    "updated": 20576.017944156854,
+    "movers": 406,
+    "promotedMovers": 237,
+    "promoted": 497,
+    "output": 29935128.721866753
+  },
+  {
+    "seed": 13,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 56,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 470,
+    "fallback": 0,
+    "reversal": 114,
+    "expected": 25773.533919813017,
+    "updated": 20770.86046646534,
+    "movers": 402,
+    "promotedMovers": 218,
+    "promoted": 458,
+    "output": 29651486.150635965
+  },
+  {
+    "seed": 14,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 66,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 397,
+    "fallback": 0,
+    "reversal": 88,
+    "expected": 21828.76231020135,
+    "updated": 18131.601149537375,
+    "movers": 368,
+    "promotedMovers": 213,
+    "promoted": 445,
+    "output": 30532497.614089403
+  },
+  {
+    "seed": 15,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 53,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 402,
+    "fallback": 0,
+    "reversal": 88,
+    "expected": 22011.12995340853,
+    "updated": 18719.473693323274,
+    "movers": 369,
+    "promotedMovers": 226,
+    "promoted": 451,
+    "output": 30573675.84497293
+  },
+  {
+    "seed": 16,
+    "preference": "promotion",
+    "search": "ranked",
+    "opening": {
+      "applicants": 55,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 454,
+    "fallback": 0,
+    "reversal": 100,
+    "expected": 25022.11943165491,
+    "updated": 21026.387023327297,
+    "movers": 426,
+    "promotedMovers": 250,
+    "promoted": 547,
+    "output": 29906473.50452908
+  },
+  {
+    "seed": 1,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 62,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 424,
+    "fallback": 0,
+    "reversal": 83,
+    "expected": 26372.94550542376,
+    "updated": 22654.92297448138,
+    "movers": 402,
+    "promotedMovers": 243,
+    "promoted": 548,
+    "output": 30102601.28628897
+  },
+  {
+    "seed": 2,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 69,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 408,
+    "fallback": 0,
+    "reversal": 98,
+    "expected": 21409.587954858802,
+    "updated": 17947.631457251027,
+    "movers": 355,
+    "promotedMovers": 182,
+    "promoted": 410,
+    "output": 30851791.943089683
+  },
+  {
+    "seed": 3,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 43,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 431,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 24760.927912456595,
+    "updated": 20351.405959186683,
+    "movers": 395,
+    "promotedMovers": 233,
+    "promoted": 493,
+    "output": 30442226.24456324
+  },
+  {
+    "seed": 4,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 62,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 485,
+    "fallback": 0,
+    "reversal": 119,
+    "expected": 26687.124694591093,
+    "updated": 22213.699873205587,
+    "movers": 449,
+    "promotedMovers": 251,
+    "promoted": 499,
+    "output": 30270947.77603946
+  },
+  {
+    "seed": 5,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 47,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 460,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 25363.588867784147,
+    "updated": 21802.774575861673,
+    "movers": 421,
+    "promotedMovers": 239,
+    "promoted": 516,
+    "output": 30227019.984676883
+  },
+  {
+    "seed": 6,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 44,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 434,
+    "fallback": 0,
+    "reversal": 84,
+    "expected": 23720.9706823768,
+    "updated": 20320.780426812922,
+    "movers": 400,
+    "promotedMovers": 235,
+    "promoted": 464,
+    "output": 30007914.287799593
+  },
+  {
+    "seed": 7,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 60,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 386,
+    "fallback": 0,
+    "reversal": 69,
+    "expected": 23571.50626649958,
+    "updated": 20377.928048425125,
+    "movers": 362,
+    "promotedMovers": 185,
+    "promoted": 438,
+    "output": 30041457.12540365
+  },
+  {
+    "seed": 8,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 47,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 456,
+    "fallback": 0,
+    "reversal": 100,
+    "expected": 26889.900862571034,
+    "updated": 22735.892610242863,
+    "movers": 414,
+    "promotedMovers": 231,
+    "promoted": 521,
+    "output": 29174455.035418645
+  },
+  {
+    "seed": 9,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 49,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 456,
+    "fallback": 0,
+    "reversal": 104,
+    "expected": 25402.73631072866,
+    "updated": 21091.00860700682,
+    "movers": 423,
+    "promotedMovers": 257,
+    "promoted": 540,
+    "output": 31133073.8105136
+  },
+  {
+    "seed": 10,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 56,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 435,
+    "fallback": 0,
+    "reversal": 101,
+    "expected": 22263.499603263437,
+    "updated": 18642.894052968873,
+    "movers": 398,
+    "promotedMovers": 228,
+    "promoted": 504,
+    "output": 29816422.730993118
+  },
+  {
+    "seed": 11,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 58,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 453,
+    "fallback": 0,
+    "reversal": 102,
+    "expected": 25862.325987377746,
+    "updated": 22307.79825426833,
+    "movers": 423,
+    "promotedMovers": 252,
+    "promoted": 511,
+    "output": 30495130.698921498
+  },
+  {
+    "seed": 12,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 69,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 432,
+    "fallback": 0,
+    "reversal": 99,
+    "expected": 24691.116341651785,
+    "updated": 20576.017944156854,
+    "movers": 406,
+    "promotedMovers": 237,
+    "promoted": 497,
+    "output": 29935128.721866753
+  },
+  {
+    "seed": 13,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 56,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 470,
+    "fallback": 0,
+    "reversal": 114,
+    "expected": 25773.533919813017,
+    "updated": 20770.86046646534,
+    "movers": 402,
+    "promotedMovers": 218,
+    "promoted": 458,
+    "output": 29651486.150635965
+  },
+  {
+    "seed": 14,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 66,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 397,
+    "fallback": 0,
+    "reversal": 88,
+    "expected": 21828.76231020135,
+    "updated": 18131.601149537375,
+    "movers": 368,
+    "promotedMovers": 213,
+    "promoted": 445,
+    "output": 30532497.614089403
+  },
+  {
+    "seed": 15,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 53,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 402,
+    "fallback": 0,
+    "reversal": 88,
+    "expected": 22011.12995340853,
+    "updated": 18719.473693323274,
+    "movers": 369,
+    "promotedMovers": 226,
+    "promoted": 451,
+    "output": 30573675.84497293
+  },
+  {
+    "seed": 16,
+    "preference": "promotion",
+    "search": "first",
+    "opening": {
+      "applicants": 55,
+      "profitable": 0,
+      "regret": 0,
+      "affected": 0
+    },
+    "hires": 454,
+    "fallback": 0,
+    "reversal": 100,
+    "expected": 25022.11943165491,
+    "updated": 21026.387023327297,
+    "movers": 426,
+    "promotedMovers": 250,
+    "promoted": 547,
+    "output": 29906473.50452908
+  },
+  {
+    "seed": 1,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 916,
+      "profitable": 249,
+      "regret": 1968.8504660540443,
+      "affected": 878
+    },
+    "hires": 5649,
+    "fallback": 1863,
+    "reversal": 0,
+    "expected": 39323.19060484909,
+    "updated": 39323.19060484909,
+    "movers": 4790,
+    "promotedMovers": 232,
+    "promoted": 541,
+    "output": 30232639.909741502
+  },
+  {
+    "seed": 2,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 924,
+      "profitable": 269,
+      "regret": 2198.7973471545374,
+      "affected": 993
+    },
+    "hires": 5744,
+    "fallback": 1877,
+    "reversal": 0,
+    "expected": 40947.1103246019,
+    "updated": 40947.1103246019,
+    "movers": 4830,
+    "promotedMovers": 195,
+    "promoted": 414,
+    "output": 30711410.459601574
+  },
+  {
+    "seed": 3,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 920,
+      "profitable": 272,
+      "regret": 2343.4068420828653,
+      "affected": 1078
+    },
+    "hires": 5552,
+    "fallback": 1752,
+    "reversal": 0,
+    "expected": 38943.78671674952,
+    "updated": 38943.78671674952,
+    "movers": 4700,
+    "promotedMovers": 211,
+    "promoted": 507,
+    "output": 30126915.631972305
+  },
+  {
+    "seed": 4,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 901,
+      "profitable": 270,
+      "regret": 2373.267702250376,
+      "affected": 766
+    },
+    "hires": 5671,
+    "fallback": 1788,
+    "reversal": 0,
+    "expected": 41193.436019831955,
+    "updated": 41193.436019831955,
+    "movers": 4813,
+    "promotedMovers": 212,
+    "promoted": 503,
+    "output": 30210573.808152054
+  },
+  {
+    "seed": 5,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 902,
+      "profitable": 242,
+      "regret": 1897.6511149529065,
+      "affected": 719
+    },
+    "hires": 5577,
+    "fallback": 1674,
+    "reversal": 0,
+    "expected": 41735.55108798559,
+    "updated": 41735.55108798559,
+    "movers": 4856,
+    "promotedMovers": 235,
+    "promoted": 498,
+    "output": 30187069.24743706
+  },
+  {
+    "seed": 6,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 904,
+      "profitable": 279,
+      "regret": 2469.8705539449993,
+      "affected": 1400
+    },
+    "hires": 5710,
+    "fallback": 1979,
+    "reversal": 0,
+    "expected": 40239.575873837006,
+    "updated": 40239.575873837006,
+    "movers": 4780,
+    "promotedMovers": 205,
+    "promoted": 466,
+    "output": 29822464.067296654
+  },
+  {
+    "seed": 7,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 850,
+      "profitable": 216,
+      "regret": 1730.45690952896,
+      "affected": 518
+    },
+    "hires": 5712,
+    "fallback": 1736,
+    "reversal": 0,
+    "expected": 42317.304032770255,
+    "updated": 42317.304032770255,
+    "movers": 4899,
+    "promotedMovers": 212,
+    "promoted": 468,
+    "output": 29939596.735374592
+  },
+  {
+    "seed": 8,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 923,
+      "profitable": 257,
+      "regret": 2216.742360670367,
+      "affected": 807
+    },
+    "hires": 5647,
+    "fallback": 1853,
+    "reversal": 0,
+    "expected": 39956.11559060557,
+    "updated": 39956.11559060557,
+    "movers": 4796,
+    "promotedMovers": 217,
+    "promoted": 511,
+    "output": 29225824.073504455
+  },
+  {
+    "seed": 9,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 890,
+      "profitable": 263,
+      "regret": 1987.2126124344943,
+      "affected": 1023
+    },
+    "hires": 5612,
+    "fallback": 1879,
+    "reversal": 0,
+    "expected": 40940.786752866436,
+    "updated": 40940.786752866436,
+    "movers": 4787,
+    "promotedMovers": 217,
+    "promoted": 534,
+    "output": 31335395.21779817
+  },
+  {
+    "seed": 10,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 958,
+      "profitable": 278,
+      "regret": 2520.7179912761517,
+      "affected": 739
+    },
+    "hires": 5571,
+    "fallback": 1758,
+    "reversal": 0,
+    "expected": 40138.23641708134,
+    "updated": 40138.23641708134,
+    "movers": 4748,
+    "promotedMovers": 198,
+    "promoted": 490,
+    "output": 29546909.63378202
+  },
+  {
+    "seed": 11,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 884,
+      "profitable": 231,
+      "regret": 1779.8168922643827,
+      "affected": 881
+    },
+    "hires": 5641,
+    "fallback": 1869,
+    "reversal": 0,
+    "expected": 39579.36560512519,
+    "updated": 39579.36560512519,
+    "movers": 4774,
+    "promotedMovers": 224,
+    "promoted": 522,
+    "output": 30300316.73892331
+  },
+  {
+    "seed": 12,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 923,
+      "profitable": 237,
+      "regret": 1853.7909252816953,
+      "affected": 456
+    },
+    "hires": 5522,
+    "fallback": 1803,
+    "reversal": 0,
+    "expected": 39157.110059741135,
+    "updated": 39157.110059741135,
+    "movers": 4733,
+    "promotedMovers": 214,
+    "promoted": 480,
+    "output": 29749053.13079955
+  },
+  {
+    "seed": 13,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 974,
+      "profitable": 285,
+      "regret": 2382.7235210224517,
+      "affected": 1519
+    },
+    "hires": 5498,
+    "fallback": 1806,
+    "reversal": 0,
+    "expected": 39457.253948615114,
+    "updated": 39457.253948615114,
+    "movers": 4674,
+    "promotedMovers": 198,
+    "promoted": 442,
+    "output": 29810166.066826243
+  },
+  {
+    "seed": 14,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 883,
+      "profitable": 241,
+      "regret": 1953.385134688117,
+      "affected": 612
+    },
+    "hires": 5719,
+    "fallback": 1872,
+    "reversal": 0,
+    "expected": 41287.332451155475,
+    "updated": 41287.332451155475,
+    "movers": 4858,
+    "promotedMovers": 183,
+    "promoted": 464,
+    "output": 30600928.50961278
+  },
+  {
+    "seed": 15,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 880,
+      "profitable": 266,
+      "regret": 2417.5554375724428,
+      "affected": 783
+    },
+    "hires": 5630,
+    "fallback": 1830,
+    "reversal": 0,
+    "expected": 40045.07820133419,
+    "updated": 40045.07820133419,
+    "movers": 4771,
+    "promotedMovers": 189,
+    "promoted": 463,
+    "output": 30299258.73843667
+  },
+  {
+    "seed": 16,
+    "preference": "evaluation",
+    "search": "ranked",
+    "opening": {
+      "applicants": 969,
+      "profitable": 249,
+      "regret": 2203.3405959481693,
+      "affected": 1046
+    },
+    "hires": 5650,
+    "fallback": 1763,
+    "reversal": 0,
+    "expected": 40931.43808062316,
+    "updated": 40931.43808062316,
+    "movers": 4853,
+    "promotedMovers": 248,
+    "promoted": 540,
+    "output": 29757694.96399672
+  },
+  {
+    "seed": 1,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 916,
+      "profitable": 310,
+      "regret": 2375.428484129851,
+      "affected": 596
+    },
+    "hires": 3761,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39327.5874513366,
+    "updated": 39327.5874513366,
+    "movers": 3761,
+    "promotedMovers": 226,
+    "promoted": 529,
+    "output": 30161855.384730864
+  },
+  {
+    "seed": 2,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 924,
+      "profitable": 332,
+      "regret": 2284.7271382708486,
+      "affected": 495
+    },
+    "hires": 3763,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 38787.72258954694,
+    "updated": 38787.72258954694,
+    "movers": 3763,
+    "promotedMovers": 194,
+    "promoted": 417,
+    "output": 30936993.5500014
+  },
+  {
+    "seed": 3,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 920,
+      "profitable": 320,
+      "regret": 2172.408627029824,
+      "affected": 367
+    },
+    "hires": 3651,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 37052.571070154496,
+    "updated": 37052.571070154496,
+    "movers": 3651,
+    "promotedMovers": 199,
+    "promoted": 502,
+    "output": 30177968.496199675
+  },
+  {
+    "seed": 4,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 901,
+      "profitable": 324,
+      "regret": 2685.3002699078693,
+      "affected": 449
+    },
+    "hires": 3749,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39536.03848995602,
+    "updated": 39536.03848995602,
+    "movers": 3749,
+    "promotedMovers": 203,
+    "promoted": 507,
+    "output": 30204509.760506835
+  },
+  {
+    "seed": 5,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 902,
+      "profitable": 311,
+      "regret": 2442.1837369385303,
+      "affected": 364
+    },
+    "hires": 3853,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39675.17148273296,
+    "updated": 39675.17148273296,
+    "movers": 3853,
+    "promotedMovers": 234,
+    "promoted": 510,
+    "output": 30138118.57538139
+  },
+  {
+    "seed": 6,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 904,
+      "profitable": 350,
+      "regret": 2593.0108826392757,
+      "affected": 506
+    },
+    "hires": 3694,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 38633.02926485275,
+    "updated": 38633.02926485275,
+    "movers": 3694,
+    "promotedMovers": 201,
+    "promoted": 470,
+    "output": 29909718.27346505
+  },
+  {
+    "seed": 7,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 850,
+      "profitable": 280,
+      "regret": 2201.8436128519843,
+      "affected": 402
+    },
+    "hires": 3876,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 40504.90140568704,
+    "updated": 40504.90140568704,
+    "movers": 3876,
+    "promotedMovers": 207,
+    "promoted": 463,
+    "output": 30002250.72577076
+  },
+  {
+    "seed": 8,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 923,
+      "profitable": 338,
+      "regret": 2447.12650901922,
+      "affected": 968
+    },
+    "hires": 3694,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 37553.75964498134,
+    "updated": 37553.75964498134,
+    "movers": 3694,
+    "promotedMovers": 216,
+    "promoted": 528,
+    "output": 29135890.00809677
+  },
+  {
+    "seed": 9,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 890,
+      "profitable": 351,
+      "regret": 2682.8529543938607,
+      "affected": 377
+    },
+    "hires": 3656,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39322.71029861665,
+    "updated": 39322.71029861665,
+    "movers": 3656,
+    "promotedMovers": 210,
+    "promoted": 538,
+    "output": 31215627.153050706
+  },
+  {
+    "seed": 10,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 958,
+      "profitable": 349,
+      "regret": 2425.8119018057087,
+      "affected": 506
+    },
+    "hires": 3741,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39211.52763660307,
+    "updated": 39211.52763660307,
+    "movers": 3741,
+    "promotedMovers": 193,
+    "promoted": 484,
+    "output": 29574166.20583693
+  },
+  {
+    "seed": 11,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 884,
+      "profitable": 303,
+      "regret": 2177.1893039953948,
+      "affected": 299
+    },
+    "hires": 3678,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 37492.557610554606,
+    "updated": 37492.557610554606,
+    "movers": 3678,
+    "promotedMovers": 209,
+    "promoted": 511,
+    "output": 30377241.559225433
+  },
+  {
+    "seed": 12,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 923,
+      "profitable": 328,
+      "regret": 2654.2168383028197,
+      "affected": 530
+    },
+    "hires": 3654,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 37668.186198730844,
+    "updated": 37668.186198730844,
+    "movers": 3654,
+    "promotedMovers": 202,
+    "promoted": 483,
+    "output": 29807155.76370524
+  },
+  {
+    "seed": 13,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 974,
+      "profitable": 341,
+      "regret": 2705.7927064992364,
+      "affected": 499
+    },
+    "hires": 3650,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 38278.949795457964,
+    "updated": 38278.949795457964,
+    "movers": 3650,
+    "promotedMovers": 185,
+    "promoted": 457,
+    "output": 29730107.43238448
+  },
+  {
+    "seed": 14,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 883,
+      "profitable": 324,
+      "regret": 2609.9274785824377,
+      "affected": 631
+    },
+    "hires": 3778,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 39520.41954144233,
+    "updated": 39520.41954144233,
+    "movers": 3778,
+    "promotedMovers": 177,
+    "promoted": 462,
+    "output": 30579317.229559816
+  },
+  {
+    "seed": 15,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 880,
+      "profitable": 320,
+      "regret": 2515.4678982126106,
+      "affected": 311
+    },
+    "hires": 3695,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 37848.36614603467,
+    "updated": 37848.36614603467,
+    "movers": 3695,
+    "promotedMovers": 179,
+    "promoted": 462,
+    "output": 30445921.476867005
+  },
+  {
+    "seed": 16,
+    "preference": "evaluation",
+    "search": "first",
+    "opening": {
+      "applicants": 969,
+      "profitable": 337,
+      "regret": 2844.7279110873783,
+      "affected": 626
+    },
+    "hires": 3908,
+    "fallback": 0,
+    "reversal": 0,
+    "expected": 40315.081151302904,
+    "updated": 40315.081151302904,
+    "movers": 3908,
+    "promotedMovers": 252,
+    "promoted": 553,
+    "output": 29926824.055630952
+  }
+]

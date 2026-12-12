@@ -19,7 +19,12 @@
     "test:watch": "vitest",
     "research:plan": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts --plan",
     "research:verify": "node --import ./scripts/research/register.mjs --test scripts/research/quarterly/verify.test.ts",
-    "research:run": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts"
+    "research:run": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts",
+    "research:channels": "node --import ./scripts/research/register.mjs scripts/research/channels.ts && node scripts/research/channel-points.mjs",
+    "research:channels:verify": "node scripts/research/verify-channels.mjs",
+    "research:strength": "node --import ./scripts/research/register.mjs scripts/research/strength.ts && node --import ./scripts/research/register.mjs scripts/research/strength.ts --sensitivity && node scripts/research/strength-summary.mjs && node --import ./scripts/research/register.mjs scripts/research/strength-paths.ts",
+    "research:strength:verify": "node scripts/research/strength-summary.mjs --verify",
+    "research:arena": "node --import ./scripts/research/register.mjs scripts/research/arena.ts"
   },
   "engines": {
     "node": ">=22.12.0"

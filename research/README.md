@@ -1,20 +1,30 @@
-# 研究レポートと実験データ
+# 実験データと再現手順
 
-各レポートに実験条件、結果、解釈をまとめています。結果は架空の企業を使ったシミュレーションに基づきます。
+**[Peter Lab 研究レポートを読む](../output/README.md)**
 
-## 研究の問い
+研究の結論と考察は上記の1ファイルにまとめています。以下の各フォルダにはデータの定義、実験条件、再現方法を収録しています。
 
-| 問い | 実験 |
-| --- | --- |
-| [新卒採用と定年を加えると、人材の流出はどう変わるか](peter-quarterly-2026-10/README.md) | 四半期モデルで最長20年を追跡（4,608市場） |
-| [現職での能力を昇進に反映しない企業は人材を失うか](peter-retention-2026-10/README.md) | 採用と昇進の基準を分けて検証 |
-| [社員の過小評価は転職にどうつながるか](peter-staged-2026-09/README.md) | 単一企業の配置から企業間の転職まで段階的に検証 |
+| 実験 | 規模 | 集計データ |
+| --- | ---: | --- |
+| [専門職と不完全な適性検査](peter-specialist-2026-12/README.md) | 2,240市場 | [7条件の集計](peter-specialist-2026-12/summary.csv)・[対応差](peter-specialist-2026-12/effects.csv) |
+| [人数制約と降格](peter-mobility-2026-12/README.md) | 主480市場・補足96市場 | [18条件の集計](peter-mobility-2026-12/summary.csv)・[対応差](peter-mobility-2026-12/effects.csv) |
+| [企業の総合力](peter-strength-2026-12/README.md) | 1,600市場 | [主実験](peter-strength-2026-12/summary.json)・[追加実験](peter-strength-2026-12/sensitivity.json) |
+| [社内選抜と転職判断](peter-channels-2026-12/README.md) | 5,632市場 | [要因別の推定値](peter-channels-2026-12/summary.json) |
+| [応募戦略](peter-arena-2026-12/README.md) | 96市場 | [市場別の記録](peter-arena-2026-12/search.json) |
+| [四半期採用と定年](peter-quarterly-2026-10/README.md) | 4,608市場 | [制度差と区間](peter-quarterly-2026-10/effects.csv) |
+| [採用と昇進の分離](peter-retention-2026-10/README.md) | 3,968市場 | [制度差と区間](peter-retention-2026-10/effects.csv) |
+| [単一企業の配置と過小評価](peter-staged-2026-09/README.md) | 3,840企業試行 | [主比較46件](peter-staged-2026-09/primary-contrasts.csv) |
+| [月次の5社市場](peter-promotion-market-2026-09/README.md) | 3,072市場 | [累積成果の比較108件](peter-promotion-market-2026-09/output-contrasts.csv) |
+| [給与・成長を含む初期モデル](peter-lab-2026-09/README.md) | 研修を除く26,112企業試行 | [純成果の比較306件](peter-lab-2026-09/report-net-contrasts.csv) |
 
-## 旧モデルの研究
+同じ初期条件や過去の対照データを複数の実験で使うため、行数や試行数の合計は独立標本数を表しません。
 
-モデルによって転職のルールや評価指標が異なります。再現には各レポートに記載のバージョンを使ってください。
+## 結果を追加するとき
 
-- [モデル2.0 での5社間の転職と昇進](peter-promotion-market-2026-09/README.md)
-- [モデル1.0 での能力成長と給与を含む実験](peter-lab-2026-09/README.md)
+[研究レポート](../output/README.md)の該当する節に、問い、比較条件、指標の単位、結果、解釈の限界を追記します。実験フォルダには計画・データ・検算方法を置き、この表からリンクします。個別のレポートや印刷用ファイルを追加する必要はありません。
 
-[シミュレーターで試す](../docs/experiments.md) · [コマンドで再現する](../scripts/research/README.md) · [トップに戻る](../README.md)
+## 過去の版を再現するとき
+
+[コマンドと対象コミット](../scripts/research/README.md)を確認してください。旧版の本文やPDFを参照する検証処理は、当時のチェックアウトで実行します。統合前の[実験別の本文](https://github.com/YuichiHirano/peter-principle-research/tree/c7e462a2b26bd64571d6549c49627c5f4c991f1958748209c6518378d25bd492/research)と[印刷版](https://github.com/YuichiHirano/peter-principle-research/tree/c7e462a2b26bd64571d6549c49627c5f4c991f1958748209c6518378d25bd492/output/pdf)はGit履歴に残しています。
+
+[モデルの仮定と数式](../docs/model.md) · [トップに戻る](../README.md)
