@@ -1,0 +1,15 @@
+[project]
+name = "peter-lab-research"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.3.5",
+    "pandas==2.2.3",
+    "pypdf==6.10.0",
+    "reportlab==4.4.9",
+    "scipy==1.18.1",
+]
+
+[tool.uv]
+package = false

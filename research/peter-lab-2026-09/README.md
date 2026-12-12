@@ -58,13 +58,10 @@ Markdownには同じLaTeX数式、`equations.json`には全表示数式の番号
 モデル1.1.0時点のコードを別ディレクトリに取り出してから実行する。現行モデル2.0のCLIでは旧モデルとの一致を検証できない。原実験の生データは同梱済みで、本文の再生成に全シミュレーションの再実行は不要。
 
 ```bash
-git worktree add --detach ../peter-lab-report-v1 90019b6
+git worktree add --detach ../peter-lab-report-v1 95c73ad
 cd ../peter-lab-report-v1
-python3 -m venv .venv-research
-source .venv-research/bin/activate
-python -m pip install -r scripts/research/requirements.txt
-python scripts/research/report.py
-python scripts/research/verify_report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/verify_report.py
 npm ci
 npm test
 npm run research:verify
@@ -76,15 +73,15 @@ node --import ./scripts/research/register.mjs scripts/research/verify_compatibil
 原実験全体を再実行するときは、元のコードを別ディレクトリで使う（既存の作業フォルダを書き換えない）。
 
 ```bash
-git worktree add --detach ../peter-lab-study-v1 4d3a602764a213ae5e8edfcd4d734c9885bb4c27
+git worktree add --detach ../peter-lab-study-v1 3c82e98
 cd ../peter-lab-study-v1
 npm ci
 npm run research:verify
 npm run research:run
-python scripts/research/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/analyze.py
 ```
 
-この最後のPythonは、上で有効にした依存環境を使用する。保存コミットの `analyze.py` は原実験全351比較を解析する。本稿の本文は、上記 `peter-lab-report-v1` に戻って `report.py` を実行する。
+保存コミットの `analyze.py` は原実験全351比較を解析する。本稿の本文は、上記 `peter-lab-report-v1` に戻って `report.py` を実行する。
 
 モデル2.0のCLIは、固定能力・昇進目的の企業間転職を扱う新規実験 `peter-promotion-market-2026-09` に対応する。旧研究と出力先・指標・集計単位が異なる。詳細は [現行CLIの計画](../../scripts/research/README.md) を参照。本稿の306比較と新モデルの結果を混同しない。
 

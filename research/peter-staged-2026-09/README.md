@@ -32,15 +32,12 @@
 - `analysis.json`：解析件数・解析コードSHA-256。`verification.json`：自動照合結果とPDFハッシュ。
 - `equations.json`：全26数式のLaTeX・番号・説明。`figures/`：全5図のPNG/PDF。
 
-原始データから再解析・再描画する場合：
+原始データから再解析・再描画する場合は、[月次モデルの実行手順](../../scripts/research/README.md)に従い、コミット `9394628` の別チェックアウトで uv を使う。
 
 ```bash
-python3 -m venv .venv-research
-source .venv-research/bin/activate
-python -m pip install -r scripts/research/requirements.txt
-python scripts/research/staged/analyze.py
-python scripts/research/staged/report.py
-python scripts/research/staged/verify.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/verify.py
 ```
 
 全シミュレーションを再実行する場合：

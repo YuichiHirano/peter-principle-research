@@ -13,3 +13,4 @@ research/**/.cache/
 scripts/research/**/__pycache__/
 tmp/pdfs/
 .venv-research/
+.venv/

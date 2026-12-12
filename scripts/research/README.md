@@ -2,20 +2,18 @@
 
 現行モデルの実験は、[起動と検証](../../README.md#起動と検証)に従ってリポジトリ直下で `pnpm install --frozen-lockfile` を実行してから開始する。
 
+Python の処理には [uv](../../docs/development.md#研究用の-python-環境) を使う。リポジトリ直下で `uv run --locked scripts/research/staged/test_assignment.py` を実行すると、固定した環境で配置計算を検証できる。
+
 現行モデル3.0の検証は [四半期・新卒採用・定年](../../research/peter-quarterly-2026-10/README.md)。4,608市場・20年間を追加計算し、旧月次1,728市場と比較した。実験コード・ソースハッシュ・生データ・図表・PDFを保存している。
 
 ```bash
 pnpm run research:plan
 pnpm run research:verify
-pnpm run research:run
-python scripts/research/quarterly/analyze.py
-python scripts/research/quarterly/report.py
-python scripts/research/quarterly/verify.py
 ```
 
-Python依存は `requirements.txt`。同梱データの再解析にはシミュレーションの再実行は不要。モデル／計画変更後は別study IDが必要。
+[四半期研究の再解析・レポート生成・検証](../../research/peter-quarterly-2026-10/README.md#再実行)は、保存されたソースハッシュと一致する公開時点のコードで行う。再解析にはシミュレーションの再実行は不要。`pnpm run research:run` でモデルや計画を変更して実験する場合は別の study ID が必要。
 
-**以下の月次研究の再実行コマンドは、コミット `a4c6993` の別チェックアウトで実行すること。** 現行の四半期モデルでは時間単位・年齢・保存形式が異なるため互換性はない。旧資料と生データは上書きしていない。
+**以下の月次研究の再実行コマンドは、コミット `9394628` の別チェックアウトで実行すること。** 現行の四半期モデルでは時間単位・年齢・保存形式が異なるため互換性はない。旧コミットには `uv.lock` がないため、当時の `scripts/research/requirements.txt` を `uv run` に渡す。段階別研究と5社市場の検証には、各 `manifest.json` の `sourceCommit` を含む元の Git 履歴も必要になる。
 
 ## 旧月次モデルの人材流出検証
 
@@ -24,9 +22,9 @@ Python依存は `requirements.txt`。同梱データの再解析にはシミュ�
 ```bash
 node --import ./scripts/research/register.mjs --test scripts/research/retention/verify.test.ts
 node --import ./scripts/research/register.mjs scripts/research/retention/run.ts
-python scripts/research/retention/analyze.py
-python scripts/research/retention/report.py
-python scripts/research/retention/verify.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/verify.py
 ```
 
 ## 段階別研究（以下は旧月次モデル）
@@ -36,27 +34,26 @@ python scripts/research/retention/verify.py
 ```bash
 node --import ./scripts/research/register.mjs scripts/research/staged/run.ts --plan
 node --import ./scripts/research/register.mjs --test scripts/research/staged/verify.test.ts
-python scripts/research/staged/test_assignment.py
 node --import ./scripts/research/register.mjs scripts/research/staged/run.ts
-python scripts/research/staged/analyze.py
-python scripts/research/staged/report.py
-python scripts/research/staged/verify.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/staged/verify.py
 ```
 
-Python依存は `requirements.txt`。同梱生データからの再解析には再シミュレーション不要。段階別研究のPDFは `output/pdf/peter-lab-research-2026-09.pdf`。新しい条件は別study IDで実行する。
+同梱生データからの再解析には再シミュレーション不要。段階別研究のPDFは `output/pdf/peter-lab-research-2026-09.pdf`。新しい条件は別study IDで実行する。
 
 ## 先行する5社市場の研究
 
 
-以下はモデル2.0.0当時のコマンドである。原実験の再解析コードはGit `90019b6`（研修除外レポート）および `4d3a602764a213ae5e8edfcd4d734c9885bb4c27`（原実験）に保持されている。
+以下はモデル2.0.0当時のコマンドである。原実験の再解析コードはGit `95c73ad`（研修除外レポート）および `3c82e98`（原実験）に保持されている。
 
 ```bash
 node --import ./scripts/research/register.mjs scripts/research/run.ts --plan
 node --import ./scripts/research/register.mjs scripts/research/verify.ts
 node --import ./scripts/research/register.mjs scripts/research/run.ts
-python scripts/research/analyze.py
-python scripts/research/report_v2.py
-python scripts/research/verify_report_v2.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/report_v2.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/verify_report_v2.py
 ```
 
 `research:plan` は計画の表示のみ。`research:run` は新規の `research/peter-promotion-market-2026-09` に書く。旧研究のファイルを上書きしない。ソース変更後は別のstudy IDを使う。
@@ -65,7 +62,7 @@ python scripts/research/verify_report_v2.py
 
 主指標は120か月の自社累積成果。各環境で現職能力重視との差をシード単位で取る。全108比較（12環境 × 3比較制度 × 3時点）の累積成果の検定にHolm補正を適用する。補助指標の区間・検定は探索的。試行数は結果を見る前に64に固定し、有意になるまで追加しない。
 
-解析は平均差、Monte Carlo標準誤差、Student tの点ごとの95%区間、10,000回のペアbootstrap百分位区間、Holm補正p値を出力する。定義と限界は [モデル文書](../../docs/model.md) に記載。Python依存は `requirements.txt`。データ取得・解析から論文本文の解釈を分ける。
+解析は平均差、Monte Carlo標準誤差、Student tの点ごとの95%区間、10,000回のペアbootstrap百分位区間、Holm補正p値を出力する。定義と限界は [モデル文書](../../docs/model.md) に記載。データ取得・解析から論文本文の解釈を分ける。
 
 `report_v2.py` と `figures_v2.py` が旧月次モデルの本文・5図・26数式を生成し、`verify_report_v2.py` がソース・統計・PDFの整合を検証する。`render_report.py` は出力先・モデル表記を引数で切り替える共通描画器。5社市場のPDFは `output/pdf/peter-lab-research-2026-09-model-2-market.pdf`。日本語TrueTypeフォントを `PETER_REPORT_FONT` で指定できる（既定はmacOSのArial Unicode）。
 
