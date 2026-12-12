@@ -1,11 +1,13 @@
 # 研究レポートと実験CLI
 
+現行モデルの実験は、[起動と検証](../../README.md#起動と検証)に従ってリポジトリ直下で `pnpm install --frozen-lockfile` を実行してから開始する。
+
 現行モデル3.0の検証は [四半期・新卒採用・定年](../../research/peter-quarterly-2026-10/README.md)。4,608市場・20年間を追加計算し、旧月次1,728市場と比較した。実験コード・ソースハッシュ・生データ・図表・PDFを保存している。
 
 ```bash
-npm run research:plan
-npm run research:verify
-npm run research:run
+pnpm run research:plan
+pnpm run research:verify
+pnpm run research:run
 python scripts/research/quarterly/analyze.py
 python scripts/research/quarterly/report.py
 python scripts/research/quarterly/verify.py

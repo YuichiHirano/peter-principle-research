@@ -4,23 +4,34 @@ Peter Lab は React、TypeScript、Vite で構築しています。サーバーA
 
 ## 開発環境
 
-[起動と検証](../README.md#起動と検証)に従って依存関係をインストールします。開発時の確認環境は macOS、Apple M4 Pro、Node.js 25.6.1 です。
+Node.js 22.12 以降と [pnpm](https://pnpm.io/ja/installation) を使用します。CI では Node.js 24 を使います。pnpm のバージョンは `package.json` の `devEngines.packageManager` で 12.29.0 に固定しています。
+
+初回はリポジトリ直下で依存関係をインストールし、開発サーバーを起動します。以前の環境から移行する場合は、先に既存の `node_modules/` を退避してください。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run dev
+```
 
 ## テストとビルド
 
+テストと本番ビルドの確認は別のターミナルで実行します。
+
 ```bash
-npm run lint
-npm test
-npm run research:verify
-npm run build
-npm run preview
+pnpm run lint
+pnpm test
+pnpm run research:verify
+pnpm run build
+pnpm run preview
 ```
 
-GitHub Actions でも Node.js 24 で同じ検証を実行します。`npm run lint` は Oxlint で `src/`、`scripts/`、`vite.config.ts` を検査し、警告があれば失敗します。研究の再現に使うコードを保つため、[設定](../.oxlintrc.json)で市場モデル2ファイルの配列コピーと、研究テストで比較対象から外す分割代入の変数を例外にしています。
+`pnpm run lint` は Oxlint で `src/`、`scripts/`、`vite.config.ts` を検査し、警告があれば失敗します。研究の再現に使うコードを保つため、[設定](../.oxlintrc.json)で市場モデル2ファイルの配列コピーと、研究テストで比較対象から外す分割代入の変数を例外にしています。
 
-ビルドの出力先は `dist/`、プレビューは http://127.0.0.1:4173/ です。外部フォント・計測サービス・画像CDNへの接続はありません。スマートフォン幅390pxで操作できます。
+依存関係の更新時は `pnpm-lock.yaml` の差分も確認してください。`pnpm-workspace.yaml` で公開後24時間未満のバージョンを除外し、未審査の依存パッケージのビルドスクリプトがあればインストールを停止します。`fsevents` のビルドスクリプトは実行しません。
 
-一括実験の処理時間を計測するには、`npm run build` の後に `node scripts/benchmark.mjs` を実行します。
+開発サーバーは http://127.0.0.1:5173/ 、本番ビルドのプレビューは http://127.0.0.1:4173/ で開けます。公開ファイルの出力先は `dist/` です。外部フォント・計測サービス・画像CDNへの接続はありません。スマートフォン幅390pxで操作できます。
+
+一括実験の処理時間を計測するには、`pnpm run build` の後に `node scripts/benchmark.mjs` を実行します。
 
 ## 設計と検証記録
 
