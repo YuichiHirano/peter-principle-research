@@ -5,7 +5,7 @@
 昇進の判断で、今の仕事の成果と次の役職への適性のどちらを重視するか。昇進基準を変えながら、人材の流出と組織の成果への影響を調べます。
 
 - [研究レポートと実験データ](research/README.md)
-- [シミュレーターの使い方](docs/experiments.md)
+- [シミュレーターを開く](https://yuichihirano.github.io/peter-principle-research/) · [使い方](docs/experiments.md)
 - [モデルの仮定と数式](docs/model.md)
 
 ## 起動と検証

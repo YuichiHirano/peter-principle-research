@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "overrides": [
+    {
+      "files": ["scripts/research/**/verify.test.ts"],
+      "rules": { "no-unused-vars": ["error", { "ignoreRestSiblings": true }] }
+    },
+    {
+      "files": ["src/simulation/market.ts", "scripts/research/retention/market.ts"],
+      "rules": { "unicorn/no-useless-spread": "off" }
+    }
+  ]
+}
