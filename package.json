@@ -3,10 +3,18 @@
   "private": true,
   "version": "3.0.0",
   "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "lint": "oxlint --deny-warnings src scripts vite.config.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "research:plan": "node --import ./scripts/research/register.mjs scripts/research/quarterly/run.ts --plan",
@@ -26,8 +34,9 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "@vitejs/plugin-react": "6.1.1",
+    "oxlint": "1.96.0",
     "typescript": "7.0.2",
-    "vite": "8.2.2",
-    "vitest": "4.1.11"
+    "vite": "8.2.4",
+    "vitest": "4.1.12"
   }
 }

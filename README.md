@@ -5,16 +5,16 @@
 昇進の判断で、今の仕事の成果と次の役職への適性のどちらを重視するか。昇進基準を変えながら、人材の流出と組織の成果への影響を調べます。
 
 - [研究レポートと実験データ](research/README.md)
-- [シミュレーターの使い方](docs/experiments.md)
+- [シミュレーターを開く](https://yuichihirano.github.io/peter-principle-research/) · [使い方](docs/experiments.md)
 - [モデルの仮定と数式](docs/model.md)
 
 ## 起動と検証
 
-Node.js 22.12 以降と npm を使用します。
+Node.js 22.12 以降と [pnpm](https://pnpm.io/ja/installation) 12.29.0 を使用します。
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 起動後に [シミュレーター](http://127.0.0.1:5173/) を開きます。計算と保存はブラウザ内で完結します。

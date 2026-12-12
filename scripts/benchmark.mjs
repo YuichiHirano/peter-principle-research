@@ -1,9 +1,9 @@
-// Run after npm run build. Exercises the exact bundled browser worker with a Node message adapter.
+// Run after pnpm run build. Exercises the exact bundled browser worker with a Node message adapter.
 import { Worker } from 'node:worker_threads'
 import { readdir } from 'node:fs/promises'
 import { cpus, platform, release, totalmem } from 'node:os'
 const name = (await readdir(new URL('../dist/assets/', import.meta.url))).find(n => n.startsWith('batch.worker-'))
-if (!name) throw new Error('Run npm run build first')
+if (!name) throw new Error('Run pnpm run build first')
 const bundle = new URL('../dist/assets/' + name, import.meta.url).href
 const source = `const {parentPort}=require('node:worker_threads');globalThis.postMessage=m=>parentPort.postMessage(m);import(${JSON.stringify(bundle)}).then(()=>parentPort.on('message',data=>globalThis.onmessage({data})));`
 const request = { id: 1, count: 100, experiment: { config: { seed: 'benchmark-v3', correlation: .5, duration: 40 }, policyA: { promotion: 'performance' }, policyB: { promotion: 'random' } } }

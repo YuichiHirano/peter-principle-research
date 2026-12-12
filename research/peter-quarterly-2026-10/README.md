@@ -38,12 +38,12 @@
 リポジトリルートで実行する。Node.js 22.12以降。検証環境はNode25.6.1、Python3.13.2、NumPy2.3.5、pandas2.2.3、SciPy1.18.1、Matplotlib3.11.2、ReportLab4.4.9。日本語TrueTypeフォントが必要（既定はmacOSのArial Unicode、`PETER_REPORT_FONT`で変更可能）。依存の詳細は `scripts/research/requirements.txt`。
 
 ```bash
-npm ci
-npm test
-npm run build
-npm run research:verify
-npm run research:plan
-npm run research:run
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run build
+pnpm run research:verify
+pnpm run research:plan
+pnpm run research:run
 python3 -m venv .venv-research
 .venv-research/bin/pip install -r scripts/research/requirements.txt
 .venv-research/bin/python scripts/research/quarterly/analyze.py
