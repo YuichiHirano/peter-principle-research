@@ -44,6 +44,14 @@ uv run --locked scripts/research/staged/test_assignment.py
 
 `uv run --locked` だけでも初回に `.venv/` を作成して同期します。仮想環境の有効化は不要です。依存関係の変更時は `uv add` や `uv remove` を使い、[pyproject.toml](../pyproject.toml) と [uv.lock](../uv.lock) を一緒に更新してください。公開済みの研究を再現する場合は、[研究ごとの実行手順](../scripts/research/README.md)を参照してください。
 
+## Dependabot による脆弱性対応
+
+このリポジトリでは **Dependabot alerts** と **Dependabot security updates** を有効にしています。設定は [Settings → Advanced Security](https://github.com/YuichiHirano/peter-principle-research/settings/security_analysis) で確認できます。[GitHub の設定手順](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates)も参照してください。
+
+[Dependabot のグループ設定](../.github/dependabot.yml)の対象は pnpm の依存関係、`scripts/research/requirements.txt`、GitHub Actions です。通常のバージョン更新 PR は作成しません。修正版がある[アラート](https://github.com/YuichiHirano/peter-principle-research/security/dependabot)に対して、Dependabot が週次スケジュールを待たずに修正 PR の作成を試みます。パッチ・マイナー更新は対象ごとにまとめ、メジャー更新は個別に確認します。
+
+PR では修正版の差分と CI の結果を確認します。研究用 Python パッケージは現在の CI の対象外です。変更時には、上記の uv 環境で配置計算のテストを実行し、[実験の再現手順](../scripts/research/README.md)に沿って影響を確認してください。
+
 ## 設計と検証記録
 
 - [プロダクトバックログ](product-backlog.md) · [実装計画](implementation-plan.md)
