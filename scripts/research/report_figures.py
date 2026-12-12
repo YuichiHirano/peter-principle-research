@@ -1,4 +1,5 @@
 """Render the figures in output/README.md from the archived December runs."""
+import csv
 import gzip
 import json
 import os
@@ -197,6 +198,54 @@ def spillovers():
     save(fig, "market-spillovers")
 
 
+def mobility():
+    folder = ROOT / "research/peter-mobility-2026-12"
+    with (folder / "summary.csv").open() as stream:
+        cells = {r["condition"]: r for r in csv.DictReader(stream)}
+    fig, ax = chart("転入者との交代で、課長・部長とも適性不足が大幅に減った",
+                    "担当者 800〜1,200 人  ｜  10 年間の管理職在任期間に占める適性不足の割合",
+                    [.27, .13, .665, .60])
+    ax.set(ylim=(-.6, 3.6), xlim=(0, 33), xticks=range(0, 31, 5), yticks=[])
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
+    ax.grid(axis="x")
+    for y, role, key in [(3, "課長", "managerLowPct"), (1, "部長", "directorLowPct")]:
+        ax.text(-.345, y-.5, role, transform=ax.get_yaxis_transform(), fontsize=17,
+                va="center", weight="bold")
+        for pos, condition, label, color in [(y, "200-none", "交代なし", MUTED),
+                                               (y-1, "200-external10", "交代あり", BLUE)]:
+            rate = float(cells[condition][key])
+            ax.text(-.035, pos, label, transform=ax.get_yaxis_transform(), fontsize=14,
+                    va="center", ha="right", color=color)
+            ax.barh(pos, rate, height=.56, color=color)
+            ax.text(rate+.6, pos, f"{rate:.1f}%", fontsize=16, color=color, weight="bold", va="center")
+    save(fig, "demotion-fit")
+
+    fig, ax = chart("人数枠を広げるだけでは、5 社の生産量はほぼ変わらない",
+                    "10 年間の生産指数  ｜  初期の生産ペースを 100 とした 32 市場の平均",
+                    [.26, .135, .675, .53])
+    ax.set(xlim=(99.8, 111.7), ylim=(-.5, 4.5), xticks=range(100, 112, 2), yticks=[])
+    ax.grid(axis="x")
+    for y, width in enumerate([500, 200, 100, 50, 0]):
+        label = f"{1000-width:,}〜{1000+width:,} 人" if width else "1,000 人固定"
+        if width == 200:
+            ax.axhspan(y-.46, y+.46, xmin=-.33, xmax=1.01, color="#edf4ff", clip_on=False, zorder=-2)
+        ax.text(-.04, y, label, transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=14, weight="bold" if width==200 else "normal")
+        a, b = [float(cells[f"{width}-{regime}"]["index"]) for regime in ("none", "external10")]
+        ax.plot([a,b], [y,y], lw=2, color="#98b1cf")
+        ax.scatter(a, y, s=72, color=MUTED, marker="s", zorder=3)
+        ax.text(a-.27, y, f"{a:.2f}", color=MUTED, va="center", ha="right", weight="bold")
+        if width:
+            ax.scatter(b, y, s=100, color=BLUE, zorder=3)
+            ax.text(b+.27, y, f"{b:.2f}", color=BLUE, va="center", weight="bold")
+        else:
+            ax.text(a+.3, y, "転職できず、交代の有無で差はゼロ", va="center", color=MUTED)
+    fig.text(.045, .717, "担当者数の範囲", color=MUTED)
+    fig.text(.30, .717, "■ 交代なし", color=MUTED, weight="bold")
+    fig.text(.697, .717, "● 転入者と交代", color=BLUE, weight="bold")
+    save(fig, "headcount-bounds")
+
+
 if __name__ == "__main__":
     setup()
     cells = json.loads((LARGE / "summary.json").read_text())
@@ -205,3 +254,4 @@ if __name__ == "__main__":
     decomposition(summary)
     contrasts(summary)
     spillovers()
+    mobility()

@@ -1,6 +1,6 @@
 import { type Employee } from '../../domain/organization'
 import { RIVAL_STRATEGIES } from '../../simulation/strategies'
-import { DIVISIONS, HEADS, SIZE, score, resolveCompany, transfer, draw, type Market, type Worker } from './enterprise'
+import { DIVISIONS, HEADS, score, resolveCompany, transfer, draw, type Market, type Worker } from './enterprise'
 export { startMarket } from './enterprise'
 
 export const FIRMS = [{ id:'own', name:'PETER', rule:'現職75%' },
@@ -79,7 +79,7 @@ function openingsFor(count:number,certain:number,h:number) {
 
 function target(market:Market,firm:number,manager:boolean) {
   const {seats,policy}=market.companies[firm]!
-  const start=manager?DIVISIONS:HEADS,end=manager?HEADS:SIZE
+  const start=manager?DIVISIONS:HEADS,end=manager?HEADS:seats.length
   const order:{value:number,id:string}[]=[]
   for(let i=start;i<end;i++) {
     const person=seats[i]

@@ -87,7 +87,7 @@ export function score(e:Employee,policy:Policy) {
   const a=e.abilities
   return e.role==='manager'?policy*a.manager+(1-policy)*a.executive:policy*a.contributor+(1-policy)*a.manager
 }
-function promotionScore(e:Worker,policy:Policy,turn:number,noise:number) {
+export function promotionScore(e:Worker,policy:Policy,turn:number,noise:number) {
   if(policy==='lottery') return draw(e.key,turn,2)
   if(!noise || policy===1) return score(e,policy)
   const z=Math.sqrt(-2*Math.log(draw(e.key,turn,3)))*Math.cos(2*Math.PI*draw(e.key,turn,4))
