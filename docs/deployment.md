@@ -4,11 +4,11 @@
 
 ## PR をマージする手順
 
-1. PR の **Files changed** で最新の差分を確認します。**CI** は Node.js 24 で依存関係の復元、lint、アプリと四半期モデルのテスト、型検査、本番ビルドを実行します。[ローカルでの検証手順](development.md)も同じです。
-2. CI の成功後、PR の **Human review** から Actions の実行画面を開きます。承認者は **Review deployments** で `pr-review` を選び、**Approve and deploy** を押します。ここで実行するのは確認したコミットの記録だけです。PR のコードのチェックアウトや Pages の公開は行いません。
-3. **Human review** が成功したら、ドラフトの場合は **Ready for review** にしてからマージします。コミットを追加すると CI と承認が再度必要になります。
+1. 作成者はドラフトの準備ができたら **Ready for review** を押します。**CI** は Node.js 24 で依存関係の復元、lint、アプリと四半期モデルのテスト、型検査、本番ビルドを実行します。[ローカルでの検証手順](development.md)も同じです。
+2. 作成者以外の書き込み権限を持つレビュアーが PR の **Files changed** で差分を確認し、**Review changes → Approve → Submit review** で承認します。レビュー後に差分が変わった場合は再承認が必要です。
+3. **CI** の成功と承認1件がそろったらマージできます。PR からは Pages の成果物のアップロードや公開を行いません。
 
-PR 自体の Approve は作成者本人には使えないため、リポジトリ所有者が自分の PR も確認できるように Actions の環境承認を使います。承認前に PR の最新コミットと Actions の対象コミットが一致していることを確認してください。
+GitHub では作成者が自分の PR を承認することはできません。所有者本人が承認する場合は、別の作成者が PR を開く必要があります。
 
 ## 公開と再実行
 
@@ -21,5 +21,5 @@ PR 自体の Approve は作成者本人には使えないため、リポジト�
 これらの設定はリポジトリを複製しても引き継がれません。
 
 - **Settings → Pages** で公開元を **GitHub Actions** にします。環境 `github-pages` の公開元ブランチは `main` に限定します。公開元が未設定だと `configure-pages` が `Not Found` で失敗します。
-- **Settings → Environments** で `pr-review` に所有者を Required reviewers として登録します。Prevent self-review はオフにし、管理者による承認のスキップは無効にします。この環境にシークレットは不要です。
-- **Settings → Rules → Rulesets** で `main` への変更に PR を必須とし、GitHub Actions の `CI` と `Human review` の成功、`pr-review` 環境へのデプロイ成功を要求します。PR の通常の承認数は 0 にし、ルールを迂回できる対象は指定しません。
+- **Settings → Rules → Rulesets** で対象を `main` にし、**Require a pull request before merging** を有効にします。承認数を1件にし、変更の追加時は以前の承認を取り消します。ルールを迂回できる対象は指定しません。
+- **Require status checks to pass** で GitHub Actions の `CI` を必須にします。

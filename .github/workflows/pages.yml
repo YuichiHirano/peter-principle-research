@@ -35,21 +35,6 @@ jobs:
         with:
           path: dist
 
-  review:
-    name: Human review
-    if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions: {}
-    environment:
-      name: pr-review
-      url: ${{ github.event.pull_request.html_url }}/files
-    steps:
-      - name: Record reviewed commit
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: echo "Reviewed commit $HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
-
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
