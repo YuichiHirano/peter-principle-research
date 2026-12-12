@@ -9,10 +9,14 @@ Peter Lab は React、TypeScript、Vite で構築しています。サーバーA
 ## テストとビルド
 
 ```bash
+npm run lint
 npm test
+npm run research:verify
 npm run build
 npm run preview
 ```
+
+GitHub Actions でも Node.js 24 で同じ検証を実行します。`npm run lint` は Oxlint で `src/`、`scripts/`、`vite.config.ts` を検査し、警告があれば失敗します。研究の再現に使うコードを保つため、[設定](../.oxlintrc.json)で市場モデル2ファイルの配列コピーと、研究テストで比較対象から外す分割代入の変数を例外にしています。
 
 ビルドの出力先は `dist/`、プレビューは http://127.0.0.1:4173/ です。外部フォント・計測サービス・画像CDNへの接続はありません。スマートフォン幅390pxで操作できます。
 
