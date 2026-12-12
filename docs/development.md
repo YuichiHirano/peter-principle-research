@@ -33,6 +33,17 @@ pnpm run preview
 
 一括実験の処理時間を計測するには、`pnpm run build` の後に `node scripts/benchmark.mjs` を実行します。
 
+## 研究用の Python 環境
+
+研究の解析・レポート生成・検証には [uv](https://docs.astral.sh/uv/) を使います。アプリの開発やビルドだけなら Python は不要です。リポジトリ直下で次のコマンドを実行すると、uv が Python 3.13 と依存関係を用意し、配置計算のテストを実行します。
+
+```bash
+uv sync --locked
+uv run --locked scripts/research/staged/test_assignment.py
+```
+
+`uv run --locked` だけでも初回に `.venv/` を作成して同期します。仮想環境の有効化は不要です。依存関係の変更時は `uv add` や `uv remove` を使い、[pyproject.toml](../pyproject.toml) と [uv.lock](../uv.lock) を一緒に更新してください。公開済みの研究を再現する場合は、[研究ごとの実行手順](../scripts/research/README.md)を参照してください。
+
 ## 設計と検証記録
 
 - [プロダクトバックログ](product-backlog.md) · [実装計画](implementation-plan.md)

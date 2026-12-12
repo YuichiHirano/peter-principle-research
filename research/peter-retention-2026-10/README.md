@@ -46,14 +46,14 @@
 
 初期条件・計画・計算ソースをコミット `f78b2bb` で固定してから実行した。各ソースのSHA-256とデータハッシュを検証する。研究コードのソースを変えた実験は新しいstudy IDで行う。Pythonの解析・レポートは計算後の作成であり、解析コードのハッシュは別途保存する。
 
+[月次モデルの実行手順](../../scripts/research/README.md)に従い、コミット `9394628` の別チェックアウトで uv を使う。
+
 ```bash
-python3 -m venv .venv-research
-.venv-research/bin/python -m pip install -r scripts/research/requirements.txt
 node --import ./scripts/research/register.mjs --test scripts/research/retention/verify.test.ts
 node --import ./scripts/research/register.mjs scripts/research/retention/run.ts
-.venv-research/bin/python scripts/research/retention/analyze.py
-.venv-research/bin/python scripts/research/retention/report.py
-.venv-research/bin/python scripts/research/retention/verify.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/report.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/retention/verify.py
 ```
 
 生データ同梱のため、再解析だけなら `run.ts` は不要。PDF用の日本語TrueTypeフォントは `PETER_REPORT_FONT` で指定可能。既定はmacOSのArial Unicode。Nodeは22.12以上を推奨し、今回の実行環境は `runtime.json` に記録した。

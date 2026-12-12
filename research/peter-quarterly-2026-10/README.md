@@ -35,7 +35,7 @@
 
 ## 再実行
 
-リポジトリルートで実行する。Node.js 22.12以降。検証環境はNode25.6.1、Python3.13.2、NumPy2.3.5、pandas2.2.3、SciPy1.18.1、Matplotlib3.11.2、ReportLab4.4.9。日本語TrueTypeフォントが必要（既定はmacOSのArial Unicode、`PETER_REPORT_FONT`で変更可能）。依存の詳細は `scripts/research/requirements.txt`。
+リポジトリルートで実行する。Node.js 22.12以降。検証環境はNode25.6.1、Python3.13.2、NumPy2.3.5、pandas2.2.3、SciPy1.18.1、Matplotlib3.11.2、ReportLab4.4.9。日本語TrueTypeフォントが必要（既定はmacOSのArial Unicode、`PETER_REPORT_FONT`で変更可能）。Python の依存関係は [uv.lock](../../uv.lock) に固定した。
 
 ```bash
 pnpm install --frozen-lockfile
@@ -43,15 +43,19 @@ pnpm test
 pnpm run build
 pnpm run research:verify
 pnpm run research:plan
-pnpm run research:run
-python3 -m venv .venv-research
-.venv-research/bin/pip install -r scripts/research/requirements.txt
-.venv-research/bin/python scripts/research/quarterly/analyze.py
-.venv-research/bin/python scripts/research/quarterly/report.py
-.venv-research/bin/python scripts/research/quarterly/verify.py
 ```
 
-同梱データの再解析には `research:run` の再実行は不要。全計算は4ワーカーで約204秒。計画・ソース固定は `ba13e14`。ソース・デザインの変更は別study IDとし、既存結果を上書きしない。旧月次モデルの再実行はコミット `a4c6993` を別ディレクトリへチェックアウトする。旧研究のコードを現在の四半期エンジンと組み合わせない。
+公開済みの結果を再現するには、[uv](../../docs/development.md#研究用の-python-環境) を使う。解析・検証は実験時のソースの SHA-256 を照合するため、公開時点のコミット `ff67f27` を一時ディレクトリに展開する。以下はリポジトリ直下から実行し、出力も一時ディレクトリに保存する。保存済みの結果を検証するだけなら、展開後に最後の行だけを実行する。
+
+```bash
+study=$(mktemp -d)
+git archive ff67f27 | tar -x -C "$study"
+uv run --locked "$study/scripts/research/quarterly/analyze.py"
+uv run --locked "$study/scripts/research/quarterly/report.py"
+uv run --locked "$study/scripts/research/quarterly/verify.py"
+```
+
+同梱データの再解析には `research:run` の再実行は不要。全計算は4ワーカーで約204秒。計画・ソース固定は `ba13e14`。ソース・デザインの変更は別study IDとし、既存結果を上書きしない。旧月次モデルの再実行はコミット `9394628` を別ディレクトリへチェックアウトする。旧研究のコードを現在の四半期エンジンと組み合わせない。
 
 ## データの読み方と検証
 

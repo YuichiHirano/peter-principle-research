@@ -47,13 +47,12 @@ PDFは5図・26表示数式・全108比較の付表を収録する。ピータ�
 
 同梱データからの解析・PDF再生成には、シミュレーションの再実行は不要。
 
+[月次モデルの実行手順](../../scripts/research/README.md)に従い、コミット `9394628` の別チェックアウトで uv を使う。
+
 ```bash
-python3 -m venv .venv-research
-source .venv-research/bin/activate
-python -m pip install -r scripts/research/requirements.txt
-python scripts/research/analyze.py
-python scripts/research/report_v2.py
-python scripts/research/verify_report_v2.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/analyze.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/report_v2.py
+uv run --no-project --python 3.13 --with-requirements scripts/research/requirements.txt scripts/research/verify_report_v2.py
 ```
 
 計算ソースは `aa1701a6f08b54a5a7794029965b53891e8680dd`。manifestの全23ソースハッシュと、現行ファイル・Git保存ファイルの一致を検証している。分析コードのSHA-256は `analysis.json` に記録する。フォントは `PETER_REPORT_FONT` で日本語TrueTypeフォントを指定できる（既定macOS Arial Unicode）。
