@@ -1,3 +1,4 @@
+import { employeeName } from './initialize'
 import { getCurrentFit, getFitBand, nextHiringTurn, type Employee, type Organization, type Role } from '../domain/organization'
 import { promotionWeights } from '../domain/policy'
 import type { CareerProspect, CompanyTrend, MarketCompany, SimulationState, SimulationEvent, TransferDecision } from '../domain/simulation'
@@ -15,7 +16,7 @@ export function careerScore(employee: Employee, company: SimulationState): numbe
 }
 
 /** Build sorted score distributions once for the frozen quarterly market snapshot. */
-function prospectEvaluator(companies: readonly SimulationState[]) {
+export function prospectEvaluator(companies: readonly SimulationState[]) {
   const indexes = companies.map((company) => {
     const scores = new Map<Role, number[]>()
     const ids = new Map(company.organization.employees.map((p) => [p.id, p]))
@@ -52,64 +53,85 @@ export function trendPoint(state: SimulationState): CompanyTrend {
 export function createRivals(organization: Organization): MarketCompany[] {
   return RIVAL_STRATEGIES.map((strategy) => {
     const employeeId = (id: string | null) => id ? `${strategy.id}:${id}` : null
-    const initial: Organization = { ...organization, employees: organization.employees.map((p) => ({ ...p, id: employeeId(p.id)! })), teams: organization.teams.map((t) => ({ ...t, managerId: employeeId(t.managerId), memberIds: t.memberIds.map(employeeId) })) }
+    const initial: Organization = { ...organization, employees: organization.employees.map((p, index) => {
+      const id = employeeId(p.id)!
+      return { ...p, id, name: employeeName(id, index) }
+    }), teams: organization.teams.map((t) => ({ ...t, managerId: employeeId(t.managerId), memberIds: t.memberIds.map(employeeId) })) }
     const simulation = createSimulation(initial, strategy.policy, strategy.id, false)
     return { id: strategy.id, simulation, history: [initialPoint(simulation)] }
   })
 }
 
 /** Freeze preferences before matching; each person can move at most once per turn. */
-export function matchTransfers(companies: readonly SimulationState[]): SimulationState[] {
+export function matchTransfers(companies: readonly SimulationState[], assignments?: readonly TransferDecision[]): SimulationState[] {
   const ordered = [...companies].sort((a, b) => a.companyId.localeCompare(b.companyId))
   const mutable = new Map(ordered.map((state) => [state.companyId, { state, people: new Map(state.organization.employees.map((p) => [p.id, p])), positions: getPositions(state.organization).map((p) => ({ ...p })), decisions: [] as TransferDecision[], events: [...state.reports.at(-1)!.events.filter((e) => e.kind !== 'vacancy')] as SimulationEvent[], departures: [...state.departures] }]))
-  const prospectsFor = prospectEvaluator(ordered)
-  const marketSeed = ordered[0]?.organization.config.seed ?? ''
-  const vacancyOrder = [...ordered].sort((a, b) => keyedUniform(marketSeed, 'market-order', a.turn, a.companyId) - keyedUniform(marketSeed, 'market-order', b.turn, b.companyId) || a.companyId.localeCompare(b.companyId))
-  const proposals: TransferDecision[] = []
-  for (const source of ordered) {
-    const config = source.organization.config
-    const changed = new Set(source.reports.at(-1)!.events.flatMap((e) => e.kind === 'promotion' || e.kind === 'hire' ? [e.employee.id] : []))
-    for (const person of [...source.organization.employees].sort((a, b) => a.id.localeCompare(b.id))) {
-      if (!NEXT_ROLE[person.role] || changed.has(person.id) || keyedUniform(config.seed, 'consider-transfer', source.turn, person.id) >= (config.mobilityRate ?? .15)) continue
-      const prospects = prospectsFor(person)
-      const current = prospects.find((p) => p.companyId === source.companyId)!
-      const maximum = Math.max(...prospects.map((p) => p.outlook))
-      if (maximum - current.outlook <= (config.mobilityThreshold ?? 0) + 1e-9) continue
-      const tied = prospects.filter((p) => Math.abs(p.outlook - maximum) < 1e-9)
-      const best = tied[Math.floor(keyedUniform(config.seed, 'transfer-target-tie', source.turn, person.id) * tied.length)]!
-      const decision: TransferDecision = { employeeId: person.id, turn: source.turn, fromCompany: source.companyId, toCompany: best.companyId, fromName: companyName(source.companyId), toName: best.companyName, currentOutlook: current.outlook, targetOutlook: best.outlook, advantage: best.outlook - current.outlook, accepted: false }
-      proposals.push(decision)
-      mutable.get(source.companyId)!.decisions.push(decision)
-    }
-  }
   const moved = new Set<string>()
-  let progress = true
-  while (progress) {
-    progress = false
-    for (const destination of vacancyOrder) {
-      const target = mutable.get(destination.companyId)!
-      for (const vacancy of target.positions.filter((p) => !p.employeeId).sort((a, b) => a.id.localeCompare(b.id))) {
-        const eligible = proposals.filter((p) => p.toCompany === destination.companyId && !moved.has(p.employeeId) && mutable.get(p.fromCompany)!.people.get(p.employeeId)?.role === vacancy.role)
-        const value = (p: TransferDecision) => (destination.organization.config.transferHiring ?? 'current') === 'current'
-          ? mutable.get(p.fromCompany)!.people.get(p.employeeId)!.abilities[vacancy.role]
-          : destination.policy.promotion === 'random' ? keyedUniform(destination.organization.config.seed, 'transfer-lottery', destination.turn, vacancy.id, p.employeeId) : careerScore(mutable.get(p.fromCompany)!.people.get(p.employeeId)!, destination)
-        eligible.sort((a, b) => value(b) - value(a) || a.employeeId.localeCompare(b.employeeId))
-        const offer = eligible[0]
-        if (!offer) continue
-        const origin = mutable.get(offer.fromCompany)!
-        const person = origin.people.get(offer.employeeId)!
-        const oldPosition = origin.positions.find((p) => p.employeeId === person.id)!
-        const transferred = { ...person, teamId: vacancy.teamId }
-        oldPosition.employeeId = null
-        vacancy.employeeId = person.id
-        origin.people.delete(person.id)
-        target.people.set(person.id, transferred)
-        offer.accepted = true
-        origin.departures.push({ employee: person, turn: destination.turn, reason: 'voluntary', offer })
-        origin.events.push({ id: `${destination.turn}:departure:${person.id}`, turn: destination.turn, kind: 'departure', employee: person, positionId: oldPosition.id, reason: 'voluntary', offer })
-        target.events.push({ id: `${destination.turn}:transfer:${person.id}`, turn: destination.turn, kind: 'transfer', employee: transferred, positionId: vacancy.id, offer })
-        moved.add(person.id)
-        progress = true
+  const move = (offer: TransferDecision, vacancy: { id: string; employeeId: string | null; teamId: string | null }) => {
+    const target = mutable.get(offer.toCompany)!
+    const destination = target.state
+    const origin = mutable.get(offer.fromCompany)!
+    const person = origin.people.get(offer.employeeId)!
+    const oldPosition = origin.positions.find((p) => p.employeeId === person.id)!
+    const transferred = { ...person, teamId: vacancy.teamId }
+    oldPosition.employeeId = null
+    vacancy.employeeId = person.id
+    origin.people.delete(person.id)
+    target.people.set(person.id, transferred)
+    offer.accepted = true
+    origin.departures.push({ employee: person, turn: destination.turn, reason: 'voluntary', offer })
+    origin.events.push({ id: `${destination.turn}:departure:${person.id}`, turn: destination.turn, kind: 'departure', employee: person, positionId: oldPosition.id, reason: 'voluntary', offer })
+    target.events.push({ id: `${destination.turn}:transfer:${person.id}`, turn: destination.turn, kind: 'transfer', employee: transferred, positionId: vacancy.id, offer })
+    moved.add(person.id)
+  }
+  if (assignments) {
+    // A separate employee search has already cleared these seats in wave order.
+    for (const assignment of assignments) {
+      const offer = { ...assignment }
+      const source = mutable.get(offer.fromCompany)!
+      const person = source.people.get(offer.employeeId)
+      const vacancy = mutable.get(offer.toCompany)?.positions.find(p => !p.employeeId && p.role === person?.role)
+      if (!person || !vacancy || offer.fromCompany === offer.toCompany || moved.has(offer.employeeId)) throw new Error('転職先と空席が一致しません。')
+      source.decisions.push(offer)
+      move(offer,vacancy)
+    }
+  } else {
+    const prospectsFor = prospectEvaluator(ordered)
+    const marketSeed = ordered[0]?.organization.config.seed ?? ''
+    const vacancyOrder = [...ordered].sort((a, b) => keyedUniform(marketSeed, 'market-order', a.turn, a.companyId) - keyedUniform(marketSeed, 'market-order', b.turn, b.companyId) || a.companyId.localeCompare(b.companyId))
+    const proposals: TransferDecision[] = []
+    for (const source of ordered) {
+      const config = source.organization.config
+      const changed = new Set(source.reports.at(-1)!.events.flatMap((e) => e.kind === 'promotion' || e.kind === 'hire' ? [e.employee.id] : []))
+      for (const person of [...source.organization.employees].sort((a, b) => a.id.localeCompare(b.id))) {
+        if (!NEXT_ROLE[person.role] || changed.has(person.id) || keyedUniform(config.seed, 'consider-transfer', source.turn, person.id) >= (config.mobilityRate ?? .15)) continue
+        const prospects = prospectsFor(person)
+        const current = prospects.find((p) => p.companyId === source.companyId)!
+        const maximum = Math.max(...prospects.map((p) => p.outlook))
+        if (maximum - current.outlook <= (config.mobilityThreshold ?? 0) + 1e-9) continue
+        const tied = prospects.filter((p) => Math.abs(p.outlook - maximum) < 1e-9)
+        const best = tied[Math.floor(keyedUniform(config.seed, 'transfer-target-tie', source.turn, person.id) * tied.length)]!
+        const decision: TransferDecision = { employeeId: person.id, turn: source.turn, fromCompany: source.companyId, toCompany: best.companyId, fromName: companyName(source.companyId), toName: best.companyName, currentOutlook: current.outlook, targetOutlook: best.outlook, advantage: best.outlook - current.outlook, accepted: false }
+        proposals.push(decision)
+        mutable.get(source.companyId)!.decisions.push(decision)
+      }
+    }
+    let progress = true
+    while (progress) {
+      progress = false
+      for (const destination of vacancyOrder) {
+        const target = mutable.get(destination.companyId)!
+        for (const vacancy of target.positions.filter((p) => !p.employeeId).sort((a, b) => a.id.localeCompare(b.id))) {
+          const eligible = proposals.filter((p) => p.toCompany === destination.companyId && !moved.has(p.employeeId) && mutable.get(p.fromCompany)!.people.get(p.employeeId)?.role === vacancy.role)
+          const value = (p: TransferDecision) => (destination.organization.config.transferHiring ?? 'current') === 'current'
+            ? mutable.get(p.fromCompany)!.people.get(p.employeeId)!.abilities[vacancy.role]
+            : destination.policy.promotion === 'random' ? keyedUniform(destination.organization.config.seed, 'transfer-lottery', destination.turn, vacancy.id, p.employeeId) : careerScore(mutable.get(p.fromCompany)!.people.get(p.employeeId)!, destination)
+          eligible.sort((a, b) => value(b) - value(a) || a.employeeId.localeCompare(b.employeeId))
+          const offer = eligible[0]
+          if (!offer) continue
+          move(offer,vacancy)
+          progress = true
+        }
       }
     }
   }
@@ -128,8 +150,8 @@ export function matchTransfers(companies: readonly SimulationState[]): Simulatio
     return { ...state, organization, pendingHires, departures, reports: [...state.reports.slice(0, -1), report] }
   })
 }
-export function finishMarketTurn(companies: readonly SimulationState[], previous: readonly MarketCompany[]): SimulationState {
+export function finishMarketTurn(companies: readonly SimulationState[], previous: readonly MarketCompany[], assignments?: readonly TransferDecision[]): SimulationState {
   if (!previous.length) return companies[0]!
-  const [own, ...rivals] = matchTransfers(companies)
+  const [own, ...rivals] = matchTransfers(companies, assignments)
   return { ...own!, rivals: rivals.map((state) => ({ id: state.companyId, simulation: { ...state, reports: state.reports.slice(-12), departures: state.departures.slice(-100) }, history: [...previous.find((r) => r.id === state.companyId)!.history, trendPoint(state)] })) }
 }

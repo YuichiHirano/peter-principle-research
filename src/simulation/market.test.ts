@@ -85,3 +85,27 @@ it('destination selects the stronger applicant and mobility thresholds are stric
   const threshold = input.map((c) => ({ ...c, organization: { ...c.organization, config: { ...c.organization.config, mobilityThreshold: 80 } } }))
   expect(matchTransfers(threshold).every((c) => c.reports.at(-1)!.incomingTransfers === 0)).toBe(true)
 })
+
+it('uses unique human numbers across companies and retains them through hires and transfers', () => {
+  let state = createSimulation()
+  const names = new Map<string, string>()
+  const seen = new Set<string>()
+  for (let turn = 0; turn <= 8; turn++) {
+    if (turn) state = advanceTurn(state)
+    for (const firm of [state, ...state.rivals!.map(r => r.simulation)]) {
+      for (const person of firm.organization.employees) {
+        if (names.has(person.id)) {
+          expect(person.name).toBe(names.get(person.id))
+        } else {
+          expect(person.name).toMatch(/^human-[1-9]\d*$/)
+          expect(seen.has(person.name)).toBe(false)
+          seen.add(person.name)
+          names.set(person.id, person.name)
+        }
+      }
+    }
+  }
+  expect(names.get('E001')).toBe('human-1')
+  expect(names.get('nova:E081')).toBe('human-303')
+  expect(names.size).toBeGreaterThan(555)
+})

@@ -144,13 +144,13 @@ export function resolveTurn(state: SimulationState, externalDepartures: readonly
 
   const pendingHires = state.pendingHires.filter((hire) => hire.arrivalTurn > turn)
   for (const hire of state.pendingHires.filter((item) => item.arrivalTurn <= turn)) {
-    const position = positions.find((slot) => slot.id === hire.positionId)
+    const seat = positions.findIndex((slot) => slot.id === hire.positionId)
+    const position = positions[seat]
     if (!position || position.role !== 'contributor') throw new Error('採用対象の実務担当席が存在しません。')
     if (position.employeeId) continue
     const id = `${state.companyId === 'own' ? '' : state.companyId + ':'}H${turn}-${position.id}`
     if (people.has(id) || departures.some((record) => record.employee.id === id)) throw new Error('採用社員IDが重複しています。')
-    const nameIndex = Math.floor(keyedUniform(organization.config.seed, 'hire-name', turn, position.id) * 144)
-    const employee = createEmployee(organization.config, id, nameIndex, 'contributor', position.teamId, turn)
+    const employee = createEmployee(organization.config, id, seat, 'contributor', position.teamId, turn)
     people.set(id, employee)
     position.employeeId = id
     events.push({ id: `${turn}:hire:${id}`, turn, kind: 'hire', employee, positionId: position.id })

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, BookOpen, ChevronRight, Building2, ChartNoAxesCombined, NotebookPen, Sigma, LayoutDashboard, GitBranch, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
+import { ArrowLeftRight, Flag, ArrowDown, ArrowUpRight, BookOpen, Building2, ChartNoAxesCombined, NotebookPen, Sigma, LayoutDashboard, GitBranch, Layers3, List, Network, RotateCcw, Search, SlidersHorizontal, Users, X } from 'lucide-react'
 import { FIT_LABELS, getCurrentFit, getFitBand, type FitBand } from './domain/organization'
 import { createOrganization } from './simulation/initialize'
 import { CsvExport } from './features/results/CsvExport'
@@ -10,9 +10,9 @@ import { SavePanel } from './features/experiment/SavePanel'
 import { ScenariosPanel } from './features/experiment/ScenariosPanel'
 import { ExperimentSettings } from './features/experiment/ExperimentSettings'
 import { createSimulation, getPositions } from './simulation/turn'
-import type { DisplayMode } from './features/organization/display'
+import { matchesEmployee, type DisplayMode } from './features/organization/display'
 import { EmployeeDetails } from './features/organization/EmployeeDetails'
-import { EmployeeList, matchesEmployee, OrganizationMap } from './features/organization/OrganizationMap'
+import { EmployeeList, OrganizationMap } from './features/organization/OrganizationMap'
 import { TurnEvents, TurnPanel } from './features/experiment/TurnPanel'
 import { ComparisonPanel, type Company } from './features/results/ComparisonPanel'
 import { branchCompany } from './simulation/branch'
@@ -32,7 +32,11 @@ import { industrySeries, RIVAL_STRATEGIES } from './simulation/industry'
 import type { OrganizationConfig } from './domain/organization'
 import type { Policy } from './domain/policy'
 import './features/game/game.css'
+import { Challenge } from './features/challenge/Challenge'
+import { Arena } from './features/arena/Arena'
 const PAGES = [
+  { id: 'arena', label: '転職市場', short: '転職', icon: ArrowLeftRight },
+  { id: 'challenge', label: '昇進会議', short: '会議', icon: Flag },
   { id: 'board', label: '経営ボード', short: '経営', icon: LayoutDashboard },
   { id: 'industry', label: '業界比較', short: '業界', icon: ChartNoAxesCombined },
   { id: 'people', label: '組織と人材', short: '組織', icon: Building2 },
@@ -45,11 +49,12 @@ type Page = typeof PAGES[number]['id']
 export default function App() {
   const playback = usePlayback()
   const { dispatch } = playback
-  const [page, setPage] = useState<Page>('board')
+  const [page, setPage] = useState<Page>(window.location.hash.startsWith('#experiment=') ? 'board' : 'arena')
+  const independent = page === 'challenge' || page === 'arena'
   const currentPage = PAGES.find((p) => p.id === page)!
   const own = playback.simulation, other = playback.comparison ?? own
   const series = useMemo(() => industrySeries(own, own.rivals ?? []), [own, own.rivals])
-  function navigate(next: Page) { setPage(next); window.scrollTo({ top: 0 }) }
+  function navigate(next: Page) { if (next === 'challenge' || next === 'arena') dispatch({ type: 'pause' }); setPage(next); window.scrollTo({ top: 0 }) }
   function startExperiment(config: OrganizationConfig, a: Policy, b: Policy) {
     const initial = createOrganization(config)
     dispatch({ type: 'replace', simulation: createSimulation(initial, a), comparison: createSimulation(initial, b) })
@@ -101,16 +106,49 @@ export default function App() {
   return (
     <div className="app-shell game-shell">
       <a className="skip-link" href="#workspace">メイン画面へ移動</a>
-      <header className="app-header">
-        <a className="brand" href="#" onClick={(e) => { e.preventDefault(); navigate('board') }} aria-label="Peter Lab ホーム"><span className="brand-icon"><Network size={22}/></span><span>Peter<span className="brand-light">Lab</span><span className="brand-period">.</span></span></a>
-        <span className="header-description">組織経営シミュレーション</span><div className="header-right"><button className="icon-button" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}><BookOpen size={19}/></button></div>
-      </header>
       <div className="app-body">
-        <aside className="sidebar" aria-label="ワークスペースのメニュー"><nav aria-label="メインメニュー">{PAGES.map(({id,label,icon: Icon}) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/>{label}{page === id && <ChevronRight size={14}/>}</button>)}</nav><div className="sidebar-rule"/><div className="sidebar-section-title">共通の環境</div><dl className="conditions-list"><div><dt>参加企業</dt><dd>自社 + {RIVAL_STRATEGIES.length}社</dd></div><div><dt>初期の定員</dt><dd>111人 / 社</dd></div><div><dt>能力の共通性</dt><dd>ρ = {own.organization.config.correlation}</dd></div><div><dt>能力</dt><dd>入社時から固定</dd></div></dl><button className="text-link" onClick={() => navigate('policy')}>環境を設定<ArrowUpRight size={14}/></button></aside>
+        <aside className="sidebar" aria-label="ワークスペースのメニュー">
+          <a className="brand" href="#" onClick={e => { e.preventDefault(); navigate('arena') }} aria-label="Peter Lab ホーム">
+            <img src="./favicon.svg" alt="" width="32" height="32"/>
+            <span>Peter Lab</span>
+          </a>
+          <nav aria-label="メインメニュー">
+            {['シミュレーション', '自由実験'].map((title, index) =>
+              <div key={title} className="nav-group">
+                <div className="sidebar-section-title">{title}</div>
+                {(index === 0 ? PAGES.slice(0, 2) : PAGES.slice(2)).map(({id,label,icon: Icon}) =>
+                  <button key={id} className="nav-item" aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}>
+                    <Icon size={18}/>{label}
+                  </button>)}
+              </div>)}
+          </nav>
+          <details className="sidebar-context" open={window.matchMedia('(min-height: 846px)').matches}>
+            <summary className="sidebar-section-title">{page === 'arena' ? '転職市場の前提' : independent ? '自由実験の環境' : '共通の環境'}</summary>
+          {page === 'arena' ? <>
+            <dl className="conditions-list">
+              <div><dt>企業数</dt><dd>5社</dd></div>
+              <div><dt>初期の定員</dt><dd>111人 / 社</dd></div>
+              <div><dt>昇進制度</dt><dd>10年間固定</dd></div>
+              <div><dt>転職先</dt><dd>同じ役職</dd></div>
+              <div><dt>採用の優先順</dt><dd>現職能力順</dd></div>
+            </dl>
+          </> : <><dl className="conditions-list"><div><dt>参加企業</dt><dd>自社 + {RIVAL_STRATEGIES.length}社</dd></div><div><dt>初期の定員</dt><dd>111人 / 社</dd></div><div><dt>能力の共通性</dt><dd>ρ = {own.organization.config.correlation}</dd></div><div><dt>能力</dt><dd>入社時から固定</dd></div></dl><button className="text-link" onClick={() => navigate('policy')}>環境を設定<ArrowUpRight size={14}/></button></>}
+          </details>
+          <button className="model-help" aria-label="このモデルについて" onClick={() => modelDialog.current?.showModal()}>
+            <BookOpen size={17}/>モデルについて
+          </button>
+        </aside>
         <main id="workspace" className="workspace game-workspace">
-          <TurnPanel compact state={own} playback={playback} onAdvance={() => dispatch({type:'step'})} onReset={() => {dispatch({type:'reset'}); resetView()}}/>
+          <div hidden={page !== 'arena'}><Arena active={page === 'arena'}/></div>
+          <div hidden={page !== 'challenge'}>
+            <Challenge inspect={(simulation, comparison) => {
+              dispatch({ type: 'replace', simulation, comparison })
+              resetView(); setActiveCompany('A'); navigate('board')
+            }}/>
+          </div>
+          {!independent && <TurnPanel compact state={own} playback={playback} onAdvance={() => dispatch({type:'step'})} onReset={() => {dispatch({type:'reset'}); resetView()}}/>}
           {playback.initialError && <p role="alert" className="research-panel">{playback.initialError}</p>}
-          {page !== 'board' && <div className="game-page-title"><h1>{currentPage.label}</h1></div>}
+          {page !== 'board' && !independent && <div className="game-page-title"><h1>{currentPage.label}</h1></div>}
           <div hidden={page !== 'board'}><GameDashboard state={own} series={series} running={playback.running} onSelect={inspectOwn} onIndustry={() => navigate('industry')} onMath={() => navigate('math')} onSettings={() => navigate('policy')}/></div>
           <div hidden={page !== 'industry'}><IndustryPanel own={own} series={series} onAdopt={(id) => {const strategy = RIVAL_STRATEGIES.find((s) => s.id === id); if(strategy) startExperiment(own.organization.config, strategy.policy, other.policy)}}/></div>
           <div hidden={page !== 'math'}>
@@ -158,14 +196,14 @@ export default function App() {
           </div>
 
           </div>
-          <footer className="workspace-footer"><span>SEED <code>{own.organization.config.seed}</code><span className="footer-dot">·</span> MODEL v{organization.modelVersion}</span></footer>
+          {!independent && <footer className="workspace-footer"><span>SEED <code>{own.organization.config.seed}</code><span className="footer-dot">·</span> MODEL v{organization.modelVersion}</span></footer>}
         </main>
       </div>
       <nav className="game-mobile-nav" aria-label="モバイルのメインメニュー">{PAGES.map(({id,short,icon:Icon}) => <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={20}/><span>{short}</span></button>)}</nav>
       <dialog ref={modelDialog} className="model-dialog" aria-labelledby="model-title" onClick={(event) => { if (event.target === event.currentTarget) modelDialog.current?.close() }}>
         <div className="dialog-header"><div className="dialog-icon"><SlidersHorizontal size={21} /></div><button className="icon-button" aria-label="モデルの説明を閉じる" onClick={() => modelDialog.current?.close()}><X size={20} /></button></div>
         <h2 id="model-title">モデルの前提</h2>
-        <dl className="model-facts"><div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員名は架空です。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は{organization.config.correlation}</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず設定値になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>期末に人が動き、翌四半期から仕事が変わる</dt><dd>期首の配置で成果を計算し、定年退職・その他の退職・内部昇進・新卒採用・企業間転職を順に処理します。1ターンは3か月です。入社・定年年齢、その他の退職年率、採用周期を設定できます。管理職の空席を上位から設定した制度で埋め、実務担当の欠員は翌期以降の採用期末に新卒で補います。</dd></div><div><dt>昇進制度と評価誤差</dt><dd>現職能力・上位職適性の観測値、両者の混合、または抽選で昇進者を選びます。観測値には設定した誤差を加えます。</dd></div><div><dt>固定能力と昇進目的の転職</dt><dd>能力と役職を保ったまま、本人の能力が最も高く評価される企業の同職の空席へ移ります。既定では候補者内の順位を比較します。能力の成長・研修・給与は扱いません。見込み指数は真の昇進確率ではありません。</dd></div></dl>
+        <dl className="model-facts">{page === 'arena' && <div><dt>転職市場</dt><dd>5社の制度は10年間固定。社員が現在の評価、昇進の見込み、移動コストから勤務先を選びます。以下のシードと相関の数値は自由実験のものです。</dd></div>}{page === 'challenge' && <div><dt>昇進会議は独立した市場</dt><dd>会議で選んだ能力相関・転職検討率・見込みの方式・市場シードを使います。以下のシードと相関の数値は自由実験のものです。</dd></div>}<div><dt>3つの役職と111人</dt><dd>経営職1人、管理職10人、実務担当100人。10人の実務担当に1人の管理職がつきます。社員には human-1 のような番号を付け、転職後も同じ番号で追跡できます。</dd></div><div><dt>役職ごとに異なる適性</dt><dd>社員は3役職それぞれの潜在能力を持ちます。画面の0〜100は、その能力を変換した相対的な尺度です。</dd></div><div><dt>能力の共通性は{organization.config.correlation}</dt><dd>隣り合う役職の初期潜在能力に相関を設定しています。表示値や、この111人だけの実測相関が必ず設定値になるわけではありません。</dd></div><div><dt>同じ会社を再現するシード</dt><dd><code>{organization.config.seed}</code> を使って能力を生成しています。表示切替や社員の選択で能力・配置は変わりません。</dd></div><div><dt>期末に人が動き、翌四半期から仕事が変わる</dt><dd>期首の配置で成果を計算し、定年退職・その他の退職・内部昇進・新卒採用・企業間転職を順に処理します。1ターンは3か月です。入社・定年年齢、その他の退職年率、採用周期を設定できます。管理職の空席を上位から設定した制度で埋め、実務担当の欠員は翌期以降の採用期末に新卒で補います。</dd></div><div><dt>昇進制度と評価誤差</dt><dd>現職能力・上位職適性の観測値、両者の混合、または抽選で昇進者を選びます。観測値には設定した誤差を加えます。</dd></div><div><dt>固定能力と昇進目的の転職</dt><dd>能力と役職を保ったまま、本人の能力が最も高く評価される企業の同職の空席へ移ります。既定では候補者内の順位を比較します。能力の成長・研修・給与は扱いません。見込み指数は真の昇進確率ではありません。</dd></div></dl>
         <div className="dialog-footnote">適合度はモデル内の値です。実在の社員や企業の成果を予測するものではありません。</div>
       </dialog>
     </div>

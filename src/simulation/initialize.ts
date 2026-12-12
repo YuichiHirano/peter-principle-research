@@ -8,9 +8,19 @@ import {
 } from '../domain/organization'
 import { HIGH_ABILITY_THRESHOLD } from './constants'
 import { keyedNormal, keyedUniform } from './random'
+import { RIVAL_STRATEGIES } from './strategies'
 
-const FAMILY_NAMES = ['佐藤', '鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田']
-const GIVEN_NAMES = ['葵', '悠', '陽菜', '蓮', '美月', '湊', '結衣', '樹', '紬', '律', '楓', '晴']
+const INITIAL_SEATS = 111
+const companies = ['own', ...RIVAL_STRATEGIES.map(strategy => strategy.id)]
+
+// Reserve a block per original employer and hiring quarter. The seat in
+// that block is stable across replays and other employees' decisions.
+export function employeeName(id: string, seat: number, arrivalTurn = 0): string {
+  const origin = id.includes(':') ? id.split(':', 1)[0]! : 'own'
+  const company = Math.max(0, companies.indexOf(origin))
+  const block = arrivalTurn * companies.length + company
+  return `human-${block * INITIAL_SEATS + seat + 1}`
+}
 
 export function generateLatentAbilities(
   seed: string,
@@ -39,7 +49,7 @@ function employeeId(index: number): string {
 export function createEmployee(
   config: OrganizationConfig,
   id: string,
-  nameIndex: number,
+  seat: number,
   role: Role,
   teamId: string | null,
   arrivalTurn?: number,
@@ -49,7 +59,7 @@ export function createEmployee(
   const initialAgeTurns = entryAge * 4 + Math.floor(keyedUniform(config.seed, 'initial-age', id) * (retirementAge - entryAge) * 4)
   return {
     id,
-    name: `${FAMILY_NAMES[nameIndex % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(nameIndex / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`,
+    name: employeeName(id, seat, arrivalTurn),
     role,
     teamId,
     birthTurn: arrivalTurn === undefined ? -initialAgeTurns : arrivalTurn - entryAge * 4,
@@ -79,7 +89,7 @@ export function createOrganization(config: OrganizationConfig = DEFAULT_CONFIG):
     if (!Number.isFinite(value) || value < 0 || value > max) throw new RangeError(`${label}は0〜${max}で指定してください。`)
   }
   if (config.mobilityBasis !== undefined && !['rank', 'score'].includes(config.mobilityBasis)) throw new RangeError('転職の判断基準が不正です。')
-  const employees: Employee[] = Array.from({ length: 111 }, (_, index) => {
+  const employees: Employee[] = Array.from({ length: INITIAL_SEATS }, (_, index) => {
     const id = employeeId(index)
     const role: Role = index === 0 ? 'executive' : index <= 10 ? 'manager' : 'contributor'
     const teamIndex = role === 'manager' ? index - 1 : Math.floor((index - 11) / 10)

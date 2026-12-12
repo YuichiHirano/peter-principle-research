@@ -1,7 +1,7 @@
 import { Crown, UserRound } from 'lucide-react'
 import { ROLE_LABELS, type Employee, type Organization } from '../../domain/organization'
 
-import { displayedScore, displayBand, displayLabel, scoreText, type DisplayMode, type ObservedScores } from './display'
+import { matchesEmployee, displayedScore, displayBand, displayLabel, scoreText, type DisplayMode, type ObservedScores } from './display'
 
 interface Props {
   organization: Organization
@@ -10,11 +10,6 @@ interface Props {
   mode?: DisplayMode
   scores?: ObservedScores
   onSelect: (id: string) => void
-}
-
-export function matchesEmployee(employee: Employee, query: string): boolean {
-  const normalized = query.replace(/\s/g, '').toLowerCase()
-  return `${employee.name}${employee.id}${ROLE_LABELS[employee.role]}$`.replace(/\s/g, '').toLowerCase().includes(normalized)
 }
 
 export function OrganizationMap({ organization, selectedId, query, onSelect, mode = 'potential', scores = {} }: Props) {

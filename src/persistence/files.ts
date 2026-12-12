@@ -1,13 +1,42 @@
-import { MODEL_VERSION } from '../domain/organization'
+import { MODEL_VERSION, type Organization } from '../domain/organization'
 import type { SimulationState } from '../domain/simulation'
 import type { BranchPoint } from '../simulation/branch'
+import { keyedUniform } from '../simulation/random'
 import { createOrganization } from '../simulation/initialize'
 import { createSimulation } from '../simulation/turn'
 import { captureSession, checkVersion, restoreSession, SCHEMA_VERSION } from './session'
 import { validateConditions } from './share'
 import { keys, object } from './validation'
 export const MAX_FILE_BYTES = 8 * 1024 * 1024
-export function checkpoint(state: SimulationState): unknown { return { companyId: state.companyId, rivals: state.rivals?.map((r) => ({ id: r.id, simulation: checkpoint(r.simulation) })) ?? [], turn: state.turn, organization: state.organization, policy: state.policy, pendingHires: state.pendingHires, totals: state.totals } }
+// Older v3 checkpoints include generated names. Recreate those names only
+// for exact validation, then return the normal replay with numbered labels.
+const FAMILY_NAMES = ['佐藤', '鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田']
+const GIVEN_NAMES = ['葵', '悠', '陽菜', '蓮', '美月', '湊', '結衣', '樹', '紬', '律', '楓', '晴']
+
+function legacyOrganization(organization: Organization): Organization {
+  const employees = organization.employees.map(person => {
+    const localId = person.id.split(':').at(-1)!
+    const hire = /^H(\d+)-(.+)$/.exec(localId)
+    const index = hire
+      ? Math.floor(keyedUniform(organization.config.seed, 'hire-name', Number(hire[1]), hire[2]!) * 144)
+      : Number(localId.slice(1)) - 1
+    const name = `${FAMILY_NAMES[index % FAMILY_NAMES.length]} ${GIVEN_NAMES[Math.floor(index / FAMILY_NAMES.length) % GIVEN_NAMES.length]}`
+    return { ...person, name }
+  })
+  return { ...organization, employees }
+}
+
+export function checkpoint(state: SimulationState, legacy = false): unknown {
+  return {
+    companyId: state.companyId,
+    rivals: state.rivals?.map(r => ({ id: r.id, simulation: checkpoint(r.simulation, legacy) })) ?? [],
+    turn: state.turn,
+    organization: legacy ? legacyOrganization(state.organization) : state.organization,
+    policy: state.policy,
+    pendingHires: state.pendingHires,
+    totals: state.totals,
+  }
+}
 export function snapshotFile(name: string, a: SimulationState, b: SimulationState, branch?: BranchPoint) { return { kind: 'snapshot', schemaVersion: SCHEMA_VERSION, modelVersion: MODEL_VERSION, session: captureSession(name, a, b, branch), checkpoint: { a: checkpoint(a), b: checkpoint(b) } } }
 // Validate every snapshot field against regenerated state; untrusted employee/seat references never enter the engine.
 export function equivalent(actual: unknown, expected: unknown): boolean {
@@ -27,7 +56,10 @@ export function importFile(text: string) {
   if (object(value.session).modelVersion !== value.modelVersion) throw new Error('中断状態と再現ログのモデル版が一致しません。')
   const restored = restoreSession(value.session)
   const savedCheckpoint = value.checkpoint
-  if (!equivalent(savedCheckpoint, { a: checkpoint(restored.a), b: checkpoint(restored.b) })) throw new Error('中断状態の値・社員・席・採用待ち・他社が再現ログと一致しません。')
+  const matches = (legacy: boolean) => equivalent(savedCheckpoint, {
+    a: checkpoint(restored.a, legacy), b: checkpoint(restored.b, legacy),
+  })
+  if (!matches(false) && !matches(true)) throw new Error('中断状態の値・社員・席・採用待ち・他社が再現ログと一致しません。')
   return restored
 }
 export function downloadText(filename: string, text: string, type = 'application/json') {
